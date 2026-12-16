@@ -1014,7 +1014,7 @@
         <button class="option-btn" data-voice="0">Disattiva</button>
         <button class="test-sound-btn" id="testVoiceBtn" style="margin-left:auto;">Prova voce</button>
       </div>
-      <div class="settings-hint">Annuncia il prossimo esercizio nel recupero, "Via!" e la fine dell'allenamento.</div>
+      <div class="settings-hint">Annuncia il prossimo esercizio nel recupero, il conto alla rovescia 3-2-1, "Via!" e la fine dell'allenamento.</div>
 
       <div class="settings-block-title" style="margin-top:18px;">Conto alla rovescia iniziale (se Riscaldamento è 0:00)</div>
       <div class="option-row" id="prepOptions">
@@ -1268,6 +1268,7 @@ const historyCount = document.getElementById('historyCount');
 const allInputs = [warmupMin, warmupSec, workMin, workSec, restMin, restSec, roundsInput, cooldownMin, cooldownSec];
 const allGroups = [warmupGroup, workGroup, restGroup, cooldownGroup];
 const RING_CIRC = 628.3;
+const COUNTDOWN_WORDS = { 3: 'Tre', 2: 'Due', 1: 'Uno' };
 
 /* ---------- State ---------- */
 let state = 'idle'; // 'idle' | 'running' | 'paused'
@@ -2257,7 +2258,7 @@ voiceOptions.addEventListener('click', (e) => {
 testVoiceBtn.addEventListener('click', () => {
   const was = prefs.voice;
   prefs.voice = true;
-  speak('Prossimo: Rastapower Samurai. Via!');
+  speak('Prossimo: Rastapower Samurai. Tre, due, uno, via!');
   prefs.voice = was;
 });
 
@@ -2349,13 +2350,13 @@ function stopSpeech() {
   }
 }
 
-function speak(text) {
+function speak(text, rate) {
   if (!prefs.voice || !('speechSynthesis' in window) || !text) return;
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'it-IT';
-    u.rate = 1.05;
+    u.rate = rate || 1.05;
     const voices = window.speechSynthesis.getVoices();
     const itVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('it'));
     if (itVoice) u.voice = itVoice;
@@ -2561,7 +2562,10 @@ function syncTimer() {
   const newTimeLeft = Math.ceil(remMs / 1000);
   if (newTimeLeft !== timeLeft) {
     timeLeft = newTimeLeft;
-    if (timeLeft <= 3 && timeLeft >= 1) playTickWarn();
+    if (timeLeft <= 3 && timeLeft >= 1) {
+      playTickWarn();
+      speak(COUNTDOWN_WORDS[timeLeft], 1.15);
+    }
     render();
   }
 }
