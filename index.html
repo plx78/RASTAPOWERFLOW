@@ -654,7 +654,7 @@
   .round-time-mini-group .sep { color: var(--text-secondary); font-size: 12px; font-weight: 700; }
   .round-row-actions { display: flex; gap: 4px; }
 
-  /* Preset Save / Modelli Rapidi / Share */
+  /* Preset Save & Share */
   .presets-save-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .presets-save-row:last-child { margin-bottom: 0; }
   .presets-save-row input[type="text"] {
@@ -689,40 +689,6 @@
   .preset-btn.new { border-style: dashed; flex: 0 0 auto; }
   .preset-btn.delete { flex: 0 0 auto; }
   .preset-btn.delete:hover:not(:disabled) { border-color: #e2141f; color: #ff5b62; }
-
-  .tpl-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-  .tpl-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--card-inner);
-    color: var(--text);
-    text-align: left;
-    text-transform: none;
-    letter-spacing: normal;
-  }
-  .tpl-btn:hover { background: #202020; border-color: var(--accent); }
-  .tpl-title {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--text);
-  }
-  .tpl-desc {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    line-height: 1.35;
-  }
 
   .nav-btn.save {
     border-color: var(--accent);
@@ -1126,26 +1092,10 @@
           <button class="preset-btn delete" id="deletePresetBtn" disabled>Elimina</button>
         </div>
 
-        <div class="preset-sublabel">Modelli pronti (tocca per caricare)</div>
-        <div class="tpl-list" id="templateRow">
-          <button class="tpl-btn" data-tpl="tabata" type="button">
-            <span class="tpl-title">🔥 Tabata · 20s lavoro / 10s pausa × 8</span>
-            <span class="tpl-desc">Circuito breve e intenso da 4 minuti: dai tutto per 20 secondi, riposa 10.</span>
-          </button>
-          <button class="tpl-btn" data-tpl="hiit" type="button">
-            <span class="tpl-title">⚡ HIIT · 40s lavoro / 20s pausa × 10</span>
-            <span class="tpl-desc">Allenamento a intervalli ad alta intensità con pause brevi per alzare il ritmo.</span>
-          </button>
-          <button class="tpl-btn" data-tpl="emom" type="button">
-            <span class="tpl-title">⏱️ EMOM · 1 minuto a round × 10</span>
-            <span class="tpl-desc">Un esercizio allo scattare di ogni minuto: prima finisci la serie, più tempo ti riposi.</span>
-          </button>
-        </div>
-
         <div class="preset-sublabel">Condividi o salva copia</div>
         <div class="presets-save-row">
           <button class="preset-btn" id="shareWorkoutBtn" type="button">🔗 Condividi con un amico</button>
-          <button class="preset-btn" id="exportPresetsBtn" type="button">💾 Salva allenamenti sul telefono</button>
+          <button class="preset-btn" id="exportPresetsBtn" type="button">💾 Salva allenamento sul telefono</button>
           <button class="preset-btn" id="importPresetsBtn" type="button">📂 Carica allenamenti salvati</button>
           <input type="file" id="importFileInput" accept="application/json,.json" hidden>
         </div>
@@ -1172,6 +1122,7 @@
   <div class="site-footer-inner">
     <span>RASTAPOWERFLOW &middot; Freedom of Power</span>
     <a href="https://rastapower.it" target="_blank" rel="noopener">rastapower.it ↗</a>
+    <a href="https://t.me/PeppeLongo" target="_blank" rel="noopener">RASTAPOWERED by Peppe Longo</a>
   </div>
 </footer>
 
@@ -1255,7 +1206,6 @@ const deletePresetBtn = document.getElementById('deletePresetBtn');
 const presetNameInput = document.getElementById('presetNameInput');
 const savePresetBtn = document.getElementById('savePresetBtn');
 const newPresetBtn = document.getElementById('newPresetBtn');
-const templateRow = document.getElementById('templateRow');
 const shareWorkoutBtn = document.getElementById('shareWorkoutBtn');
 const exportPresetsBtn = document.getElementById('exportPresetsBtn');
 const importPresetsBtn = document.getElementById('importPresetsBtn');
@@ -1331,6 +1281,9 @@ const DEFAULT_PRESETS = [
   }
 ];
 const DEFAULT_PRESET_IDS = DEFAULT_PRESETS.map(p => p.id);
+function isProtectedPreset(id) {
+  return DEFAULT_PRESET_IDS.includes(id);
+}
 
 /* ---------- Preferences ---------- */
 let prefs = {
@@ -1816,18 +1769,6 @@ function renderRoundNameInputs() {
 }
 
 /* ---------- Saved Workouts (Presets) ---------- */
-const MIGRATION_KEY = 'rastatimer-migration-v2';
-const DISMISSED_KEY = 'rastatimer-dismissed-defaults';
-
-let dismissedDefaults = [];
-try {
-  const savedDismissed = localStorage.getItem(DISMISSED_KEY);
-  dismissedDefaults = savedDismissed ? JSON.parse(savedDismissed) : [];
-} catch (e) {}
-function saveDismissedDefaults() {
-  try { localStorage.setItem(DISMISSED_KEY, JSON.stringify(dismissedDefaults)); } catch (e) {}
-}
-
 let presets = [];
 try {
   const savedPresets = localStorage.getItem('rastatimer-presets');
@@ -1836,17 +1777,13 @@ try {
 
 presets = presets.filter(p => !String(p.id).startsWith('p_demo_') || DEFAULT_PRESET_IDS.includes(p.id));
 
-let alreadyMigrated = false;
-try { alreadyMigrated = localStorage.getItem(MIGRATION_KEY) === '1'; } catch (e) {}
-
+// La scheda iniziale "Rastapower Demo" resta sempre integra come catalogo di partenza
 DEFAULT_PRESETS.forEach(dp => {
-  if (dismissedDefaults.includes(dp.id)) return;
   const fresh = Object.assign({}, dp, { roundNames: dp.roundNames.slice() });
   const idx = presets.findIndex(p => p.id === dp.id);
-  if (idx === -1) presets.push(fresh);
-  else if (!alreadyMigrated) presets[idx] = fresh;
+  if (idx === -1) presets.unshift(fresh);
+  else presets[idx] = fresh;
 });
-try { localStorage.setItem(MIGRATION_KEY, '1'); } catch (e) {}
 
 function savePresets() {
   try { localStorage.setItem('rastatimer-presets', JSON.stringify(presets)); } catch (e) {}
@@ -1863,7 +1800,7 @@ function renderPresetsSelect() {
     presetSelect.appendChild(opt);
   });
   presetSelect.value = presets.some(p => p.id === currentValue) ? currentValue : '';
-  deletePresetBtn.disabled = !presetSelect.value;
+  deletePresetBtn.disabled = !presetSelect.value || isProtectedPreset(presetSelect.value);
 }
 
 function collectCurrentConfig() {
@@ -1877,6 +1814,20 @@ function collectCurrentConfig() {
     roundWorkSec: prefs.roundWorkSec.slice(),
     roundRestSec: prefs.roundRestSec.slice()
   };
+}
+
+function getActiveWorkoutName() {
+  const preset = presets.find(p => p.id === presetSelect.value);
+  return presetNameInput.value.trim() || (preset ? preset.name : '') || 'Allenamento personalizzato';
+}
+
+function toSafeFilename(name) {
+  const cleaned = (name || '')
+    .replace(/[\\/:*?"<>|]+/g, '-')
+    .replace(/\s+/g, ' ')
+    .replace(/^\.+|\.+$/g, '')
+    .trim();
+  return cleaned || 'Allenamento RastaPowerFlow';
 }
 
 function applyConfig(cfg) {
@@ -1898,18 +1849,18 @@ let toastTimer = null;
 function showManageStatus(msg) {
   manageStatus.textContent = msg;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { manageStatus.textContent = ''; }, 4000);
+  toastTimer = setTimeout(() => { manageStatus.textContent = ''; }, 4500);
 }
 
 function updateSaveButtonState() {
-  const hasSelection = !!presetSelect.value;
-  if (!hasSelection) {
+  const id = presetSelect.value;
+  if (!id) {
     savePresetBtn.disabled = false;
     savePresetBtn.textContent = 'Salva';
     savePresetBtn.classList.remove('dirty');
   } else if (isDirty) {
     savePresetBtn.disabled = false;
-    savePresetBtn.textContent = 'Salva modifiche';
+    savePresetBtn.textContent = isProtectedPreset(id) ? 'Salva come nuovo' : 'Salva modifiche';
     savePresetBtn.classList.add('dirty');
   } else {
     savePresetBtn.disabled = true;
@@ -1926,7 +1877,7 @@ function markDirty() {
 
 function selectPreset(id) {
   presetSelect.value = id;
-  deletePresetBtn.disabled = !id;
+  deletePresetBtn.disabled = !id || isProtectedPreset(id);
   isDirty = false;
   prefs.lastPresetId = id || '';
   savePrefs();
@@ -1946,20 +1897,43 @@ presetSelect.addEventListener('change', () => selectPreset(presetSelect.value));
 presetNameInput.addEventListener('input', markDirty);
 
 savePresetBtn.addEventListener('click', () => {
+  const selectedId = presetSelect.value;
+  const selectedPreset = presets.find(p => p.id === selectedId);
+  const isProtected = isProtectedPreset(selectedId);
   const name = presetNameInput.value.trim();
-  if (!name) {
+
+  if (isProtected) {
+    if (!name || (selectedPreset && name.toLowerCase() === selectedPreset.name.toLowerCase())) {
+      presetsManage.open = true;
+      presetNameInput.value = '';
+      presetNameInput.focus();
+      presetsManage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showManageStatus('La scheda "Rastapower Demo" non si modifica: scrivi un nuovo nome per salvare la tua versione.');
+      return;
+    }
+  } else if (!name) {
     presetsManage.open = true;
     presetNameInput.focus();
+    presetsManage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    showManageStatus('Inserisci un nome per questo allenamento.');
     return;
   }
-  const selectedId = presetSelect.value;
-  if (selectedId) {
+
+  if ((!selectedId || isProtected) && DEFAULT_PRESETS.some(dp => dp.name.toLowerCase() === name.toLowerCase())) {
+    presetsManage.open = true;
+    presetNameInput.focus();
+    showManageStatus('Scegli un nome diverso da "Rastapower Demo".');
+    return;
+  }
+
+  if (selectedId && !isProtected) {
     const idx = presets.findIndex(p => p.id === selectedId);
     if (idx === -1) return;
     presets[idx] = Object.assign({ id: selectedId, name }, collectCurrentConfig());
     savePresets();
     renderPresetsSelect();
     presetSelect.value = selectedId;
+    showManageStatus('Allenamento "' + name + '" aggiornato!');
   } else {
     const id = 'p_' + Date.now();
     presets.push(Object.assign({ id, name }, collectCurrentConfig()));
@@ -1969,21 +1943,19 @@ savePresetBtn.addEventListener('click', () => {
     prefs.lastPresetId = id;
     savePrefs();
     deletePresetBtn.disabled = false;
+    showManageStatus('Nuovo allenamento "' + name + '" salvato!');
   }
+
   presetNameInput.value = name;
   isDirty = false;
   updateSaveButtonState();
-  showManageStatus('Allenamento salvato!');
 });
 
 deletePresetBtn.addEventListener('click', () => {
   const id = presetSelect.value;
+  if (!id || isProtectedPreset(id)) return;
   presets = presets.filter(p => p.id !== id);
   savePresets();
-  if (DEFAULT_PRESET_IDS.includes(id) && !dismissedDefaults.includes(id)) {
-    dismissedDefaults.push(id);
-    saveDismissedDefaults();
-  }
   prefs.lastPresetId = '';
   savePrefs();
   presetNameInput.value = '';
@@ -2018,36 +1990,6 @@ newPresetBtn.addEventListener('click', () => {
   presetNameInput.focus();
 });
 
-/* ---------- Modelli Pronti ---------- */
-const TEMPLATES = {
-  tabata: {
-    name: 'Tabata 20/10',
-    warmupMin: '0', warmupSec: '0', workMin: '0', workSec: '20', restMin: '0', restSec: '10',
-    rounds: '8', cooldownMin: '0', cooldownSec: '0',
-    roundNames: Array(8).fill(''), roundWorkSec: Array(8).fill(20), roundRestSec: Array(8).fill(10)
-  },
-  hiit: {
-    name: 'HIIT 40/20',
-    warmupMin: '1', warmupSec: '0', workMin: '0', workSec: '40', restMin: '0', restSec: '20',
-    rounds: '10', cooldownMin: '1', cooldownSec: '0',
-    roundNames: Array(10).fill(''), roundWorkSec: Array(10).fill(40), roundRestSec: Array(10).fill(20)
-  },
-  emom: {
-    name: 'EMOM 1 min x 10',
-    warmupMin: '0', warmupSec: '0', workMin: '1', workSec: '0', restMin: '0', restSec: '0',
-    rounds: '10', cooldownMin: '0', cooldownSec: '0',
-    roundNames: Array(10).fill(''), roundWorkSec: Array(10).fill(60), roundRestSec: Array(10).fill(0)
-  }
-};
-templateRow.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-tpl]');
-  if (!btn) return;
-  const tpl = TEMPLATES[btn.dataset.tpl];
-  if (!tpl) return;
-  startFreshWorkout(tpl, tpl.name);
-  showManageStatus('Modello "' + tpl.name + '" pronto! Premi Salva se vuoi tenerlo tra i tuoi allenamenti.');
-});
-
 /* ---------- Condivisione & Salvataggio su File ---------- */
 function encodeSharePayload(obj) {
   const bytes = new TextEncoder().encode(JSON.stringify(obj));
@@ -2063,7 +2005,7 @@ function decodeSharePayload(str) {
 }
 
 shareWorkoutBtn.addEventListener('click', async () => {
-  const payload = Object.assign({ name: presetNameInput.value.trim() || 'Allenamento RastaPowerFlow' }, collectCurrentConfig());
+  const payload = Object.assign({ name: getActiveWorkoutName() }, collectCurrentConfig());
   const url = window.location.href.split('#')[0] + '#w=' + encodeSharePayload(payload);
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2076,13 +2018,15 @@ shareWorkoutBtn.addEventListener('click', async () => {
 });
 
 exportPresetsBtn.addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(presets, null, 2)], { type: 'application/json' });
+  const workoutName = getActiveWorkoutName();
+  const payload = Object.assign({ name: workoutName }, collectCurrentConfig());
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'rastapowerflow-allenamenti.json';
+  a.download = toSafeFilename(workoutName) + '.json';
   a.click();
   URL.revokeObjectURL(a.href);
-  showManageStatus('Copia di ' + presets.length + ' allenamenti salvata sul dispositivo.');
+  showManageStatus('Allenamento "' + workoutName + '" salvato sul dispositivo.');
 });
 
 importPresetsBtn.addEventListener('click', () => importFileInput.click());
@@ -2095,16 +2039,25 @@ importFileInput.addEventListener('change', () => {
       const data = JSON.parse(reader.result);
       const list = Array.isArray(data) ? data : [data];
       let added = 0;
+      let lastAddedId = '';
       list.forEach(item => {
         if (!item || typeof item !== 'object' || !item.name) return;
+        const safeName = DEFAULT_PRESETS.some(dp => dp.name.toLowerCase() === String(item.name).trim().toLowerCase())
+          ? item.name + ' (copia)'
+          : item.name;
         const id = 'p_imp_' + Date.now() + '_' + added;
-        presets.push(Object.assign({}, item, { id }));
+        presets.push(Object.assign({}, item, { id, name: safeName }));
+        lastAddedId = id;
         added++;
       });
       if (added > 0) {
         savePresets();
         renderPresetsSelect();
-        showManageStatus('Caricati ' + added + ' allenamenti dal file.');
+        if (lastAddedId) selectPreset(lastAddedId);
+        const loadedPreset = presets.find(p => p.id === lastAddedId);
+        showManageStatus(added === 1 && loadedPreset
+          ? 'Allenamento "' + loadedPreset.name + '" caricato!'
+          : 'Caricati ' + added + ' allenamenti dal file.');
       } else {
         showManageStatus('Nessun allenamento trovato in questo file.');
       }
@@ -2148,11 +2101,9 @@ function renderWorkoutHistory() {
 }
 
 function recordCompletedWorkout() {
-  const preset = presets.find(p => p.id === presetSelect.value);
-  const name = (preset ? preset.name : presetNameInput.value.trim()) || 'Allenamento personalizzato';
   workoutHistory.unshift({
     date: new Date().toISOString(),
-    name,
+    name: getActiveWorkoutName(),
     rounds: totalRounds,
     durationSec: computeTotalDuration()
   });
@@ -2175,7 +2126,10 @@ if (window.location.hash && window.location.hash.startsWith('#w=')) {
   try {
     const shared = decodeSharePayload(window.location.hash.slice(3));
     if (shared && typeof shared === 'object') {
-      startFreshWorkout(shared, shared.name || 'Allenamento condiviso');
+      const sharedName = DEFAULT_PRESETS.some(dp => dp.name.toLowerCase() === String(shared.name || '').trim().toLowerCase())
+        ? shared.name + ' (copia)'
+        : (shared.name || 'Allenamento condiviso');
+      startFreshWorkout(shared, sharedName);
       loadedFromHash = true;
       presetsManage.open = true;
       showManageStatus('Allenamento condiviso caricato! Premi Salva per aggiungerlo ai tuoi.');
