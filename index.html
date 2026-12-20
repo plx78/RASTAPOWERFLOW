@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RastaPowerFlow — Freedom of Power</title>
-<script data-goatcounter="https://plx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
   :root {
     --bg: #080808;
@@ -61,7 +60,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
   }
   .brand-lockup {
@@ -97,8 +96,8 @@
     min-width: 260px;
   }
   .header-nav select {
-    flex: 0 1 280px;
-    min-width: 150px;
+    flex: 0 1 250px;
+    min-width: 140px;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -111,28 +110,48 @@
   .header-nav select:focus { outline: none; border-color: var(--accent); }
 
   .nav-btn {
-    padding: 9px 13px;
+    padding: 9px 12px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--text-secondary);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 5px;
   }
   .nav-btn:hover:not(:disabled) { background: #222; color: var(--text); }
+  .nav-btn.load {
+    color: var(--text);
+    border-color: #3a3a3a;
+  }
+  .nav-btn.load:hover { border-color: var(--accent); }
   .nav-btn.active,
   .nav-btn.open {
     border-color: var(--accent);
     color: #fff;
   }
-  .nav-btn svg { width: 15px; height: 15px; transition: transform 0.3s; }
+  .nav-btn svg { width: 15px; height: 15px; transition: transform 0.3s; flex-shrink: 0; }
   .nav-btn.open svg { transform: rotate(60deg); }
+
+  /* Top Status Banner */
+  .top-status {
+    width: 100%;
+    background: #141414;
+    border-bottom: 2px solid var(--accent);
+    color: var(--text);
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 14px;
+    display: none;
+  }
+  .top-status.visible { display: block; }
 
   /* Settings Drawer */
   .settings-drawer {
@@ -677,7 +696,7 @@
   .round-time-mini-group .sep { color: var(--text-secondary); font-size: 12px; font-weight: 700; }
   .round-row-actions { display: flex; gap: 4px; }
 
-  /* Preset Save & Share */
+  /* Preset Save */
   .presets-save-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .presets-save-row:last-child { margin-bottom: 0; }
   .presets-save-row input[type="text"] {
@@ -734,14 +753,6 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin: 12px 0 6px;
-  }
-  .status-toast {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    min-height: 16px;
-    margin-top: 6px;
-    line-height: 1.35;
   }
   #factoryResetBtn.armed {
     background: #e2141f;
@@ -814,6 +825,7 @@
   /* Gym / Fullscreen Mode */
   body.gym-mode .announcement-bar,
   body.gym-mode .site-header,
+  body.gym-mode .top-status,
   body.gym-mode .settings-drawer,
   body.gym-mode .setup-col,
   body.gym-mode .round-names-details,
@@ -964,14 +976,15 @@
   .picker-item:hover { border-color: var(--accent); background: #222; }
   .picker-badge { font-size: 11px; color: var(--accent); font-weight: 800; flex-shrink: 0; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .hero-grid { grid-template-columns: 1fr; }
-    .header-nav { flex: 1 1 100%; justify-content: stretch; }
+    .header-nav { flex: 1 1 100%; justify-content: stretch; flex-wrap: wrap; }
     .header-nav select { flex: 1 1 100%; }
+    .nav-btn { flex: 1 1 auto; }
   }
   @media (max-width: 540px) {
-    .header-nav { flex-wrap: wrap; }
-    .nav-btn { flex: 1; justify-content: center; }
+    .nav-btn { padding: 9px 8px; font-size: 11.5px; }
+    .nav-btn .opt-text { display: none; }
     .buttons { flex-wrap: wrap; }
     button#resetBtn { flex: 1 1 100%; }
     .round-names-list { grid-template-columns: 1fr; }
@@ -992,15 +1005,19 @@
 
     <nav class="header-nav" aria-label="Controlli rapidi">
       <select id="presetSelect" aria-label="Seleziona allenamento"></select>
-      <button class="nav-btn active" id="voiceQuickBtn" type="button" title="Attiva o disattiva guida vocale">🎙️ Voce ON</button>
+      <button class="nav-btn load" id="importPresetsBtn" type="button" title="Carica un allenamento salvato dal dispositivo">📂 Carica</button>
+      <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+      <button class="nav-btn active" id="voiceQuickBtn" type="button" title="Attiva o disattiva guida vocale">🎙️ Voce</button>
       <button class="nav-btn save" id="savePresetBtn" disabled>Salva</button>
-      <button class="nav-btn" id="settingsToggle" type="button" title="Impostazioni">
+      <button class="nav-btn" id="settingsToggle" type="button" title="Opzioni" aria-label="Opzioni">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        Opzioni
+        <span class="opt-text">Opzioni</span>
       </button>
     </nav>
   </div>
 </header>
+
+<div class="top-status" id="topStatus" role="status" aria-live="polite"></div>
 
 <!-- Settings Drawer -->
 <section class="settings-drawer" id="settingsPanel" aria-label="Impostazioni">
@@ -1147,21 +1164,17 @@
       </div>
 
       <details class="presets-manage" id="presetsManage">
-        <summary>Crea, salva e condividi</summary>
+        <summary>Gestisci schede</summary>
         <div class="presets-save-row">
           <input type="text" id="presetNameInput" placeholder="Nome allenamento (es. Circuito sera)" maxlength="40">
           <button class="preset-btn new" id="newPresetBtn">+ Nuovo</button>
           <button class="preset-btn delete" id="deletePresetBtn" disabled>Elimina</button>
         </div>
 
-        <div class="preset-sublabel">Condividi o salva copia</div>
+        <div class="preset-sublabel">Copia di sicurezza</div>
         <div class="presets-save-row">
-          <button class="preset-btn" id="shareWorkoutBtn" type="button">🔗 Condividi con un amico</button>
           <button class="preset-btn" id="exportPresetsBtn" type="button">💾 Salva allenamento sul telefono</button>
-          <button class="preset-btn" id="importPresetsBtn" type="button">📂 Carica allenamenti salvati</button>
-          <input type="file" id="importFileInput" accept="application/json,.json" hidden>
         </div>
-        <div class="status-toast" id="manageStatus"></div>
       </details>
     </aside>
   </div>
@@ -1294,11 +1307,10 @@ const deletePresetBtn = document.getElementById('deletePresetBtn');
 const presetNameInput = document.getElementById('presetNameInput');
 const savePresetBtn = document.getElementById('savePresetBtn');
 const newPresetBtn = document.getElementById('newPresetBtn');
-const shareWorkoutBtn = document.getElementById('shareWorkoutBtn');
 const exportPresetsBtn = document.getElementById('exportPresetsBtn');
 const importPresetsBtn = document.getElementById('importPresetsBtn');
 const importFileInput = document.getElementById('importFileInput');
-const manageStatus = document.getElementById('manageStatus');
+const topStatus = document.getElementById('topStatus');
 
 const historyList = document.getElementById('historyList');
 const historyCount = document.getElementById('historyCount');
@@ -1429,7 +1441,7 @@ function applySound(sound) {
 
 function applyVoice(enabled) {
   voiceQuickBtn.classList.toggle('active', enabled);
-  voiceQuickBtn.textContent = enabled ? '🎙️ Voce ON' : '🔇 Voce OFF';
+  voiceQuickBtn.textContent = enabled ? '🎙️ Voce' : '🔇 Muto';
   document.querySelectorAll('#voiceOptions .option-btn').forEach(btn => {
     btn.classList.toggle('selected', (btn.dataset.voice === '1') === enabled);
   });
@@ -1640,6 +1652,7 @@ pasteApplyBtn.addEventListener('click', () => {
   renderRoundNameInputs();
   if (state === 'idle') reset();
   closePasteModal();
+  showStatus('Inseriti ' + lines.length + ' esercizi nella sequenza.');
 });
 
 /* ---------- Fullscreen / Gym Mode ---------- */
@@ -2035,10 +2048,16 @@ function applyConfig(cfg) {
 
 let isDirty = false;
 let toastTimer = null;
-function showManageStatus(msg) {
-  manageStatus.textContent = msg;
+function showStatus(msg) {
+  topStatus.textContent = msg;
+  topStatus.classList.toggle('visible', !!msg);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { manageStatus.textContent = ''; }, 4500);
+  if (msg) {
+    toastTimer = setTimeout(() => {
+      topStatus.textContent = '';
+      topStatus.classList.remove('visible');
+    }, 4500);
+  }
 }
 
 function updateSaveButtonState() {
@@ -2049,7 +2068,7 @@ function updateSaveButtonState() {
     savePresetBtn.classList.remove('dirty');
   } else if (isDirty) {
     savePresetBtn.disabled = false;
-    savePresetBtn.textContent = isProtectedPreset(id) ? 'Salva come nuovo' : 'Salva modifiche';
+    savePresetBtn.textContent = isProtectedPreset(id) ? 'Salva nuovo' : 'Salva';
     savePresetBtn.classList.add('dirty');
   } else {
     savePresetBtn.disabled = true;
@@ -2097,21 +2116,21 @@ savePresetBtn.addEventListener('click', () => {
       presetNameInput.value = '';
       presetNameInput.focus();
       presetsManage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      showManageStatus('La scheda "Rastapower Demo" non si modifica: scrivi un nuovo nome per salvare la tua versione.');
+      showStatus('La scheda "Rastapower Demo" non si modifica: scrivi un nuovo nome in basso per salvare la tua versione.');
       return;
     }
   } else if (!name) {
     presetsManage.open = true;
     presetNameInput.focus();
     presetsManage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    showManageStatus('Inserisci un nome per questo allenamento.');
+    showStatus('Inserisci un nome per questo allenamento.');
     return;
   }
 
   if ((!selectedId || isProtected) && DEFAULT_PRESETS.some(dp => dp.name.toLowerCase() === name.toLowerCase())) {
     presetsManage.open = true;
     presetNameInput.focus();
-    showManageStatus('Scegli un nome diverso da "Rastapower Demo".');
+    showStatus('Scegli un nome diverso da "Rastapower Demo".');
     return;
   }
 
@@ -2122,7 +2141,7 @@ savePresetBtn.addEventListener('click', () => {
     savePresets();
     renderPresetsSelect();
     presetSelect.value = selectedId;
-    showManageStatus('Allenamento "' + name + '" aggiornato!');
+    showStatus('Allenamento "' + name + '" aggiornato!');
   } else {
     const id = 'p_' + Date.now();
     presets.push(Object.assign({ id, name }, collectCurrentConfig()));
@@ -2132,7 +2151,7 @@ savePresetBtn.addEventListener('click', () => {
     prefs.lastPresetId = id;
     savePrefs();
     deletePresetBtn.disabled = false;
-    showManageStatus('Nuovo allenamento "' + name + '" salvato!');
+    showStatus('Nuovo allenamento "' + name + '" salvato!');
   }
 
   presetNameInput.value = name;
@@ -2151,7 +2170,7 @@ deletePresetBtn.addEventListener('click', () => {
   isDirty = false;
   renderPresetsSelect();
   updateSaveButtonState();
-  showManageStatus('Allenamento eliminato.');
+  showStatus('Allenamento eliminato.');
 });
 
 function startFreshWorkout(cfg, suggestedName) {
@@ -2181,33 +2200,7 @@ newPresetBtn.addEventListener('click', () => {
   presetNameInput.focus();
 });
 
-/* ---------- Condivisione & Salvataggio su File ---------- */
-function encodeSharePayload(obj) {
-  const bytes = new TextEncoder().encode(JSON.stringify(obj));
-  let bin = '';
-  bytes.forEach(b => bin += String.fromCharCode(b));
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-function decodeSharePayload(str) {
-  const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
-  const bin = atob(b64);
-  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-  return JSON.parse(new TextDecoder().decode(bytes));
-}
-
-shareWorkoutBtn.addEventListener('click', async () => {
-  const payload = Object.assign({ name: getActiveWorkoutName() }, collectCurrentConfig());
-  const url = window.location.href.split('#')[0] + '#w=' + encodeSharePayload(payload);
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(url);
-      showManageStatus('Link copiato! Ora puoi incollarlo su WhatsApp o dove vuoi.');
-      return;
-    }
-  } catch (e) {}
-  window.prompt('Copia questo link e invialo a un amico:', url);
-});
-
+/* ---------- Salvataggio & Caricamento da File ---------- */
 exportPresetsBtn.addEventListener('click', () => {
   const workoutName = getActiveWorkoutName();
   const payload = Object.assign({ name: workoutName }, collectCurrentConfig());
@@ -2217,7 +2210,7 @@ exportPresetsBtn.addEventListener('click', () => {
   a.download = toSafeFilename(workoutName) + '.json';
   a.click();
   URL.revokeObjectURL(a.href);
-  showManageStatus('Allenamento "' + workoutName + '" salvato sul dispositivo.');
+  showStatus('Allenamento "' + workoutName + '" salvato sul dispositivo.');
 });
 
 importPresetsBtn.addEventListener('click', () => importFileInput.click());
@@ -2246,14 +2239,14 @@ importFileInput.addEventListener('change', () => {
         renderPresetsSelect();
         if (lastAddedId) selectPreset(lastAddedId);
         const loadedPreset = presets.find(p => p.id === lastAddedId);
-        showManageStatus(added === 1 && loadedPreset
+        showStatus(added === 1 && loadedPreset
           ? 'Allenamento "' + loadedPreset.name + '" caricato!'
           : 'Caricati ' + added + ' allenamenti dal file.');
       } else {
-        showManageStatus('Nessun allenamento trovato in questo file.');
+        showStatus('Nessun allenamento trovato in questo file.');
       }
     } catch (e) {
-      showManageStatus('File non valido: scegli un file salvato da RastaPowerFlow.');
+      showStatus('File non valido: scegli un file salvato da RastaPowerFlow.');
     }
     importFileInput.value = '';
   };
@@ -2317,30 +2310,12 @@ applySound(prefs.sound);
 applyVoice(prefs.voice);
 applyPrepSec(prefs.prepSec);
 
-let loadedFromHash = false;
-if (window.location.hash && window.location.hash.startsWith('#w=')) {
-  try {
-    const shared = decodeSharePayload(window.location.hash.slice(3));
-    if (shared && typeof shared === 'object') {
-      const sharedName = DEFAULT_PRESETS.some(dp => dp.name.toLowerCase() === String(shared.name || '').trim().toLowerCase())
-        ? shared.name + ' (copia)'
-        : (shared.name || 'Allenamento condiviso');
-      startFreshWorkout(shared, sharedName);
-      loadedFromHash = true;
-      presetsManage.open = true;
-      showManageStatus('Allenamento condiviso caricato! Premi Salva per aggiungerlo ai tuoi.');
-    }
-  } catch (e) {}
-}
-
-if (!loadedFromHash) {
-  if (presets.length > 0) {
-    const initialId = presets.some(p => p.id === prefs.lastPresetId) ? prefs.lastPresetId : presets[0].id;
-    selectPreset(initialId);
-  } else {
-    renderRoundNameInputs();
-    updateSaveButtonState();
-  }
+if (presets.length > 0) {
+  const initialId = presets.some(p => p.id === prefs.lastPresetId) ? prefs.lastPresetId : presets[0].id;
+  selectPreset(initialId);
+} else {
+  renderRoundNameInputs();
+  updateSaveButtonState();
 }
 
 /* ---------- Settings & Factory Reset ---------- */
@@ -2366,7 +2341,7 @@ factoryResetBtn.addEventListener('click', () => {
   ['rastatimer-presets', 'rastatimer-prefs', 'rastatimer-round-name-history', 'rastatimer-dismissed-defaults', 'rastatimer-migration-v2', HISTORY_KEY].forEach(key => {
     try { localStorage.removeItem(key); } catch (e) {}
   });
-  window.location.href = window.location.href.split('#')[0];
+  window.location.reload();
 });
 
 settingsToggle.addEventListener('click', () => {
@@ -2591,7 +2566,7 @@ function renderNextUp() {
   }
   if (phase === 'warmup') {
     const firstName = prefs.roundNames[0];
-    const cycTag = totalCycles > 1 ? 'sessione 1/' + totalCycles + ' &middot; ' : '';
+    const cycTag = totalCycles > 1 ? 'Sessione 1/' + totalCycles + ' &middot; ' : '';
     nextUpDisplay.innerHTML = 'Prossimo: <strong>' + cycTag + (firstName ? escapeHtml(firstName) : 'Esercizio 1') + '</strong>';
     nextUpDisplay.style.display = 'block';
   } else if (phase === 'work') {
@@ -2601,7 +2576,7 @@ function renderNextUp() {
       nextUpDisplay.style.display = 'block';
     } else if (currentCycle < totalCycles) {
       const firstName = prefs.roundNames[0];
-      nextUpDisplay.innerHTML = 'Dopo: <strong>sessione ' + (currentCycle + 1) + '/' + totalCycles + ' &middot; ' + (firstName ? escapeHtml(firstName) : 'Esercizio 1') + '</strong>';
+      nextUpDisplay.innerHTML = 'Dopo: <strong>Sessione ' + (currentCycle + 1) + '/' + totalCycles + ' &middot; ' + (firstName ? escapeHtml(firstName) : 'Esercizio 1') + '</strong>';
       nextUpDisplay.style.display = 'block';
     } else if (getDuration(cooldownMin, cooldownSec) > 0) {
       nextUpDisplay.innerHTML = 'Dopo: <strong>Defaticamento</strong>';
@@ -2616,7 +2591,7 @@ function renderNextUp() {
 
 function render() {
   timeDisplay.textContent = fmt(Math.max(0, timeLeft));
-  const cycPrefix = totalCycles > 1 ? 'sessione ' + currentCycle + '/' + totalCycles + ' &middot; ' : '';
+  const cycPrefix = totalCycles > 1 ? 'Sessione ' + currentCycle + '/' + totalCycles + ' &middot; ' : '';
   const unitLabel = totalCycles > 1 ? 'Es. ' : 'Round ';
 
   if (phase === 'work') {
@@ -2627,11 +2602,11 @@ function render() {
     const nextCycle = isNextCycle ? currentCycle + 1 : currentCycle;
     const nextRound = isNextCycle ? 1 : currentRound + 1;
     const nextName = prefs.roundNames[nextRound - 1];
-    const nextCycPrefix = totalCycles > 1 ? 'sessione ' + nextCycle + '/' + totalCycles + ' &middot; ' : '';
+    const nextCycPrefix = totalCycles > 1 ? 'Sessione ' + nextCycle + '/' + totalCycles + ' &middot; ' : '';
     roundDisplay.innerHTML = 'Prossimo: ' + nextCycPrefix + unitLabel + nextRound + ' / ' + totalRounds + (nextName ? ' <span class="round-name">&middot; ' + renderExerciseName(nextName) + '</span>' : '');
   } else if (phase === 'cycleRest') {
     const firstName = prefs.roundNames[0];
-    roundDisplay.innerHTML = 'Fine sessione ' + currentCycle + '/' + totalCycles + ' &middot; Prossimo: ' + (firstName ? '<span class="round-name">' + renderExerciseName(firstName) + '</span>' : 'sessione ' + (currentCycle + 1));
+    roundDisplay.innerHTML = 'Fine Sessione ' + currentCycle + '/' + totalCycles + ' &middot; Prossimo: ' + (firstName ? '<span class="round-name">' + renderExerciseName(firstName) + '</span>' : 'Sessione ' + (currentCycle + 1));
   } else if (phase === 'prep') {
     const firstName = prefs.roundNames[0];
     roundDisplay.innerHTML = 'Preparati &middot; ' + cycPrefix + unitLabel + '1 / ' + totalRounds + (firstName ? ' <span class="round-name">&middot; ' + renderExerciseName(firstName) + '</span>' : '');
@@ -2664,7 +2639,7 @@ function enterWork(alreadyAnnounced) {
   playPhaseSignal('work');
   const name = cleanVoiceName(prefs.roundNames[currentRound - 1]);
   if (alreadyAnnounced) {
-    speak(currentRound === 1 && currentCycle > 1 ? 'sessione ' + currentCycle + ', via!' : 'Via!');
+    speak(currentRound === 1 && currentCycle > 1 ? 'Sessione ' + currentCycle + ', via!' : 'Via!');
   } else {
     speak(name ? name + ', via!' : 'Esercizio ' + currentRound + ', via!');
   }
