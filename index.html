@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RastaPowerFlow — Freedom of Power</title>
-  <script data-goatcounter="https://plx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://plx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
   :root {
     --bg: #080808;
@@ -96,7 +96,7 @@
     min-width: 260px;
   }
   .header-nav select {
-    flex: 0 1 250px;
+    flex: 0 1 240px;
     min-width: 140px;
     background: var(--card);
     border: 1px solid var(--border);
@@ -110,7 +110,7 @@
   .header-nav select:focus { outline: none; border-color: var(--accent); }
 
   .nav-btn {
-    padding: 9px 12px;
+    padding: 9px 11px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
     background: var(--card);
@@ -575,6 +575,11 @@
     color: var(--text-secondary);
     font-weight: 600;
   }
+  .round-toolbar-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
 
   /* Round Rows */
   .round-names-list {
@@ -856,7 +861,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: 9998;
     display: none;
     align-items: center;
     justify-content: center;
@@ -864,6 +869,7 @@
     background: rgba(0,0,0,0.84);
     backdrop-filter: blur(4px);
   }
+  #roundVideoModal { z-index: 9999; }
   .modal-backdrop.open { display: flex; }
   .modal-dialog {
     width: min(920px, 96vw);
@@ -876,6 +882,7 @@
     max-height: 90vh;
   }
   .modal-dialog.picker-dialog { width: min(480px, 96vw); }
+  .modal-dialog.catalog-dialog { width: min(640px, 96vw); }
   .modal-header {
     display: flex;
     align-items: center;
@@ -976,6 +983,53 @@
   .picker-item:hover { border-color: var(--accent); background: #222; }
   .picker-badge { font-size: 11px; color: var(--accent); font-weight: 800; flex-shrink: 0; }
 
+  .catalog-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #181818;
+  }
+  .catalog-item-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 0;
+    flex: 1;
+  }
+  .catalog-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .catalog-add-btn {
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: rgba(226, 20, 31, 0.14);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .catalog-add-btn:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); }
+  .catalog-add-btn.added { background: #1d9e75; border-color: #1d9e75; }
+  .catalog-status {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .catalog-status strong { color: var(--text); }
+
   @media (max-width: 960px) {
     .hero-grid { grid-template-columns: 1fr; }
     .header-nav { flex: 1 1 100%; justify-content: stretch; flex-wrap: wrap; }
@@ -983,12 +1037,13 @@
     .nav-btn { flex: 1 1 auto; }
   }
   @media (max-width: 540px) {
-    .nav-btn { padding: 9px 8px; font-size: 11.5px; }
+    .nav-btn { padding: 8px 6px; font-size: 11px; }
     .nav-btn .opt-text { display: none; }
     .buttons { flex-wrap: wrap; }
     button#resetBtn { flex: 1 1 100%; }
     .round-names-list { grid-template-columns: 1fr; }
     .round-name-bottom { padding-left: 0; }
+    .catalog-item { flex-wrap: wrap; }
   }
 </style>
 </head>
@@ -1005,10 +1060,11 @@
 
     <nav class="header-nav" aria-label="Controlli rapidi">
       <select id="presetSelect" aria-label="Seleziona allenamento"></select>
+      <button class="nav-btn load" id="catalogBtn" type="button" title="Catalogo ufficiale esercizi e video RastaPower">📚 Esercizi</button>
       <button class="nav-btn load" id="importPresetsBtn" type="button" title="Carica un allenamento salvato dal dispositivo">📂 Carica</button>
       <input type="file" id="importFileInput" accept="application/json,.json" hidden>
       <button class="nav-btn active" id="voiceQuickBtn" type="button" title="Attiva o disattiva guida vocale">🎙️ Voce</button>
-      <button class="nav-btn save" id="savePresetBtn" disabled>Salva</button>
+      <button class="nav-btn save" id="savePresetBtn">Salva</button>
       <button class="nav-btn" id="settingsToggle" type="button" title="Opzioni" aria-label="Opzioni">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         <span class="opt-text">Opzioni</span>
@@ -1084,10 +1140,10 @@
       <div class="display-card">
         <button class="fullscreen-btn" id="fullscreenBtn" type="button" title="Schermo intero (F)" aria-label="Schermo intero">⛶</button>
         <div class="phase-badge" id="phaseBadge"></div>
-        <div class="time" id="timeDisplay">01:00</div>
-        <div class="round-info" id="roundDisplay">Riscaldamento</div>
+        <div class="time" id="timeDisplay">00:40</div>
+        <div class="round-info" id="roundDisplay">Round 1 / 4</div>
         <div class="next-up" id="nextUpDisplay"></div>
-        <div class="total-meta" id="totalMeta">Durata totale: <strong id="totalDurationValue">0 sec</strong></div>
+        <div class="total-meta" id="totalMeta">Durata totale: <strong id="totalDurationValue">3 min 40 sec</strong></div>
 
         <div class="progress-track" id="barLayout">
           <div class="progress-bar" id="progressBar"></div>
@@ -1115,7 +1171,7 @@
           <div class="field">
             <label>Riscaldamento</label>
             <div class="time-group" id="warmupGroup">
-              <div class="time-unit"><input type="number" id="warmupMin" value="1" min="0" max="99" aria-label="minuti riscaldamento"><span class="unit-label">min</span></div>
+              <div class="time-unit"><input type="number" id="warmupMin" value="0" min="0" max="99" aria-label="minuti riscaldamento"><span class="unit-label">min</span></div>
               <span class="sep">:</span>
               <div class="time-unit"><input type="number" id="warmupSec" value="0" min="0" max="59" aria-label="secondi riscaldamento"><span class="unit-label">sec</span></div>
             </div>
@@ -1123,7 +1179,7 @@
           <div class="field">
             <label>Defaticamento</label>
             <div class="time-group" id="cooldownGroup">
-              <div class="time-unit"><input type="number" id="cooldownMin" value="1" min="0" max="99" aria-label="minuti defaticamento"><span class="unit-label">min</span></div>
+              <div class="time-unit"><input type="number" id="cooldownMin" value="0" min="0" max="99" aria-label="minuti defaticamento"><span class="unit-label">min</span></div>
               <span class="sep">:</span>
               <div class="time-unit"><input type="number" id="cooldownSec" value="0" min="0" max="59" aria-label="secondi defaticamento"><span class="unit-label">sec</span></div>
             </div>
@@ -1133,7 +1189,7 @@
             <div class="time-group" id="workGroup">
               <div class="time-unit"><input type="number" id="workMin" value="0" min="0" max="99" aria-label="minuti tempo lavoro"><span class="unit-label">min</span></div>
               <span class="sep">:</span>
-              <div class="time-unit"><input type="number" id="workSec" value="30" min="0" max="59" aria-label="secondi tempo lavoro"><span class="unit-label">sec</span></div>
+              <div class="time-unit"><input type="number" id="workSec" value="40" min="0" max="59" aria-label="secondi tempo lavoro"><span class="unit-label">sec</span></div>
             </div>
           </div>
           <div class="field">
@@ -1141,12 +1197,12 @@
             <div class="time-group" id="restGroup">
               <div class="time-unit"><input type="number" id="restMin" value="0" min="0" max="99" aria-label="minuti recupero"><span class="unit-label">min</span></div>
               <span class="sep">:</span>
-              <div class="time-unit"><input type="number" id="restSec" value="15" min="0" max="59" aria-label="secondi recupero"><span class="unit-label">sec</span></div>
+              <div class="time-unit"><input type="number" id="restSec" value="20" min="0" max="59" aria-label="secondi recupero"><span class="unit-label">sec</span></div>
             </div>
           </div>
           <div class="field single">
             <label for="roundsInput">Esercizi per sessione</label>
-            <input type="number" id="roundsInput" value="8" min="1" max="50" step="1">
+            <input type="number" id="roundsInput" value="4" min="1" max="100" step="1">
           </div>
           <div class="field single">
             <label for="cyclesInput">Numero sessioni</label>
@@ -1184,7 +1240,10 @@
     <summary>Sequenza esercizi &amp; tempi nella sessione <span class="summary-count" id="roundNamesCount">(0)</span></summary>
     <div class="round-toolbar">
       <span class="round-toolbar-hint">Scrivi gli esercizi della sessione una volta sola: verranno ripetuti per tutte le sessioni.</span>
-      <button type="button" class="preset-btn" id="pasteListBtn" style="flex:0 0 auto;">📋 Incolla lista</button>
+      <div class="round-toolbar-actions">
+        <button type="button" class="preset-btn" id="openCatalogFromListBtn" style="flex:0 0 auto;">📚 Dal catalogo</button>
+        <button type="button" class="preset-btn" id="pasteListBtn" style="flex:0 0 auto;">📋 Incolla lista</button>
+      </div>
     </div>
     <div class="round-names-list" id="roundNamesList"></div>
   </details>
@@ -1204,6 +1263,22 @@
     <a class="site-link" href="https://rastapower.it" target="_blank" rel="noopener noreferrer">rastapower.it ↗</a>
   </div>
 </footer>
+
+<!-- Catalog Modal -->
+<div id="catalogModal" class="modal-backdrop" aria-hidden="true">
+  <div class="modal-dialog catalog-dialog" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
+    <div class="modal-header">
+      <div id="catalogTitle" class="modal-title">📚 Catalogo Ufficiale RastaPower (59 esercizi)</div>
+      <button id="catalogClose" class="modal-close" type="button" aria-label="Chiudi catalogo">×</button>
+    </div>
+    <div class="picker-body">
+      <div class="paste-hint">Archivio di consultazione di tutti gli esercizi ufficiali. Guarda i video per imparare i movimenti o premi <strong>+ Aggiungi</strong> per inserirli nella tua scheda.</div>
+      <input type="text" id="catalogSearch" class="picker-search" placeholder="Cerca esercizio (es. Samurai, Wildbag, Clock...)">
+      <div class="catalog-status" id="catalogStatus"></div>
+      <div class="picker-list" id="catalogList"></div>
+    </div>
+  </div>
+</div>
 
 <!-- Video Modal -->
 <div id="roundVideoModal" class="modal-backdrop" aria-hidden="true">
@@ -1300,7 +1375,9 @@ const testVoiceBtn = document.getElementById('testVoiceBtn');
 const roundNamesList = document.getElementById('roundNamesList');
 const roundNamesCount = document.getElementById('roundNamesCount');
 const pasteListBtn = document.getElementById('pasteListBtn');
+const openCatalogFromListBtn = document.getElementById('openCatalogFromListBtn');
 
+const catalogBtn = document.getElementById('catalogBtn');
 const presetSelect = document.getElementById('presetSelect');
 const presetsManage = document.getElementById('presetsManage');
 const deletePresetBtn = document.getElementById('deletePresetBtn');
@@ -1324,11 +1401,11 @@ const COUNTDOWN_WORDS = { 3: 'Tre', 2: 'Due', 1: 'Uno' };
 let state = 'idle'; // 'idle' | 'running' | 'paused'
 let phase = 'work'; // 'prep' | 'warmup' | 'work' | 'rest' | 'cycleRest' | 'cooldown'
 let currentRound = 1;
-let totalRounds = 8;
+let totalRounds = 4;
 let currentCycle = 1;
 let totalCycles = 1;
-let timeLeft = 30;
-let phaseDuration = 30;
+let timeLeft = 40;
+let phaseDuration = 40;
 let phaseEndTime = 0;
 let intervalId = null;
 let wakeLock = null;
@@ -1344,51 +1421,67 @@ const phaseLabel = {
   cooldown: 'Defaticamento'
 };
 
-const DEFAULT_PRESETS = [
-  {
-    id: 'p_demo_rastapower',
-    name: 'Rastapower Demo',
-    warmupMin: '1', warmupSec: '0',
-    workMin: '0', workSec: '30',
-    restMin: '0', restSec: '15',
-    rounds: '26',
-    cycles: '1',
-    cycleRestMin: '0', cycleRestSec: '0',
-    cooldownMin: '1', cooldownSec: '0',
-    roundNames: [
-      'Rastapower Sakara',
-      'Rastapower Jungle',
-      'Rastapower Clock',
-      'Rastapower Samurai Inverted',
-      'Rastapower Samurai',
-      'Rastapower - Double Bells',
-      'Rastapower Lumberjack',
-      'Rastapower - Triswitch',
-      'Rastapower - Conan',
-      'Rastapower - Thor',
-      'Rastapower - Fisherman',
-      'Rastapower - Baby',
-      'Rastapower - Baseball Fury',
-      'Rastapower - Wildbag Rocket',
-      'Rastapower - Twist',
-      'Rastapower - Eagle',
-      'Rastapower Around - Plus',
-      'Rastapower - Around',
-      'Rastapower - Tormentor',
-      'Rastapower - Dead Man Walking',
-      'Rastapower One Two',
-      'Rastapower Halo',
-      'Rastapower Tornado',
-      'Rastapower Bridge',
-      'Rastapower Rastapower',
-      'Rastapower Lumberjack'
-    ]
-  }
+const CATALOG_EXERCISES = [
+  'Rastapower - Six Twelve',
+  'Rastapower - Ugly Rope',
+  'Rastapower - Powerslave',
+  'Rastapower - Berserker',
+  'Rastapower - Uppercut',
+  'Rastapower - 45',
+  'Rastapower Stamford Bridge Cocktail',
+  'Rastapower Knight Cocktail',
+  'Rastapower Swing and Rastaelasta',
+  'Plank and Rastapower',
+  'Rastapower Cocktail Fly Away',
+  'Rastapower - Nunchaku',
+  'Rastapower - Hammer Throw',
+  'Rastapower Elastic Trunk',
+  'Rasta Wildbag Conditioning',
+  'Rastapower - Lion',
+  'Rastapower Alan',
+  'Rastapower - Cross',
+  'Rastapower Wildbag',
+  'Rastapower Wildbag (Handle)',
+  'Rastapower Shin Conditioning',
+  'Rastapower Samurai Surprise',
+  'Rastapower Sakara',
+  'Rastapower Clock',
+  'Rastapower Jungle',
+  'Rastapower Silver Back',
+  'Rastapower Wildbag with Elasta',
+  'Rastapower Samurai Inverted',
+  'Rastapower Samurai',
+  'Rastapower Cocktail n°1',
+  'Rastapower Victory',
+  'Rastapower Hells Bells',
+  'Rastapower - Double Bells',
+  'Rasta Elasta Strengthening',
+  'Rastapower Judo Throwing',
+  'Rastapower - Triswitch',
+  'Rastapower - Conan',
+  'Rastapower - Thor',
+  'Rastapower - Fisherman',
+  'Rastapower - Baby',
+  'Rastapower - Baseball Fury',
+  'Rastapower - Wildbag Rocket',
+  'Rastapower - Swing',
+  'Rastapower - Eagle',
+  'Rastapower Around - Plus',
+  'Rastapower - Around',
+  'Rastapower - Tormentor',
+  'Rastapower - Dead Man Walking',
+  'Rastapower One Two',
+  'Rastapower Halo',
+  'Rastapower Tornado',
+  'Rastapower Bridge',
+  'Rastapower Launch',
+  'Rastapower Lumberjack',
+  'Rasta Attack',
+  'Rastapower Combo Centurion',
+  'Rasta Power Smash',
+  'Rasta Bell',
+  'Rastapower Rastapower'
 ];
-const DEFAULT_PRESET_IDS = DEFAULT_PRESETS.map(p => p.id);
-function isProtectedPreset(id) {
-  return DEFAULT_PRESET_IDS.includes(id);
-}
 
 /* ---------- Preferences ---------- */
 let prefs = {
@@ -1398,9 +1491,9 @@ let prefs = {
   voice: true,
   prepSec: 5,
   lastPresetId: '',
-  roundNames: [],
-  roundWorkSec: [],
-  roundRestSec: []
+  roundNames: ['', '', '', ''],
+  roundWorkSec: [40, 40, 40, 40],
+  roundRestSec: [20, 20, 20, 20]
 };
 try {
   const saved = localStorage.getItem('rastatimer-prefs');
@@ -1453,16 +1546,48 @@ function applyPrepSec(sec) {
   });
 }
 
-/* ---------- Exercise Videos & Modal ---------- */
+/* ---------- Exercise Videos & Modals ---------- */
 const EXERCISE_VIDEO_URLS = {
+  'Rastapower - Six Twelve': 'https://www.youtube.com/watch?v=mthyHGG10Bc',
+  'Rastapower - Ugly Rope': 'https://www.youtube.com/watch?v=jf2kdWUoKNI',
+  'Rastapower - Powerslave': 'https://www.youtube.com/watch?v=Ox4ydoxw6ZQ',
+  'Rastapower - Berserker': 'https://www.youtube.com/watch?v=mqTNqhkPzhY',
+  'Rastapower - Uppercut': 'https://www.youtube.com/watch?v=4JHMm_neL-E',
+  'Rastapower - 45': 'https://www.youtube.com/watch?v=kKBsIkSMseY',
+  'Rastapower - Forty Five': 'https://www.youtube.com/watch?v=kKBsIkSMseY',
+  'Rastapower Stamford Bridge Cocktail': 'https://www.youtube.com/watch?v=wDwa9OtjTd4',
+  'Rastapower Knight Cocktail': 'https://www.youtube.com/watch?v=kbPtfCq50_s',
+  'Rastapower Swing and Rastaelasta': 'https://www.youtube.com/watch?v=3LI5GkUPYiY',
+  'Plank and Rastapower': 'https://www.youtube.com/watch?v=Zv7PZWkyxPI',
+  'Rastapower Cocktail Fly Away': 'https://www.youtube.com/watch?v=XIbJvrPQXoM',
+  'Rastapower - Nunchaku': 'https://www.youtube.com/watch?v=hLjr5TOeqAE',
+  'Rastapower - Hammer Throw': 'https://www.youtube.com/watch?v=V5TEyCZln4A',
+  'Rastapower Elastic Trunk': 'https://www.youtube.com/watch?v=7zoiTSWZMl0',
+  'Rasta Wildbag Conditioning': 'https://www.youtube.com/watch?v=Xu4r9YEl_yI',
+  'Rastapower - Lion': 'https://www.youtube.com/watch?v=9RHTFJaPFkk',
+  'Rastapower Alan': 'https://www.youtube.com/watch?v=tk6VoRHaxuU',
+  'Rastapower - Cross': 'https://www.youtube.com/watch?v=YCDF9j44Q-E',
   'Rastapower Wildbag': 'https://www.youtube.com/watch?v=ZKM4fFJA-eo',
-  'Rastapower Sakara': 'https://www.youtube.com/watch?v=ZKM4fFJA-eo',
-  'Rastapower Jungle': 'https://www.youtube.com/watch?v=Bm_fZvQ3Mj8',
+  'Rastapower Wildbag (Handle)': 'https://www.youtube.com/watch?v=VnmLzxqNDWo',
+  'Rastapower Shin Conditioning': 'https://www.youtube.com/watch?v=fm8Af99eWEM',
+  'Rastapower Samurai Surprise': 'https://www.youtube.com/watch?v=RwVZV4gbumY',
+  'Rastapower Sakara': 'https://www.youtube.com/watch?v=OVv35IPXEKc',
+  'Sakara Rasta Power': 'https://www.youtube.com/watch?v=ZKM4fFJA-eo',
   'Rastapower Clock': 'https://www.youtube.com/watch?v=aWcIP_dvwu4',
+  'Rastapower Jungle': 'https://www.youtube.com/watch?v=Bm_fZvQ3Mj8',
+  'Rastapower Silver Back': 'https://www.youtube.com/watch?v=d0IB-Glweww',
+  'Rastapower Wildbag with Elasta': 'https://www.youtube.com/watch?v=WjDEdRmjzFI',
+  'Rastapower Wildbag training with Elasta': 'https://www.youtube.com/watch?v=AZ_S7nNkIfA',
+  'Rastapower WildBag + Rasta Elastic': 'https://www.youtube.com/watch?v=6HpaD4senV0',
   'Rastapower Samurai Inverted': 'https://www.youtube.com/watch?v=mELHd0BegXM',
   'Rastapower Samurai': 'https://www.youtube.com/watch?v=KugabVIPkK4',
+  'Rastapower Cocktail n°1': 'https://www.youtube.com/watch?v=QuZlSgGyAX4',
+  'Rastapower Victory': 'https://www.youtube.com/watch?v=-rTbYJPQnzI',
+  'Rastapower Hells Bells': 'https://www.youtube.com/watch?v=bOYyn1CjJxI',
   'Rastapower - Double Bells': 'https://www.youtube.com/watch?v=ZPzfGjBFZAs',
-  'Rastapower Lumberjack': 'https://www.youtube.com/watch?v=tWS80RFvzZ4',
+  'Rasta Elasta Strengthening': 'https://www.youtube.com/watch?v=8hSApsIojcw',
+  'Rastapower Judo Throwing': 'https://www.youtube.com/watch?v=_2kR58lrj-k',
+  'Judo training with Rastapower': 'https://www.youtube.com/watch?v=XkIJYlChjcE',
   'Rastapower - Triswitch': 'https://www.youtube.com/watch?v=_X0rqIKFarU',
   'Rastapower - Conan': 'https://www.youtube.com/watch?v=Bt2xXyv9Tb0',
   'Rastapower - Thor': 'https://www.youtube.com/watch?v=abvh7t0VtH0',
@@ -1470,6 +1595,7 @@ const EXERCISE_VIDEO_URLS = {
   'Rastapower - Baby': 'https://www.youtube.com/watch?v=Lk5iz9sEL7k',
   'Rastapower - Baseball Fury': 'https://www.youtube.com/watch?v=DwpPrXUiXxE',
   'Rastapower - Wildbag Rocket': 'https://www.youtube.com/watch?v=s4Fwpdn736I',
+  'Rastapower - Swing': 'https://www.youtube.com/watch?v=zc2x9NQSfV8',
   'Rastapower - Twist': 'https://www.youtube.com/watch?v=zc2x9NQSfV8',
   'Rastapower - Eagle': 'https://www.youtube.com/watch?v=b91bp6TRpPI',
   'Rastapower Around - Plus': 'https://www.youtube.com/watch?v=CBhz3Q_asdA',
@@ -1479,18 +1605,54 @@ const EXERCISE_VIDEO_URLS = {
   'Rastapower One Two': 'https://www.youtube.com/watch?v=4tViHqOq0TM',
   'Rastapower Halo': 'https://www.youtube.com/watch?v=BBxoEmb1eZY',
   'Rastapower Tornado': 'https://www.youtube.com/watch?v=hMwJAtzd-Cg',
+  'Rasta Tornado': 'https://www.youtube.com/watch?v=-hwJYnTxllU',
   'Rastapower Bridge': 'https://www.youtube.com/watch?v=V5ZaedRAFv0',
-  'Rastapower Rastapower': 'https://www.youtube.com/watch?v=cm31naYADhY'
+  'Rastapower Launch': 'https://www.youtube.com/watch?v=HbF-Pm6oMJg',
+  'Rastapower Lumberjack': 'https://www.youtube.com/watch?v=STmp4w17fyo',
+  'Rasta Attack': 'https://www.youtube.com/watch?v=dHqQgrG26Yg',
+  'Rastapower Combo Centurion': 'https://www.youtube.com/watch?v=7R0ql2Z4Kq4',
+  'Rasta Power Smash': 'https://www.youtube.com/watch?v=slFkTaTN3pw',
+  'Rasta Bell': 'https://www.youtube.com/watch?v=78YpHU6KQvk',
+  'Rastapower Rastapower': 'https://www.youtube.com/watch?v=cm31naYADhY',
+  'Rastapower Basic Exercise 1': 'https://www.youtube.com/watch?v=cm31naYADhY'
 };
+const VIDEO_URL_BY_LOWER = {};
+Object.keys(EXERCISE_VIDEO_URLS).forEach(k => {
+  VIDEO_URL_BY_LOWER[k.toLowerCase()] = EXERCISE_VIDEO_URLS[k];
+});
 function getExerciseVideoUrl(name) {
-  return EXERCISE_VIDEO_URLS[(name || '').trim()] || '';
+  return VIDEO_URL_BY_LOWER[(name || '').trim().toLowerCase()] || '';
 }
+
+const catalogModal = document.getElementById('catalogModal');
+const catalogSearch = document.getElementById('catalogSearch');
+const catalogList = document.getElementById('catalogList');
+const catalogStatus = document.getElementById('catalogStatus');
+const catalogClose = document.getElementById('catalogClose');
 
 const roundVideoModal = document.getElementById('roundVideoModal');
 const roundVideoFrame = document.getElementById('roundVideoFrame');
 const roundVideoTitle = document.getElementById('roundVideoTitle');
 const roundVideoClose = document.getElementById('roundVideoClose');
 const roundVideoResume = document.getElementById('roundVideoResume');
+
+const exercisePickerModal = document.getElementById('exercisePickerModal');
+const pickerSearch = document.getElementById('pickerSearch');
+const pickerList = document.getElementById('pickerList');
+const pickerClose = document.getElementById('pickerClose');
+
+const pasteListModal = document.getElementById('pasteListModal');
+const pasteTextarea = document.getElementById('pasteTextarea');
+const pasteApplyBtn = document.getElementById('pasteApplyBtn');
+const pasteClose = document.getElementById('pasteClose');
+
+function syncBodyOverflow() {
+  const anyOpen = roundVideoModal.classList.contains('open')
+    || catalogModal.classList.contains('open')
+    || exercisePickerModal.classList.contains('open')
+    || pasteListModal.classList.contains('open');
+  document.body.style.overflow = anyOpen ? 'hidden' : '';
+}
 
 function youtubeEmbedUrl(url) {
   try {
@@ -1515,14 +1677,14 @@ function openExerciseVideo(name) {
   roundVideoFrame.src = embed;
   roundVideoModal.classList.add('open');
   roundVideoModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  syncBodyOverflow();
 }
 
 function closeExerciseVideo(resume) {
   roundVideoModal.classList.remove('open');
   roundVideoModal.setAttribute('aria-hidden', 'true');
   roundVideoFrame.src = '';
-  document.body.style.overflow = '';
+  syncBodyOverflow();
   const shouldResume = resume && pausedByVideo && state === 'paused';
   pausedByVideo = false;
   roundVideoResume.style.display = 'none';
@@ -1533,8 +1695,119 @@ roundVideoClose.addEventListener('click', () => closeExerciseVideo(false));
 roundVideoResume.addEventListener('click', () => closeExerciseVideo(true));
 roundVideoModal.addEventListener('click', (e) => { if (e.target === roundVideoModal) closeExerciseVideo(false); });
 
+/* ---------- Catalog Modal ---------- */
+function addExerciseFromCatalog(name) {
+  if (state !== 'idle') return false;
+  const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
+  const emptyIdx = prefs.roundNames.slice(0, count).findIndex(n => !n || !n.trim());
+
+  if (emptyIdx !== -1) {
+    prefs.roundNames[emptyIdx] = name;
+  } else {
+    if (count >= 100) {
+      showStatus('Raggiunto il limite massimo di 100 esercizi per sessione.');
+      return false;
+    }
+    const defaultWork = getDuration(workMin, workSec);
+    const defaultRest = getDuration(restMin, restSec);
+    prefs.roundNames[count] = name;
+    prefs.roundWorkSec[count] = defaultWork;
+    prefs.roundRestSec[count] = defaultRest;
+    roundsInput.value = String(count + 1);
+  }
+
+  addToRoundNameHistory(name);
+  savePrefs();
+  markDirty();
+  renderRoundNameInputs();
+  reset();
+  return true;
+}
+
+function updateCatalogStatus() {
+  const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
+  const named = prefs.roundNames.slice(0, count).filter(n => n && n.trim()).length;
+  const stateMsg = state !== 'idle' ? '<em>Premi Reset per modificare la scheda</em>' : '<span>Scheda attiva: <strong>' + named + '/' + count + '</strong> esercizi inseriti</span>';
+  catalogStatus.innerHTML = stateMsg + '<span>Totale catalogo: <strong>' + CATALOG_EXERCISES.length + '</strong></span>';
+}
+
+function renderCatalogList(filter) {
+  const q = (filter || '').trim().toLowerCase();
+  const filtered = q ? CATALOG_EXERCISES.filter(n => n.toLowerCase().includes(q)) : CATALOG_EXERCISES;
+  updateCatalogStatus();
+  catalogList.innerHTML = '';
+
+  if (filtered.length === 0) {
+    catalogList.innerHTML = '<div class="history-empty">Nessun esercizio trovato con "' + escapeHtml(filter) + '".</div>';
+    return;
+  }
+
+  filtered.forEach(name => {
+    const row = document.createElement('div');
+    row.className = 'catalog-item';
+
+    const title = document.createElement('div');
+    title.className = 'catalog-item-name';
+    title.textContent = name;
+
+    const actions = document.createElement('div');
+    actions.className = 'catalog-item-actions';
+
+    if (getExerciseVideoUrl(name)) {
+      const vidBtn = document.createElement('button');
+      vidBtn.type = 'button';
+      vidBtn.className = 'round-video-link';
+      vidBtn.textContent = '▶ Video';
+      vidBtn.addEventListener('click', () => openExerciseVideo(name));
+      actions.appendChild(vidBtn);
+    }
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'catalog-add-btn';
+    addBtn.textContent = '+ Aggiungi';
+    addBtn.disabled = state !== 'idle';
+    if (state !== 'idle') addBtn.title = 'Ferma o resetta il timer per modificare la scheda';
+    addBtn.addEventListener('click', () => {
+      if (addExerciseFromCatalog(name)) {
+        updateCatalogStatus();
+        addBtn.textContent = '✓ Aggiunto';
+        addBtn.classList.add('added');
+        setTimeout(() => {
+          addBtn.textContent = '+ Aggiungi';
+          addBtn.classList.remove('added');
+        }, 1000);
+      }
+    });
+    actions.appendChild(addBtn);
+
+    row.append(title, actions);
+    catalogList.appendChild(row);
+  });
+}
+
+function openCatalogModal() {
+  catalogSearch.value = '';
+  renderCatalogList('');
+  catalogModal.classList.add('open');
+  catalogModal.setAttribute('aria-hidden', 'false');
+  syncBodyOverflow();
+}
+
+function closeCatalogModal() {
+  catalogModal.classList.remove('open');
+  catalogModal.setAttribute('aria-hidden', 'true');
+  syncBodyOverflow();
+}
+
+catalogBtn.addEventListener('click', openCatalogModal);
+openCatalogFromListBtn.addEventListener('click', openCatalogModal);
+catalogClose.addEventListener('click', closeCatalogModal);
+catalogSearch.addEventListener('input', () => renderCatalogList(catalogSearch.value));
+catalogModal.addEventListener('click', (e) => { if (e.target === catalogModal) closeCatalogModal(); });
+
 /* ---------- Exercise Picker Modal ---------- */
-const CATALOG_NAMES = Array.from(new Set(DEFAULT_PRESETS.reduce((acc, p) => acc.concat(p.roundNames), [])));
+const CATALOG_NAMES = Array.from(new Set([...CATALOG_EXERCISES, ...Object.keys(EXERCISE_VIDEO_URLS)]));
 let roundNameHistory = [];
 try {
   const savedHistory = localStorage.getItem('rastatimer-round-name-history');
@@ -1550,11 +1823,6 @@ function addToRoundNameHistory(name) {
   roundNameHistory = [name, ...roundNameHistory.filter(n => n !== name)].slice(0, 30);
   saveRoundNameHistory();
 }
-
-const exercisePickerModal = document.getElementById('exercisePickerModal');
-const pickerSearch = document.getElementById('pickerSearch');
-const pickerList = document.getElementById('pickerList');
-const pickerClose = document.getElementById('pickerClose');
 
 function renderPickerList(filter) {
   const q = (filter || '').trim().toLowerCase();
@@ -1588,13 +1856,13 @@ function openExercisePicker(roundIdx) {
   renderPickerList('');
   exercisePickerModal.classList.add('open');
   exercisePickerModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  syncBodyOverflow();
 }
 
 function closeExercisePicker() {
   exercisePickerModal.classList.remove('open');
   exercisePickerModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  syncBodyOverflow();
   activePickerRound = -1;
 }
 
@@ -1603,24 +1871,19 @@ pickerClose.addEventListener('click', closeExercisePicker);
 exercisePickerModal.addEventListener('click', (e) => { if (e.target === exercisePickerModal) closeExercisePicker(); });
 
 /* ---------- Paste List Modal ---------- */
-const pasteListModal = document.getElementById('pasteListModal');
-const pasteTextarea = document.getElementById('pasteTextarea');
-const pasteApplyBtn = document.getElementById('pasteApplyBtn');
-const pasteClose = document.getElementById('pasteClose');
-
 function openPasteModal() {
-  const count = Math.max(1, Math.min(50, parseInt(roundsInput.value) || 1));
+  const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
   const current = prefs.roundNames.slice(0, count).filter(n => n && n.trim());
   pasteTextarea.value = current.join('\n');
   pasteListModal.classList.add('open');
   pasteListModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  syncBodyOverflow();
 }
 
 function closePasteModal() {
   pasteListModal.classList.remove('open');
   pasteListModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  syncBodyOverflow();
 }
 
 pasteListBtn.addEventListener('click', openPasteModal);
@@ -1632,14 +1895,14 @@ pasteApplyBtn.addEventListener('click', () => {
     .split(/\r?\n/)
     .map(l => l.replace(/^\s*(?:\d+[.)]\s*|[-•*]\s+)/, '').trim().slice(0, 60))
     .filter(Boolean)
-    .slice(0, 50);
+    .slice(0, 100);
 
   if (lines.length === 0) {
     pasteTextarea.focus();
     return;
   }
 
-  const defaultWork = getDuration(workMin, workSec) || 30;
+  const defaultWork = getDuration(workMin, workSec);
   const defaultRest = getDuration(restMin, restSec);
 
   roundsInput.value = String(lines.length);
@@ -1681,11 +1944,11 @@ function getDuration(minEl, secEl) { return clampMin(minEl.value) * 60 + clampSe
 
 function roundWorkDuration(roundIndex) {
   const v = prefs.roundWorkSec[roundIndex];
-  return (v != null && v > 0) ? v : (getDuration(workMin, workSec) || 1);
+  return (v != null && v >= 0) ? v : getDuration(workMin, workSec);
 }
 function roundRestDuration(roundIndex) {
   const v = prefs.roundRestSec[roundIndex];
-  return (v != null) ? v : getDuration(restMin, restSec);
+  return (v != null && v >= 0) ? v : getDuration(restMin, restSec);
 }
 function getCycleRestDuration() {
   return getDuration(cycleRestMin, cycleRestSec);
@@ -1713,7 +1976,7 @@ function formatDurationHuman(totalSec) {
 }
 
 function computeTotalDuration() {
-  const count = Math.max(1, Math.min(50, parseInt(roundsInput.value) || 1));
+  const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
   const cyc = Math.max(1, Math.min(20, parseInt(cyclesInput.value) || 1));
   let cycleWork = 0;
   let cycleInternalRest = 0;
@@ -1779,7 +2042,7 @@ function computeRemainingTotal() {
 function updateTotalMeta() {
   if (state === 'idle') {
     const cyc = Math.max(1, Math.min(20, parseInt(cyclesInput.value) || 1));
-    const count = Math.max(1, Math.min(50, parseInt(roundsInput.value) || 1));
+    const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
     const prefix = cyc > 1 ? cyc + ' sessioni × ' + count + ' es. · ' : '';
     totalMeta.innerHTML = prefix + 'Durata totale: <strong>' + formatDurationHuman(computeTotalDuration()) + '</strong>';
   } else {
@@ -1834,7 +2097,7 @@ function swapRounds(a, b) {
 
 function duplicateRound(i) {
   const count = Math.max(1, parseInt(roundsInput.value) || 1);
-  if (count >= 50) return;
+  if (count >= 100) return;
   prefs.roundNames.splice(i + 1, 0, prefs.roundNames[i] || '');
   prefs.roundWorkSec.splice(i + 1, 0, roundWorkDuration(i));
   prefs.roundRestSec.splice(i + 1, 0, roundRestDuration(i));
@@ -1859,8 +2122,8 @@ function deleteRound(i) {
 }
 
 function renderRoundNameInputs() {
-  const count = Math.max(1, Math.min(50, parseInt(roundsInput.value) || 1));
-  const defaultWork = getDuration(workMin, workSec) || 30;
+  const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
+  const defaultWork = getDuration(workMin, workSec);
   const defaultRest = getDuration(restMin, restSec);
   while (prefs.roundNames.length < count) prefs.roundNames.push('');
   while (prefs.roundWorkSec.length < count) prefs.roundWorkSec.push(defaultWork);
@@ -1899,10 +2162,11 @@ function renderRoundNameInputs() {
     videoLink.className = 'round-video-link';
     videoLink.textContent = '▶ Video';
     const refreshVideoLink = () => {
-      const url = getExerciseVideoUrl(input.value);
+      const trimmed = input.value.trim();
+      const url = getExerciseVideoUrl(trimmed);
       videoLink.href = url || '#';
       videoLink.style.display = url ? 'inline-flex' : 'none';
-      videoLink.onclick = url ? (e) => { e.preventDefault(); openExerciseVideo(input.value.trim()); } : null;
+      videoLink.onclick = url ? (e) => { e.preventDefault(); openExerciseVideo(trimmed); } : null;
     };
 
     input.addEventListener('input', () => {
@@ -1952,7 +2216,7 @@ function renderRoundNameInputs() {
 
     const dupBtn = document.createElement('button');
     dupBtn.type = 'button'; dupBtn.className = 'mini-icon-btn'; dupBtn.textContent = '⧉';
-    dupBtn.title = 'Duplica esercizio'; dupBtn.disabled = count >= 50;
+    dupBtn.title = 'Duplica esercizio'; dupBtn.disabled = count >= 100;
     dupBtn.addEventListener('click', () => duplicateRound(i));
 
     const delBtn = document.createElement('button');
@@ -1974,14 +2238,8 @@ try {
   presets = savedPresets ? JSON.parse(savedPresets) : [];
 } catch (e) {}
 
-presets = presets.filter(p => !String(p.id).startsWith('p_demo_') || DEFAULT_PRESET_IDS.includes(p.id));
-
-DEFAULT_PRESETS.forEach(dp => {
-  const fresh = Object.assign({}, dp, { roundNames: dp.roundNames.slice() });
-  const idx = presets.findIndex(p => p.id === dp.id);
-  if (idx === -1) presets.unshift(fresh);
-  else presets[idx] = fresh;
-});
+// Il catalogo ora vive nel tasto dedicato "📚 Esercizi", non tra gli allenamenti
+presets = presets.filter(p => !String(p.id).startsWith('p_demo_'));
 
 function savePresets() {
   try { localStorage.setItem('rastatimer-presets', JSON.stringify(presets)); } catch (e) {}
@@ -1990,7 +2248,7 @@ savePresets();
 
 function renderPresetsSelect() {
   const currentValue = presetSelect.value;
-  presetSelect.innerHTML = '<option value="">— Allenamento personalizzato —</option>';
+  presetSelect.innerHTML = '<option value="">— Nuova scheda personalizzata —</option>';
   presets.forEach(p => {
     const opt = document.createElement('option');
     opt.value = p.id;
@@ -1998,7 +2256,7 @@ function renderPresetsSelect() {
     presetSelect.appendChild(opt);
   });
   presetSelect.value = presets.some(p => p.id === currentValue) ? currentValue : '';
-  deletePresetBtn.disabled = !presetSelect.value || isProtectedPreset(presetSelect.value);
+  deletePresetBtn.disabled = !presetSelect.value;
 }
 
 function collectCurrentConfig() {
@@ -2032,9 +2290,9 @@ function toSafeFilename(name) {
 
 function applyConfig(cfg) {
   warmupMin.value = cfg.warmupMin ?? '0'; warmupSec.value = cfg.warmupSec ?? '0';
-  workMin.value = cfg.workMin ?? '0'; workSec.value = cfg.workSec ?? '30';
-  restMin.value = cfg.restMin ?? '0'; restSec.value = cfg.restSec ?? '15';
-  roundsInput.value = cfg.rounds ?? '1';
+  workMin.value = cfg.workMin ?? '0'; workSec.value = cfg.workSec ?? '40';
+  restMin.value = cfg.restMin ?? '0'; restSec.value = cfg.restSec ?? '20';
+  roundsInput.value = cfg.rounds ?? '4';
   cyclesInput.value = cfg.cycles ?? '1';
   cycleRestMin.value = cfg.cycleRestMin ?? '0'; cycleRestSec.value = cfg.cycleRestSec ?? '0';
   cooldownMin.value = cfg.cooldownMin ?? '0'; cooldownSec.value = cfg.cooldownSec ?? '0';
@@ -2068,7 +2326,7 @@ function updateSaveButtonState() {
     savePresetBtn.classList.remove('dirty');
   } else if (isDirty) {
     savePresetBtn.disabled = false;
-    savePresetBtn.textContent = isProtectedPreset(id) ? 'Salva nuovo' : 'Salva';
+    savePresetBtn.textContent = 'Salva';
     savePresetBtn.classList.add('dirty');
   } else {
     savePresetBtn.disabled = true;
@@ -2085,7 +2343,7 @@ function markDirty() {
 
 function selectPreset(id) {
   presetSelect.value = id;
-  deletePresetBtn.disabled = !id || isProtectedPreset(id);
+  deletePresetBtn.disabled = !id;
   isDirty = false;
   prefs.lastPresetId = id || '';
   savePrefs();
@@ -2106,35 +2364,17 @@ presetNameInput.addEventListener('input', markDirty);
 
 savePresetBtn.addEventListener('click', () => {
   const selectedId = presetSelect.value;
-  const selectedPreset = presets.find(p => p.id === selectedId);
-  const isProtected = isProtectedPreset(selectedId);
   const name = presetNameInput.value.trim();
 
-  if (isProtected) {
-    if (!name || (selectedPreset && name.toLowerCase() === selectedPreset.name.toLowerCase())) {
-      presetsManage.open = true;
-      presetNameInput.value = '';
-      presetNameInput.focus();
-      presetsManage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      showStatus('La scheda "Rastapower Demo" non si modifica: scrivi un nuovo nome in basso per salvare la tua versione.');
-      return;
-    }
-  } else if (!name) {
+  if (!name) {
     presetsManage.open = true;
     presetNameInput.focus();
     presetsManage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    showStatus('Inserisci un nome per questo allenamento.');
+    showStatus('Inserisci un nome per salvare questo allenamento.');
     return;
   }
 
-  if ((!selectedId || isProtected) && DEFAULT_PRESETS.some(dp => dp.name.toLowerCase() === name.toLowerCase())) {
-    presetsManage.open = true;
-    presetNameInput.focus();
-    showStatus('Scegli un nome diverso da "Rastapower Demo".');
-    return;
-  }
-
-  if (selectedId && !isProtected) {
+  if (selectedId) {
     const idx = presets.findIndex(p => p.id === selectedId);
     if (idx === -1) return;
     presets[idx] = Object.assign({ id: selectedId, name }, collectCurrentConfig());
@@ -2161,7 +2401,7 @@ savePresetBtn.addEventListener('click', () => {
 
 deletePresetBtn.addEventListener('click', () => {
   const id = presetSelect.value;
-  if (!id || isProtectedPreset(id)) return;
+  if (!id) return;
   presets = presets.filter(p => p.id !== id);
   savePresets();
   prefs.lastPresetId = '';
@@ -2226,11 +2466,8 @@ importFileInput.addEventListener('change', () => {
       let lastAddedId = '';
       list.forEach(item => {
         if (!item || typeof item !== 'object' || !item.name) return;
-        const safeName = DEFAULT_PRESETS.some(dp => dp.name.toLowerCase() === String(item.name).trim().toLowerCase())
-          ? item.name + ' (copia)'
-          : item.name;
         const id = 'p_imp_' + Date.now() + '_' + added;
-        presets.push(Object.assign({}, item, { id, name: safeName }));
+        presets.push(Object.assign({}, item, { id }));
         lastAddedId = id;
         added++;
       });
@@ -2310,12 +2547,23 @@ applySound(prefs.sound);
 applyVoice(prefs.voice);
 applyPrepSec(prefs.prepSec);
 
-if (presets.length > 0) {
-  const initialId = presets.some(p => p.id === prefs.lastPresetId) ? prefs.lastPresetId : presets[0].id;
-  selectPreset(initialId);
+if (presets.length > 0 && presets.some(p => p.id === prefs.lastPresetId)) {
+  selectPreset(prefs.lastPresetId);
+} else if (presets.length > 0) {
+  selectPreset(presets[0].id);
 } else {
-  renderRoundNameInputs();
-  updateSaveButtonState();
+  startFreshWorkout({
+    warmupMin: '0', warmupSec: '0',
+    workMin: '0', workSec: '40',
+    restMin: '0', restSec: '20',
+    rounds: '4',
+    cycles: '1',
+    cycleRestMin: '0', cycleRestSec: '0',
+    cooldownMin: '0', cooldownSec: '0',
+    roundNames: ['', '', '', ''],
+    roundWorkSec: [40, 40, 40, 40],
+    roundRestSec: [20, 20, 20, 20]
+  }, '');
 }
 
 /* ---------- Settings & Factory Reset ---------- */
@@ -2634,7 +2882,7 @@ function render() {
 
 function enterWork(alreadyAnnounced) {
   phase = 'work';
-  phaseDuration = roundWorkDuration(currentRound - 1);
+  phaseDuration = Math.max(1, roundWorkDuration(currentRound - 1));
   timeLeft = phaseDuration;
   playPhaseSignal('work');
   const name = cleanVoiceName(prefs.roundNames[currentRound - 1]);
@@ -2777,12 +3025,18 @@ function finish() {
   recordCompletedWorkout();
   allInputs.forEach(el => el.disabled = false);
   allGroups.forEach(g => g.classList.remove('disabled'));
+  if (catalogModal.classList.contains('open')) renderCatalogList(catalogSearch.value);
 }
 
 function start() {
   ctx();
   if (state === 'idle') {
-    totalRounds = Math.max(1, Math.min(50, parseInt(roundsInput.value) || 1));
+    if (computeTotalDuration() <= 0) {
+      showStatus('Imposta prima i tempi dell\'allenamento (es. Tempo lavoro) prima di avviare.');
+      workSec.focus();
+      return;
+    }
+    totalRounds = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
     totalCycles = Math.max(1, Math.min(20, parseInt(cyclesInput.value) || 1));
     currentRound = 1;
     currentCycle = 1;
@@ -2813,6 +3067,7 @@ function start() {
   intervalId = setInterval(syncTimer, 200);
   requestWakeLock();
   render();
+  if (catalogModal.classList.contains('open')) renderCatalogList(catalogSearch.value);
 }
 
 function pause() {
@@ -2836,7 +3091,7 @@ function reset() {
   state = 'idle';
   currentRound = 1;
   currentCycle = 1;
-  totalRounds = Math.max(1, Math.min(50, parseInt(roundsInput.value) || 1));
+  totalRounds = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
   totalCycles = Math.max(1, Math.min(20, parseInt(cyclesInput.value) || 1));
   const warmupDur = getDuration(warmupMin, warmupSec);
   if (warmupDur > 0) {
@@ -2851,6 +3106,7 @@ function reset() {
   allGroups.forEach(g => g.classList.remove('disabled'));
   startBtn.textContent = 'Avvia';
   render();
+  if (catalogModal.classList.contains('open')) renderCatalogList(catalogSearch.value);
 }
 
 function nextStep() {
@@ -2914,11 +3170,12 @@ nextBtn.addEventListener('click', nextStep);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (roundVideoModal.classList.contains('open')) { closeExerciseVideo(false); return; }
+    if (catalogModal.classList.contains('open')) { closeCatalogModal(); return; }
     if (exercisePickerModal.classList.contains('open')) { closeExercisePicker(); return; }
     if (pasteListModal.classList.contains('open')) { closePasteModal(); return; }
     if (document.body.classList.contains('gym-mode')) { toggleGymMode(); return; }
   }
-  if (roundVideoModal.classList.contains('open') || exercisePickerModal.classList.contains('open') || pasteListModal.classList.contains('open')) return;
+  if (roundVideoModal.classList.contains('open') || catalogModal.classList.contains('open') || exercisePickerModal.classList.contains('open') || pasteListModal.classList.contains('open')) return;
   if (e.target.matches('input, select, textarea')) return;
   if (e.code === 'Space') { e.preventDefault(); if (state === 'running') pause(); else start(); }
   else if (e.key === 'ArrowRight') nextStep();
@@ -2933,7 +3190,7 @@ allInputs.forEach(el => {
 });
 
 function syncAllRoundWork() {
-  const v = getDuration(workMin, workSec) || 1;
+  const v = getDuration(workMin, workSec);
   for (let i = 0; i < prefs.roundWorkSec.length; i++) prefs.roundWorkSec[i] = v;
   savePrefs();
   renderRoundNameInputs();
