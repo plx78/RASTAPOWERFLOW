@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RastaPowerFlow — Freedom of Power</title>
-<script data-goatcounter="https://plx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://plx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
   :root {
     --bg: #080808;
@@ -131,6 +131,12 @@
     border-color: #3a3a3a;
   }
   .nav-btn.load:hover { border-color: var(--accent); }
+  .nav-btn.create {
+    color: #fff;
+    border-color: var(--accent);
+    background: rgba(226, 20, 31, 0.14);
+  }
+  .nav-btn.create:hover { background: var(--accent); }
   .nav-btn.active,
   .nav-btn.open {
     border-color: var(--accent);
@@ -525,9 +531,57 @@
   .field.single input:disabled { opacity: 0.5; }
   .field.single input:focus { outline: none; border-color: var(--accent); }
 
+  /* Active Card Actions */
+  .presets-save-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .presets-save-row:last-child { margin-bottom: 0; }
+  .presets-save-row input[type="text"] {
+    flex: 1;
+    min-width: 140px;
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 11px;
+  }
+  .presets-save-row input[type="text"]::placeholder { color: #666; }
+  .presets-save-row input[type="text"]:focus { outline: none; border-color: var(--accent); }
+  .preset-btn {
+    padding: 9px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card-inner);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+    white-space: nowrap;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .preset-btn:hover:not(:disabled) { background: #222; color: var(--text); border-color: #444; }
+  .preset-btn.delete { flex: 0 0 auto; }
+  .preset-btn.delete:hover:not(:disabled) { border-color: #e2141f; color: #ff5b62; }
+  .preset-btn.primary-action {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 800;
+  }
+  .preset-btn.primary-action:hover:not(:disabled) { filter: brightness(1.12); background: var(--accent); border-color: var(--accent); }
+  .preset-btn.dirty {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    animation: pulse-glow 1.4s ease-in-out infinite;
+  }
+
   /* Collapsible Sections */
   .round-names-details,
-  .presets-manage,
   .history-details {
     width: 100%;
     background: var(--card);
@@ -536,7 +590,6 @@
     padding: clamp(12px, 2.2vw, 18px);
   }
   .round-names-details summary,
-  .presets-manage summary,
   .history-details summary {
     cursor: pointer;
     font-size: 12px;
@@ -551,7 +604,6 @@
   }
   summary::-webkit-details-marker { display: none; }
   .round-names-details summary::before,
-  .presets-manage summary::before,
   .history-details summary::before {
     content: "▸";
     color: var(--accent);
@@ -701,64 +753,6 @@
   .round-time-mini-group .sep { color: var(--text-secondary); font-size: 12px; font-weight: 700; }
   .round-row-actions { display: flex; gap: 4px; }
 
-  /* Preset Save */
-  .presets-save-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-  .presets-save-row:last-child { margin-bottom: 0; }
-  .presets-save-row input[type="text"] {
-    flex: 1;
-    min-width: 140px;
-    background: var(--card-inner);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    color: var(--text);
-    font-size: 13.5px;
-    font-weight: 700;
-    padding: 9px 11px;
-  }
-  .presets-save-row input[type="text"]::placeholder { color: #666; }
-  .presets-save-row input[type="text"]:focus { outline: none; border-color: var(--accent); }
-  .preset-btn {
-    padding: 9px 12px;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--card-inner);
-    color: var(--text-secondary);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: none;
-    letter-spacing: normal;
-    cursor: pointer;
-    white-space: nowrap;
-    flex: 1 1 auto;
-    text-align: center;
-  }
-  .preset-btn:hover:not(:disabled) { background: #222; color: var(--text); border-color: #444; }
-  .preset-btn.new { border-style: dashed; flex: 0 0 auto; }
-  .preset-btn.delete { flex: 0 0 auto; }
-  .preset-btn.delete:hover:not(:disabled) { border-color: #e2141f; color: #ff5b62; }
-  .preset-btn.primary-action {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-    font-weight: 800;
-  }
-  .preset-btn.primary-action:hover { filter: brightness(1.12); background: var(--accent); border-color: var(--accent); }
-
-  .nav-btn.save {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #fff;
-  }
-  .nav-btn.save:hover:not(:disabled) { filter: brightness(1.12); background: var(--accent); }
-  .nav-btn.save.dirty { animation: pulse-glow 1.4s ease-in-out infinite; }
-  .preset-sublabel {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 12px 0 6px;
-  }
   #factoryResetBtn.armed {
     background: #e2141f;
     color: #fff;
@@ -869,7 +863,8 @@
     background: rgba(0,0,0,0.84);
     backdrop-filter: blur(4px);
   }
-  #roundVideoModal { z-index: 9999; }
+  #pasteListModal { z-index: 9999; }
+  #roundVideoModal { z-index: 10000; }
   .modal-backdrop.open { display: flex; }
   .modal-dialog {
     width: min(920px, 96vw);
@@ -879,10 +874,11 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    max-height: 90vh;
+    max-height: 92vh;
   }
   .modal-dialog.picker-dialog { width: min(480px, 96vw); }
   .modal-dialog.catalog-dialog { width: min(640px, 96vw); }
+  .modal-dialog.builder-dialog { width: min(920px, 96vw); }
   .modal-header {
     display: flex;
     align-items: center;
@@ -932,7 +928,8 @@
     overflow: hidden;
   }
   .picker-search,
-  .paste-textarea {
+  .paste-textarea,
+  .builder-input {
     width: 100%;
     background: #181818;
     border: 1px solid var(--border);
@@ -944,7 +941,8 @@
     font-family: inherit;
   }
   .picker-search:focus,
-  .paste-textarea:focus { outline: none; border-color: var(--accent); }
+  .paste-textarea:focus,
+  .builder-input:focus { outline: none; border-color: var(--accent); }
   .paste-textarea {
     resize: vertical;
     min-height: 170px;
@@ -1030,11 +1028,174 @@
   }
   .catalog-status strong { color: var(--text); }
 
+  /* Guided Workout Builder Modal */
+  .builder-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .builder-step {
+    background: #161616;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .builder-step-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .builder-times-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .builder-extra-details summary {
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .builder-extra-details summary::before {
+    content: "▸";
+    color: var(--accent);
+    font-size: 11px;
+  }
+  .builder-extra-details[open] summary { margin-bottom: 8px; }
+  .builder-extra-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .builder-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .builder-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .builder-pane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .builder-custom-row {
+    display: flex;
+    gap: 6px;
+  }
+  .builder-custom-row input {
+    flex: 1;
+    min-width: 0;
+  }
+  .builder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .builder-selected-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 9px;
+    background: #101010;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .builder-selected-idx {
+    color: var(--accent);
+    font-weight: 800;
+    width: 22px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .builder-selected-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .builder-empty {
+    padding: 18px 12px;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .builder-footer {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    background: #0d0d0d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .builder-error {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ff6b70;
+    min-height: 16px;
+    flex: 1;
+  }
+
   @media (max-width: 960px) {
     .hero-grid { grid-template-columns: 1fr; }
     .header-nav { flex: 1 1 100%; justify-content: stretch; flex-wrap: wrap; }
     .header-nav select { flex: 1 1 100%; }
     .nav-btn { flex: 1 1 auto; }
+  }
+  @media (max-width: 720px) {
+    .builder-times-grid { grid-template-columns: repeat(2, 1fr); }
+    .builder-split { grid-template-columns: 1fr; }
   }
   @media (max-width: 540px) {
     .nav-btn { padding: 8px 6px; font-size: 11px; }
@@ -1044,6 +1205,7 @@
     .round-names-list { grid-template-columns: 1fr; }
     .round-name-bottom { padding-left: 0; }
     .catalog-item { flex-wrap: wrap; }
+    .builder-footer { flex-direction: column; align-items: stretch; }
   }
 </style>
 </head>
@@ -1060,11 +1222,11 @@
 
     <nav class="header-nav" aria-label="Controlli rapidi">
       <select id="presetSelect" aria-label="Seleziona allenamento"></select>
+      <button class="nav-btn create" id="newBuilderBtn" type="button" title="Crea una nuova scheda guidata">+ Nuova scheda</button>
       <button class="nav-btn load" id="catalogBtn" type="button" title="Catalogo ufficiale esercizi e video RastaPower">📚 Esercizi</button>
       <button class="nav-btn load" id="importPresetsBtn" type="button" title="Carica un allenamento salvato dal dispositivo">📂 Carica</button>
       <input type="file" id="importFileInput" accept="application/json,.json" hidden>
       <button class="nav-btn active" id="voiceQuickBtn" type="button" title="Attiva o disattiva guida vocale">🎙️ Voce</button>
-      <button class="nav-btn save" id="savePresetBtn">Salva</button>
       <button class="nav-btn" id="settingsToggle" type="button" title="Opzioni" aria-label="Opzioni">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         <span class="opt-text">Opzioni</span>
@@ -1134,16 +1296,16 @@
 
 <main class="main-wrap">
 
-  <!-- Hero: Timer Stage + Parametri/Gestione -->
+  <!-- Hero: Timer Stage + Parametri/Scheda Attiva -->
   <div class="hero-grid">
     <section class="timer-stage" aria-label="Timer">
       <div class="display-card">
         <button class="fullscreen-btn" id="fullscreenBtn" type="button" title="Schermo intero (F)" aria-label="Schermo intero">⛶</button>
         <div class="phase-badge" id="phaseBadge"></div>
         <div class="time" id="timeDisplay">00:40</div>
-        <div class="round-info" id="roundDisplay">Round 1 / 4</div>
+        <div class="round-info" id="roundDisplay">Round 1 / 8</div>
         <div class="next-up" id="nextUpDisplay"></div>
-        <div class="total-meta" id="totalMeta">Durata totale: <strong id="totalDurationValue">3 min 40 sec</strong></div>
+        <div class="total-meta" id="totalMeta">Durata totale: <strong id="totalDurationValue">9 min 40 sec</strong></div>
 
         <div class="progress-track" id="barLayout">
           <div class="progress-bar" id="progressBar"></div>
@@ -1171,7 +1333,7 @@
           <div class="field">
             <label>Riscaldamento</label>
             <div class="time-group" id="warmupGroup">
-              <div class="time-unit"><input type="number" id="warmupMin" value="0" min="0" max="99" aria-label="minuti riscaldamento"><span class="unit-label">min</span></div>
+              <div class="time-unit"><input type="number" id="warmupMin" value="1" min="0" max="99" aria-label="minuti riscaldamento"><span class="unit-label">min</span></div>
               <span class="sep">:</span>
               <div class="time-unit"><input type="number" id="warmupSec" value="0" min="0" max="59" aria-label="secondi riscaldamento"><span class="unit-label">sec</span></div>
             </div>
@@ -1179,7 +1341,7 @@
           <div class="field">
             <label>Defaticamento</label>
             <div class="time-group" id="cooldownGroup">
-              <div class="time-unit"><input type="number" id="cooldownMin" value="0" min="0" max="99" aria-label="minuti defaticamento"><span class="unit-label">min</span></div>
+              <div class="time-unit"><input type="number" id="cooldownMin" value="1" min="0" max="99" aria-label="minuti defaticamento"><span class="unit-label">min</span></div>
               <span class="sep">:</span>
               <div class="time-unit"><input type="number" id="cooldownSec" value="0" min="0" max="59" aria-label="secondi defaticamento"><span class="unit-label">sec</span></div>
             </div>
@@ -1202,7 +1364,7 @@
           </div>
           <div class="field single">
             <label for="roundsInput">Esercizi per sessione</label>
-            <input type="number" id="roundsInput" value="4" min="1" max="100" step="1">
+            <input type="number" id="roundsInput" value="8" min="1" max="100" step="1">
           </div>
           <div class="field single">
             <label for="cyclesInput">Numero sessioni</label>
@@ -1219,19 +1381,17 @@
         </div>
       </div>
 
-      <details class="presets-manage" id="presetsManage">
-        <summary>Gestisci schede</summary>
+      <div class="panel-card" id="activeCardPanel">
+        <h2 class="panel-heading">Scheda attiva</h2>
         <div class="presets-save-row">
-          <input type="text" id="presetNameInput" placeholder="Nome allenamento (es. Circuito sera)" maxlength="40">
-          <button class="preset-btn new" id="newPresetBtn">+ Nuovo</button>
-          <button class="preset-btn delete" id="deletePresetBtn" disabled>Elimina</button>
+          <input type="text" id="presetNameInput" placeholder="Nome della scheda (es. Circuito sera)" maxlength="40">
+          <button class="preset-btn" id="savePresetBtn" disabled>Salva</button>
         </div>
-
-        <div class="preset-sublabel">Copia di sicurezza</div>
         <div class="presets-save-row">
           <button class="preset-btn" id="exportPresetsBtn" type="button">💾 Salva allenamento sul telefono</button>
+          <button class="preset-btn delete" id="deletePresetBtn" disabled>Elimina</button>
         </div>
-      </details>
+      </div>
     </aside>
   </div>
 
@@ -1239,7 +1399,7 @@
   <details class="round-names-details">
     <summary>Sequenza esercizi &amp; tempi nella sessione <span class="summary-count" id="roundNamesCount">(0)</span></summary>
     <div class="round-toolbar">
-      <span class="round-toolbar-hint">Scrivi gli esercizi della sessione una volta sola: verranno ripetuti per tutte le sessioni.</span>
+      <span class="round-toolbar-hint">Gli esercizi qui sotto verranno ripetuti per tutte le sessioni.</span>
       <div class="round-toolbar-actions">
         <button type="button" class="preset-btn" id="openCatalogFromListBtn" style="flex:0 0 auto;">📚 Dal catalogo</button>
         <button type="button" class="preset-btn" id="pasteListBtn" style="flex:0 0 auto;">📋 Incolla lista</button>
@@ -1264,6 +1424,112 @@
   </div>
 </footer>
 
+<!-- Guided New Workout Builder Modal -->
+<div id="builderModal" class="modal-backdrop" aria-hidden="true">
+  <div class="modal-dialog builder-dialog" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+    <div class="modal-header">
+      <div id="builderTitle" class="modal-title">+ Nuova scheda di allenamento</div>
+      <button id="builderClose" class="modal-close" type="button" aria-label="Chiudi">×</button>
+    </div>
+
+    <div class="builder-body">
+      <!-- Step 1: Name -->
+      <div class="builder-step">
+        <div class="builder-step-title"><span class="step-num">1</span> Dai un nome alla scheda</div>
+        <input type="text" id="builderName" class="builder-input" placeholder="Es. Circuito Sera, Allenamento Wildbag..." maxlength="40">
+      </div>
+
+      <!-- Step 2: Timings -->
+      <div class="builder-step">
+        <div class="builder-step-title"><span class="step-num">2</span> Imposta tempi e sessioni</div>
+        <div class="builder-times-grid">
+          <div class="field">
+            <label>Tempo lavoro</label>
+            <div class="time-group">
+              <div class="time-unit"><input type="number" id="builderWorkMin" value="0" min="0" max="99" aria-label="minuti lavoro"><span class="unit-label">min</span></div>
+              <span class="sep">:</span>
+              <div class="time-unit"><input type="number" id="builderWorkSec" value="40" min="0" max="59" aria-label="secondi lavoro"><span class="unit-label">sec</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Recupero</label>
+            <div class="time-group">
+              <div class="time-unit"><input type="number" id="builderRestMin" value="0" min="0" max="99" aria-label="minuti recupero"><span class="unit-label">min</span></div>
+              <span class="sep">:</span>
+              <div class="time-unit"><input type="number" id="builderRestSec" value="20" min="0" max="59" aria-label="secondi recupero"><span class="unit-label">sec</span></div>
+            </div>
+          </div>
+          <div class="field single">
+            <label for="builderCycles">Sessioni</label>
+            <input type="number" id="builderCycles" value="1" min="1" max="20" step="1">
+          </div>
+          <div class="field dimmed" id="builderCycleRestField">
+            <label>Pausa sessioni</label>
+            <div class="time-group">
+              <div class="time-unit"><input type="number" id="builderCycleRestMin" value="2" min="0" max="99" aria-label="minuti pausa sessioni"><span class="unit-label">min</span></div>
+              <span class="sep">:</span>
+              <div class="time-unit"><input type="number" id="builderCycleRestSec" value="0" min="0" max="59" aria-label="secondi pausa sessioni"><span class="unit-label">sec</span></div>
+            </div>
+          </div>
+        </div>
+
+        <details class="builder-extra-details">
+          <summary>Riscaldamento e defaticamento (opzionali)</summary>
+          <div class="builder-extra-grid">
+            <div class="field">
+              <label>Riscaldamento</label>
+              <div class="time-group">
+                <div class="time-unit"><input type="number" id="builderWarmupMin" value="0" min="0" max="99"><span class="unit-label">min</span></div>
+                <span class="sep">:</span>
+                <div class="time-unit"><input type="number" id="builderWarmupSec" value="0" min="0" max="59"><span class="unit-label">sec</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label>Defaticamento</label>
+              <div class="time-group">
+                <div class="time-unit"><input type="number" id="builderCooldownMin" value="0" min="0" max="99"><span class="unit-label">min</span></div>
+                <span class="sep">:</span>
+                <div class="time-unit"><input type="number" id="builderCooldownSec" value="0" min="0" max="59"><span class="unit-label">sec</span></div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Step 3: Exercises -->
+      <div class="builder-step">
+        <div class="builder-step-title"><span class="step-num">3</span> Scegli o scrivi gli esercizi</div>
+        <div class="builder-split">
+          <div class="builder-pane">
+            <div class="builder-pane-head">
+              <span>La tua sequenza <strong id="builderSelectedCount">(0)</strong></span>
+              <button type="button" class="mini-icon-btn" id="builderPasteBtn">📋 Incolla lista</button>
+            </div>
+            <div class="builder-custom-row">
+              <input type="text" id="builderCustomInput" class="builder-input" placeholder="Scrivi esercizio libero (es. Swing kettlebell)" maxlength="60">
+              <button type="button" class="mini-icon-btn" id="builderAddCustomBtn">+</button>
+            </div>
+            <div class="builder-list" id="builderSelectedList"></div>
+          </div>
+
+          <div class="builder-pane">
+            <div class="builder-pane-head">
+              <span>Catalogo RastaPower (59)</span>
+            </div>
+            <input type="text" id="builderSearch" class="picker-search" placeholder="Cerca nel catalogo...">
+            <div class="builder-list" id="builderCatalogList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="builder-footer">
+      <div class="builder-error" id="builderError"></div>
+      <button type="button" class="preset-btn primary-action" id="builderSaveBtn" style="flex:0 0 auto; padding:12px 20px;">✓ Salva e carica sul timer</button>
+    </div>
+  </div>
+</div>
+
 <!-- Catalog Modal -->
 <div id="catalogModal" class="modal-backdrop" aria-hidden="true">
   <div class="modal-dialog catalog-dialog" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
@@ -1272,7 +1538,7 @@
       <button id="catalogClose" class="modal-close" type="button" aria-label="Chiudi catalogo">×</button>
     </div>
     <div class="picker-body">
-      <div class="paste-hint">Archivio di consultazione di tutti gli esercizi ufficiali. Guarda i video per imparare i movimenti o premi <strong>+ Aggiungi</strong> per inserirli nella tua scheda.</div>
+      <div class="paste-hint">Archivio di consultazione di tutti gli esercizi ufficiali. Guarda i video per imparare i movimenti o premi <strong>+ Aggiungi</strong> per inserirli nella scheda attiva.</div>
       <input type="text" id="catalogSearch" class="picker-search" placeholder="Cerca esercizio (es. Samurai, Wildbag, Clock...)">
       <div class="catalog-status" id="catalogStatus"></div>
       <div class="picker-list" id="catalogList"></div>
@@ -1377,13 +1643,12 @@ const roundNamesCount = document.getElementById('roundNamesCount');
 const pasteListBtn = document.getElementById('pasteListBtn');
 const openCatalogFromListBtn = document.getElementById('openCatalogFromListBtn');
 
+const newBuilderBtn = document.getElementById('newBuilderBtn');
 const catalogBtn = document.getElementById('catalogBtn');
 const presetSelect = document.getElementById('presetSelect');
-const presetsManage = document.getElementById('presetsManage');
 const deletePresetBtn = document.getElementById('deletePresetBtn');
 const presetNameInput = document.getElementById('presetNameInput');
 const savePresetBtn = document.getElementById('savePresetBtn');
-const newPresetBtn = document.getElementById('newPresetBtn');
 const exportPresetsBtn = document.getElementById('exportPresetsBtn');
 const importPresetsBtn = document.getElementById('importPresetsBtn');
 const importFileInput = document.getElementById('importFileInput');
@@ -1401,7 +1666,7 @@ const COUNTDOWN_WORDS = { 3: 'Tre', 2: 'Due', 1: 'Uno' };
 let state = 'idle'; // 'idle' | 'running' | 'paused'
 let phase = 'work'; // 'prep' | 'warmup' | 'work' | 'rest' | 'cycleRest' | 'cooldown'
 let currentRound = 1;
-let totalRounds = 4;
+let totalRounds = 8;
 let currentCycle = 1;
 let totalCycles = 1;
 let timeLeft = 40;
@@ -1411,6 +1676,7 @@ let intervalId = null;
 let wakeLock = null;
 let pausedByVideo = false;
 let activePickerRound = -1;
+let pasteTarget = 'main'; // 'main' | 'builder'
 
 const phaseLabel = {
   prep: 'Preparati',
@@ -1481,6 +1747,55 @@ const CATALOG_EXERCISES = [
   'Rasta Power Smash',
   'Rasta Bell',
   'Rastapower Rastapower'
+];
+
+const STARTER_PRESETS = [
+  {
+    id: 'p_starter_base',
+    name: 'RastaPower Base (8 es.)',
+    warmupMin: '1', warmupSec: '0',
+    workMin: '0', workSec: '40',
+    restMin: '0', restSec: '20',
+    rounds: '8',
+    cycles: '1',
+    cycleRestMin: '0', cycleRestSec: '0',
+    cooldownMin: '1', cooldownSec: '0',
+    roundNames: [
+      'Rastapower Rastapower',
+      'Rastapower Sakara',
+      'Rastapower Clock',
+      'Rastapower Samurai',
+      'Rastapower Halo',
+      'Rastapower Tornado',
+      'Rastapower Bridge',
+      'Rastapower Lumberjack'
+    ],
+    roundWorkSec: [40, 40, 40, 40, 40, 40, 40, 40],
+    roundRestSec: [20, 20, 20, 20, 20, 20, 20, 20]
+  },
+  {
+    id: 'p_starter_circuito4',
+    name: 'Circuito Completo (4 sessioni)',
+    warmupMin: '5', warmupSec: '0',
+    workMin: '0', workSec: '40',
+    restMin: '0', restSec: '20',
+    rounds: '8',
+    cycles: '4',
+    cycleRestMin: '2', cycleRestSec: '0',
+    cooldownMin: '5', cooldownSec: '0',
+    roundNames: [
+      'Rastapower Rastapower',
+      'Rastapower Wildbag',
+      'Rastapower - Fisherman',
+      'Rastapower - Baseball Fury',
+      'Rastapower Tornado',
+      'Rastapower - Double Bells',
+      'Rastapower - Triswitch',
+      'Rastapower - Dead Man Walking'
+    ],
+    roundWorkSec: [40, 40, 40, 40, 40, 40, 40, 40],
+    roundRestSec: [20, 20, 20, 20, 20, 20, 20, 20]
+  }
 ];
 
 /* ---------- Preferences ---------- */
@@ -1624,6 +1939,31 @@ function getExerciseVideoUrl(name) {
   return VIDEO_URL_BY_LOWER[(name || '').trim().toLowerCase()] || '';
 }
 
+const builderModal = document.getElementById('builderModal');
+const builderClose = document.getElementById('builderClose');
+const builderName = document.getElementById('builderName');
+const builderWorkMin = document.getElementById('builderWorkMin');
+const builderWorkSec = document.getElementById('builderWorkSec');
+const builderRestMin = document.getElementById('builderRestMin');
+const builderRestSec = document.getElementById('builderRestSec');
+const builderCycles = document.getElementById('builderCycles');
+const builderCycleRestField = document.getElementById('builderCycleRestField');
+const builderCycleRestMin = document.getElementById('builderCycleRestMin');
+const builderCycleRestSec = document.getElementById('builderCycleRestSec');
+const builderWarmupMin = document.getElementById('builderWarmupMin');
+const builderWarmupSec = document.getElementById('builderWarmupSec');
+const builderCooldownMin = document.getElementById('builderCooldownMin');
+const builderCooldownSec = document.getElementById('builderCooldownSec');
+const builderSelectedCount = document.getElementById('builderSelectedCount');
+const builderSelectedList = document.getElementById('builderSelectedList');
+const builderPasteBtn = document.getElementById('builderPasteBtn');
+const builderCustomInput = document.getElementById('builderCustomInput');
+const builderAddCustomBtn = document.getElementById('builderAddCustomBtn');
+const builderSearch = document.getElementById('builderSearch');
+const builderCatalogList = document.getElementById('builderCatalogList');
+const builderError = document.getElementById('builderError');
+const builderSaveBtn = document.getElementById('builderSaveBtn');
+
 const catalogModal = document.getElementById('catalogModal');
 const catalogSearch = document.getElementById('catalogSearch');
 const catalogList = document.getElementById('catalogList');
@@ -1648,6 +1988,7 @@ const pasteClose = document.getElementById('pasteClose');
 
 function syncBodyOverflow() {
   const anyOpen = roundVideoModal.classList.contains('open')
+    || builderModal.classList.contains('open')
     || catalogModal.classList.contains('open')
     || exercisePickerModal.classList.contains('open')
     || pasteListModal.classList.contains('open');
@@ -1694,6 +2035,215 @@ function closeExerciseVideo(resume) {
 roundVideoClose.addEventListener('click', () => closeExerciseVideo(false));
 roundVideoResume.addEventListener('click', () => closeExerciseVideo(true));
 roundVideoModal.addEventListener('click', (e) => { if (e.target === roundVideoModal) closeExerciseVideo(false); });
+
+/* ---------- Guided Builder Modal ---------- */
+let builderExercises = [];
+
+function updateBuilderCycleRestUI() {
+  const cyc = Math.max(1, parseInt(builderCycles.value) || 1);
+  builderCycleRestField.classList.toggle('dimmed', cyc <= 1);
+}
+
+function renderBuilderSelected() {
+  builderSelectedCount.textContent = '(' + builderExercises.length + ')';
+  builderSelectedList.innerHTML = '';
+  if (builderExercises.length === 0) {
+    builderSelectedList.innerHTML = '<div class="builder-empty">Nessun esercizio scelto.<br>Tocca <strong>+</strong> sugli esercizi del catalogo qui accanto, oppure scrivine uno libero sopra.</div>';
+    return;
+  }
+  builderExercises.forEach((name, i) => {
+    const row = document.createElement('div');
+    row.className = 'builder-selected-row';
+
+    const idx = document.createElement('span');
+    idx.className = 'builder-selected-idx';
+    idx.textContent = (i + 1) + '.';
+
+    const title = document.createElement('span');
+    title.className = 'builder-selected-name';
+    title.textContent = name;
+
+    const up = document.createElement('button');
+    up.type = 'button'; up.className = 'mini-icon-btn'; up.textContent = '↑';
+    up.disabled = i === 0;
+    up.addEventListener('click', () => {
+      [builderExercises[i], builderExercises[i - 1]] = [builderExercises[i - 1], builderExercises[i]];
+      renderBuilderSelected();
+    });
+
+    const down = document.createElement('button');
+    down.type = 'button'; down.className = 'mini-icon-btn'; down.textContent = '↓';
+    down.disabled = i === builderExercises.length - 1;
+    down.addEventListener('click', () => {
+      [builderExercises[i], builderExercises[i + 1]] = [builderExercises[i + 1], builderExercises[i]];
+      renderBuilderSelected();
+    });
+
+    const del = document.createElement('button');
+    del.type = 'button'; del.className = 'mini-icon-btn del'; del.textContent = '✕';
+    del.addEventListener('click', () => {
+      builderExercises.splice(i, 1);
+      renderBuilderSelected();
+    });
+
+    row.append(idx, title, up, down, del);
+    builderSelectedList.appendChild(row);
+  });
+}
+
+function renderBuilderCatalog(filter) {
+  const q = (filter || '').trim().toLowerCase();
+  const filtered = q ? CATALOG_EXERCISES.filter(n => n.toLowerCase().includes(q)) : CATALOG_EXERCISES;
+  builderCatalogList.innerHTML = '';
+  if (filtered.length === 0) {
+    builderCatalogList.innerHTML = '<div class="history-empty">Nessun risultato.</div>';
+    return;
+  }
+  filtered.forEach(name => {
+    const row = document.createElement('div');
+    row.className = 'catalog-item';
+
+    const title = document.createElement('div');
+    title.className = 'catalog-item-name';
+    title.textContent = name;
+
+    const actions = document.createElement('div');
+    actions.className = 'catalog-item-actions';
+
+    if (getExerciseVideoUrl(name)) {
+      const vidBtn = document.createElement('button');
+      vidBtn.type = 'button';
+      vidBtn.className = 'round-video-link';
+      vidBtn.textContent = '▶ Video';
+      vidBtn.addEventListener('click', () => openExerciseVideo(name));
+      actions.appendChild(vidBtn);
+    }
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'catalog-add-btn';
+    addBtn.textContent = '+';
+    addBtn.title = 'Aggiungi alla scheda';
+    addBtn.addEventListener('click', () => {
+      if (builderExercises.length >= 100) return;
+      builderExercises.push(name);
+      builderError.textContent = '';
+      renderBuilderSelected();
+      addBtn.textContent = '✓';
+      addBtn.classList.add('added');
+      setTimeout(() => { addBtn.textContent = '+'; addBtn.classList.remove('added'); }, 700);
+    });
+    actions.appendChild(addBtn);
+
+    row.append(title, actions);
+    builderCatalogList.appendChild(row);
+  });
+}
+
+function openBuilderModal() {
+  builderName.value = '';
+  builderWorkMin.value = '0'; builderWorkSec.value = '40';
+  builderRestMin.value = '0'; builderRestSec.value = '20';
+  builderCycles.value = '1';
+  builderCycleRestMin.value = '2'; builderCycleRestSec.value = '0';
+  builderWarmupMin.value = '0'; builderWarmupSec.value = '0';
+  builderCooldownMin.value = '0'; builderCooldownSec.value = '0';
+  builderCustomInput.value = '';
+  builderSearch.value = '';
+  builderError.textContent = '';
+  builderExercises = [];
+  updateBuilderCycleRestUI();
+  renderBuilderSelected();
+  renderBuilderCatalog('');
+  builderModal.classList.add('open');
+  builderModal.setAttribute('aria-hidden', 'false');
+  syncBodyOverflow();
+  if (window.innerWidth > 768) builderName.focus();
+}
+
+function closeBuilderModal() {
+  builderModal.classList.remove('open');
+  builderModal.setAttribute('aria-hidden', 'true');
+  syncBodyOverflow();
+}
+
+newBuilderBtn.addEventListener('click', openBuilderModal);
+builderClose.addEventListener('click', closeBuilderModal);
+builderModal.addEventListener('click', (e) => { if (e.target === builderModal) closeBuilderModal(); });
+builderCycles.addEventListener('input', updateBuilderCycleRestUI);
+builderSearch.addEventListener('input', () => renderBuilderCatalog(builderSearch.value));
+
+function addCustomExerciseInBuilder() {
+  const val = builderCustomInput.value.trim().slice(0, 60);
+  if (!val || builderExercises.length >= 100) return;
+  builderExercises.push(val);
+  builderCustomInput.value = '';
+  builderError.textContent = '';
+  renderBuilderSelected();
+}
+builderAddCustomBtn.addEventListener('click', addCustomExerciseInBuilder);
+builderCustomInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); addCustomExerciseInBuilder(); }
+});
+builderPasteBtn.addEventListener('click', () => {
+  pasteTarget = 'builder';
+  pasteTextarea.value = builderExercises.join('\n');
+  pasteListModal.classList.add('open');
+  pasteListModal.setAttribute('aria-hidden', 'false');
+  syncBodyOverflow();
+});
+
+builderSaveBtn.addEventListener('click', () => {
+  const name = builderName.value.trim();
+  if (!name) {
+    builderError.textContent = 'Scrivi un nome per la tua scheda.';
+    builderName.focus();
+    return;
+  }
+  if (builderExercises.length === 0) {
+    builderError.textContent = 'Aggiungi almeno un esercizio dalla lista o scrivine uno.';
+    return;
+  }
+  const workTotal = getDuration(builderWorkMin, builderWorkSec);
+  const warmupTotal = getDuration(builderWarmupMin, builderWarmupSec);
+  const cooldownTotal = getDuration(builderCooldownMin, builderCooldownSec);
+  if (workTotal <= 0 && warmupTotal <= 0 && cooldownTotal <= 0) {
+    builderError.textContent = 'Imposta un tempo di lavoro maggiore di 0:00.';
+    builderWorkSec.focus();
+    return;
+  }
+
+  const restTotal = getDuration(builderRestMin, builderRestSec);
+  const cyc = Math.max(1, Math.min(20, parseInt(builderCycles.value) || 1));
+  const id = 'p_' + Date.now();
+  const newPreset = {
+    id,
+    name,
+    warmupMin: String(clampMin(builderWarmupMin.value)),
+    warmupSec: String(clampSec(builderWarmupSec.value)),
+    workMin: String(clampMin(builderWorkMin.value)),
+    workSec: String(clampSec(builderWorkSec.value)),
+    restMin: String(clampMin(builderRestMin.value)),
+    restSec: String(clampSec(builderRestSec.value)),
+    rounds: String(builderExercises.length),
+    cycles: String(cyc),
+    cycleRestMin: cyc > 1 ? String(clampMin(builderCycleRestMin.value)) : '0',
+    cycleRestSec: cyc > 1 ? String(clampSec(builderCycleRestSec.value)) : '0',
+    cooldownMin: String(clampMin(builderCooldownMin.value)),
+    cooldownSec: String(clampSec(builderCooldownSec.value)),
+    roundNames: builderExercises.slice(),
+    roundWorkSec: Array(builderExercises.length).fill(workTotal),
+    roundRestSec: Array(builderExercises.length).fill(restTotal)
+  };
+
+  builderExercises.forEach(addToRoundNameHistory);
+  presets.push(newPreset);
+  savePresets();
+  renderPresetsSelect();
+  selectPreset(id);
+  closeBuilderModal();
+  showStatus('Nuova scheda "' + name + '" creata e pronta!');
+});
 
 /* ---------- Catalog Modal ---------- */
 function addExerciseFromCatalog(name) {
@@ -1872,6 +2422,7 @@ exercisePickerModal.addEventListener('click', (e) => { if (e.target === exercise
 
 /* ---------- Paste List Modal ---------- */
 function openPasteModal() {
+  pasteTarget = 'main';
   const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
   const current = prefs.roundNames.slice(0, count).filter(n => n && n.trim());
   pasteTextarea.value = current.join('\n');
@@ -1902,6 +2453,16 @@ pasteApplyBtn.addEventListener('click', () => {
     return;
   }
 
+  lines.forEach(addToRoundNameHistory);
+
+  if (pasteTarget === 'builder') {
+    builderExercises = lines.slice();
+    builderError.textContent = '';
+    renderBuilderSelected();
+    closePasteModal();
+    return;
+  }
+
   const defaultWork = getDuration(workMin, workSec);
   const defaultRest = getDuration(restMin, restSec);
 
@@ -1909,7 +2470,6 @@ pasteApplyBtn.addEventListener('click', () => {
   prefs.roundNames = lines.slice();
   prefs.roundWorkSec = Array(lines.length).fill(defaultWork);
   prefs.roundRestSec = Array(lines.length).fill(defaultRest);
-  lines.forEach(addToRoundNameHistory);
   savePrefs();
   markDirty();
   renderRoundNameInputs();
@@ -2154,8 +2714,8 @@ function renderRoundNameInputs() {
     const pickBtn = document.createElement('button');
     pickBtn.type = 'button';
     pickBtn.className = 'mini-icon-btn';
-    pickBtn.textContent = '📋';
-    pickBtn.title = 'Scegli esercizio dalla lista';
+    pickBtn.textContent = '🔍';
+    pickBtn.title = 'Scegli esercizio dal catalogo';
     pickBtn.addEventListener('click', () => openExercisePicker(i));
 
     const videoLink = document.createElement('a');
@@ -2232,14 +2792,31 @@ function renderRoundNameInputs() {
 }
 
 /* ---------- Saved Workouts (Presets) ---------- */
+const STARTER_SEED_KEY = 'rastatimer-starters-v1';
 let presets = [];
 try {
   const savedPresets = localStorage.getItem('rastatimer-presets');
   presets = savedPresets ? JSON.parse(savedPresets) : [];
 } catch (e) {}
 
-// Il catalogo ora vive nel tasto dedicato "📚 Esercizi", non tra gli allenamenti
+// Rimuovi eventuale vecchio demo/catalogo dal menu degli allenamenti
 presets = presets.filter(p => !String(p.id).startsWith('p_demo_'));
+
+// Al primo avvio, inserisci 2 schede pronte reali per iniziare subito senza obbligo di configurare tutto da zero
+let startersSeeded = false;
+try { startersSeeded = localStorage.getItem(STARTER_SEED_KEY) === '1'; } catch (e) {}
+if (!startersSeeded) {
+  STARTER_PRESETS.forEach(sp => {
+    if (!presets.some(p => p.id === sp.id)) {
+      presets.push(Object.assign({}, sp, {
+        roundNames: sp.roundNames.slice(),
+        roundWorkSec: sp.roundWorkSec.slice(),
+        roundRestSec: sp.roundRestSec.slice()
+      }));
+    }
+  });
+  try { localStorage.setItem(STARTER_SEED_KEY, '1'); } catch (e) {}
+}
 
 function savePresets() {
   try { localStorage.setItem('rastatimer-presets', JSON.stringify(presets)); } catch (e) {}
@@ -2248,7 +2825,7 @@ savePresets();
 
 function renderPresetsSelect() {
   const currentValue = presetSelect.value;
-  presetSelect.innerHTML = '<option value="">— Nuova scheda personalizzata —</option>';
+  presetSelect.innerHTML = '<option value="">— Scheda temporanea —</option>';
   presets.forEach(p => {
     const opt = document.createElement('option');
     opt.value = p.id;
@@ -2321,22 +2898,27 @@ function showStatus(msg) {
 function updateSaveButtonState() {
   const id = presetSelect.value;
   if (!id) {
+    const hasName = !!presetNameInput.value.trim();
     savePresetBtn.disabled = false;
-    savePresetBtn.textContent = 'Salva';
-    savePresetBtn.classList.remove('dirty');
+    savePresetBtn.textContent = 'Salva scheda';
+    savePresetBtn.classList.toggle('dirty', hasName);
   } else if (isDirty) {
     savePresetBtn.disabled = false;
-    savePresetBtn.textContent = 'Salva';
+    savePresetBtn.textContent = 'Salva modifiche';
     savePresetBtn.classList.add('dirty');
   } else {
     savePresetBtn.disabled = true;
-    savePresetBtn.textContent = 'Salva';
+    savePresetBtn.textContent = 'Salvata';
     savePresetBtn.classList.remove('dirty');
   }
 }
 
 function markDirty() {
-  if (!presetSelect.value || isDirty) return;
+  if (!presetSelect.value) {
+    updateSaveButtonState();
+    return;
+  }
+  if (isDirty) return;
   isDirty = true;
   updateSaveButtonState();
 }
@@ -2367,10 +2949,8 @@ savePresetBtn.addEventListener('click', () => {
   const name = presetNameInput.value.trim();
 
   if (!name) {
-    presetsManage.open = true;
     presetNameInput.focus();
-    presetsManage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    showStatus('Inserisci un nome per salvare questo allenamento.');
+    showStatus('Inserisci un nome per la scheda qui accanto prima di salvare.');
     return;
   }
 
@@ -2381,7 +2961,7 @@ savePresetBtn.addEventListener('click', () => {
     savePresets();
     renderPresetsSelect();
     presetSelect.value = selectedId;
-    showStatus('Allenamento "' + name + '" aggiornato!');
+    showStatus('Scheda "' + name + '" aggiornata!');
   } else {
     const id = 'p_' + Date.now();
     presets.push(Object.assign({ id, name }, collectCurrentConfig()));
@@ -2391,7 +2971,7 @@ savePresetBtn.addEventListener('click', () => {
     prefs.lastPresetId = id;
     savePrefs();
     deletePresetBtn.disabled = false;
-    showStatus('Nuovo allenamento "' + name + '" salvato!');
+    showStatus('Scheda "' + name + '" salvata!');
   }
 
   presetNameInput.value = name;
@@ -2410,7 +2990,7 @@ deletePresetBtn.addEventListener('click', () => {
   isDirty = false;
   renderPresetsSelect();
   updateSaveButtonState();
-  showStatus('Allenamento eliminato.');
+  showStatus('Scheda eliminata.');
 });
 
 function startFreshWorkout(cfg, suggestedName) {
@@ -2422,23 +3002,6 @@ function startFreshWorkout(cfg, suggestedName) {
   applyConfig(cfg);
   updateSaveButtonState();
 }
-
-newPresetBtn.addEventListener('click', () => {
-  startFreshWorkout({
-    warmupMin: '0', warmupSec: '0',
-    workMin: '0', workSec: '40',
-    restMin: '0', restSec: '20',
-    rounds: '4',
-    cycles: '1',
-    cycleRestMin: '0', cycleRestSec: '0',
-    cooldownMin: '0', cooldownSec: '0',
-    roundNames: ['', '', '', ''],
-    roundWorkSec: [40, 40, 40, 40],
-    roundRestSec: [20, 20, 20, 20]
-  }, '');
-  presetsManage.open = true;
-  presetNameInput.focus();
-});
 
 /* ---------- Salvataggio & Caricamento da File ---------- */
 exportPresetsBtn.addEventListener('click', () => {
@@ -2586,7 +3149,7 @@ factoryResetBtn.addEventListener('click', () => {
     return;
   }
   clearTimeout(resetArmedTimeout);
-  ['rastatimer-presets', 'rastatimer-prefs', 'rastatimer-round-name-history', 'rastatimer-dismissed-defaults', 'rastatimer-migration-v2', HISTORY_KEY].forEach(key => {
+  ['rastatimer-presets', 'rastatimer-prefs', 'rastatimer-round-name-history', 'rastatimer-dismissed-defaults', 'rastatimer-migration-v2', STARTER_SEED_KEY, HISTORY_KEY].forEach(key => {
     try { localStorage.removeItem(key); } catch (e) {}
   });
   window.location.reload();
@@ -3170,12 +3733,13 @@ nextBtn.addEventListener('click', nextStep);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (roundVideoModal.classList.contains('open')) { closeExerciseVideo(false); return; }
+    if (pasteListModal.classList.contains('open')) { closePasteModal(); return; }
+    if (builderModal.classList.contains('open')) { closeBuilderModal(); return; }
     if (catalogModal.classList.contains('open')) { closeCatalogModal(); return; }
     if (exercisePickerModal.classList.contains('open')) { closeExercisePicker(); return; }
-    if (pasteListModal.classList.contains('open')) { closePasteModal(); return; }
     if (document.body.classList.contains('gym-mode')) { toggleGymMode(); return; }
   }
-  if (roundVideoModal.classList.contains('open') || catalogModal.classList.contains('open') || exercisePickerModal.classList.contains('open') || pasteListModal.classList.contains('open')) return;
+  if (roundVideoModal.classList.contains('open') || builderModal.classList.contains('open') || catalogModal.classList.contains('open') || exercisePickerModal.classList.contains('open') || pasteListModal.classList.contains('open')) return;
   if (e.target.matches('input, select, textarea')) return;
   if (e.code === 'Space') { e.preventDefault(); if (state === 'running') pause(); else start(); }
   else if (e.key === 'ArrowRight') nextStep();
