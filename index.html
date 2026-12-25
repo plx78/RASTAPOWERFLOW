@@ -572,13 +572,14 @@
     font-weight: 800;
   }
   .preset-btn.primary-action:hover:not(:disabled) { filter: brightness(1.12); background: var(--accent); border-color: var(--accent); }
-  .preset-btn.dirty {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-    font-weight: 800;
-    animation: pulse-glow 1.4s ease-in-out infinite;
+  .auto-save-note {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1d9e75;
+    margin-bottom: 10px;
+    min-height: 16px;
   }
+  .auto-save-note.temp { color: var(--text-secondary); }
 
   /* Collapsible Sections */
   .round-names-details,
@@ -1179,6 +1180,28 @@
     gap: 12px;
     flex-wrap: wrap;
   }
+  .builder-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .builder-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+  }
+  .builder-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
   .builder-error {
     font-size: 12.5px;
     font-weight: 700;
@@ -1206,6 +1229,7 @@
     .round-name-bottom { padding-left: 0; }
     .catalog-item { flex-wrap: wrap; }
     .builder-footer { flex-direction: column; align-items: stretch; }
+    .builder-footer-actions { flex-direction: column; align-items: stretch; }
   }
 </style>
 </head>
@@ -1224,7 +1248,7 @@
       <select id="presetSelect" aria-label="Seleziona allenamento"></select>
       <button class="nav-btn create" id="newBuilderBtn" type="button" title="Crea una nuova scheda guidata">+ Nuova scheda</button>
       <button class="nav-btn load" id="catalogBtn" type="button" title="Catalogo ufficiale esercizi e video RastaPower">📚 Esercizi</button>
-      <button class="nav-btn load" id="importPresetsBtn" type="button" title="Carica un allenamento salvato dal dispositivo">📂 Carica</button>
+      <button class="nav-btn load" id="importPresetsBtn" type="button" title="Carica una scheda file (.json) dal telefono">📂 Carica</button>
       <input type="file" id="importFileInput" accept="application/json,.json" hidden>
       <button class="nav-btn active" id="voiceQuickBtn" type="button" title="Attiva o disattiva guida vocale">🎙️ Voce</button>
       <button class="nav-btn" id="settingsToggle" type="button" title="Opzioni" aria-label="Opzioni">
@@ -1303,9 +1327,9 @@
         <button class="fullscreen-btn" id="fullscreenBtn" type="button" title="Schermo intero (F)" aria-label="Schermo intero">⛶</button>
         <div class="phase-badge" id="phaseBadge"></div>
         <div class="time" id="timeDisplay">00:40</div>
-        <div class="round-info" id="roundDisplay">Round 1 / 8</div>
+        <div class="round-info" id="roundDisplay">Round 1 / 4</div>
         <div class="next-up" id="nextUpDisplay"></div>
-        <div class="total-meta" id="totalMeta">Durata totale: <strong id="totalDurationValue">9 min 40 sec</strong></div>
+        <div class="total-meta" id="totalMeta">Durata totale: <strong id="totalDurationValue">3 min 40 sec</strong></div>
 
         <div class="progress-track" id="barLayout">
           <div class="progress-bar" id="progressBar"></div>
@@ -1385,10 +1409,11 @@
         <h2 class="panel-heading">Scheda attiva</h2>
         <div class="presets-save-row">
           <input type="text" id="presetNameInput" placeholder="Nome della scheda (es. Circuito sera)" maxlength="40">
-          <button class="preset-btn" id="savePresetBtn" disabled>Salva</button>
+          <button class="preset-btn primary-action" id="saveTempPresetBtn" type="button" style="display:none; flex:0 0 auto;">Salva scheda</button>
         </div>
+        <div class="auto-save-note" id="activeCardStatus">✓ Salvataggio automatico attivo</div>
         <div class="presets-save-row">
-          <button class="preset-btn" id="exportPresetsBtn" type="button">💾 Salva allenamento sul telefono</button>
+          <button class="preset-btn" id="exportPresetsBtn" type="button" title="Scarica una copia in file (.json) per inviarla su WhatsApp/Telegram o fare backup">📥 Scarica file scheda</button>
           <button class="preset-btn delete" id="deletePresetBtn" disabled>Elimina</button>
         </div>
       </div>
@@ -1525,7 +1550,10 @@
 
     <div class="builder-footer">
       <div class="builder-error" id="builderError"></div>
-      <button type="button" class="preset-btn primary-action" id="builderSaveBtn" style="flex:0 0 auto; padding:12px 20px;">✓ Salva e carica sul timer</button>
+      <div class="builder-footer-actions">
+        <label class="builder-check"><input type="checkbox" id="builderDownloadCopy"> Scarica anche copia file</label>
+        <button type="button" class="preset-btn primary-action" id="builderSaveBtn" style="flex:0 0 auto; padding:12px 20px;">✓ Crea e usa scheda</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1648,7 +1676,8 @@ const catalogBtn = document.getElementById('catalogBtn');
 const presetSelect = document.getElementById('presetSelect');
 const deletePresetBtn = document.getElementById('deletePresetBtn');
 const presetNameInput = document.getElementById('presetNameInput');
-const savePresetBtn = document.getElementById('savePresetBtn');
+const saveTempPresetBtn = document.getElementById('saveTempPresetBtn');
+const activeCardStatus = document.getElementById('activeCardStatus');
 const exportPresetsBtn = document.getElementById('exportPresetsBtn');
 const importPresetsBtn = document.getElementById('importPresetsBtn');
 const importFileInput = document.getElementById('importFileInput');
@@ -1962,6 +1991,7 @@ const builderAddCustomBtn = document.getElementById('builderAddCustomBtn');
 const builderSearch = document.getElementById('builderSearch');
 const builderCatalogList = document.getElementById('builderCatalogList');
 const builderError = document.getElementById('builderError');
+const builderDownloadCopy = document.getElementById('builderDownloadCopy');
 const builderSaveBtn = document.getElementById('builderSaveBtn');
 
 const catalogModal = document.getElementById('catalogModal');
@@ -2151,6 +2181,7 @@ function openBuilderModal() {
   builderCustomInput.value = '';
   builderSearch.value = '';
   builderError.textContent = '';
+  builderDownloadCopy.checked = false;
   builderExercises = [];
   updateBuilderCycleRestUI();
   renderBuilderSelected();
@@ -2241,8 +2272,14 @@ builderSaveBtn.addEventListener('click', () => {
   savePresets();
   renderPresetsSelect();
   selectPreset(id);
+  const alsoDownload = builderDownloadCopy.checked;
   closeBuilderModal();
-  showStatus('Nuova scheda "' + name + '" creata e pronta!');
+  if (alsoDownload) {
+    downloadWorkoutFile(name, newPreset);
+    showStatus('Nuova scheda "' + name + '" creata, caricata e scaricata sul dispositivo!');
+  } else {
+    showStatus('Nuova scheda "' + name + '" creata e pronta!');
+  }
 });
 
 /* ---------- Catalog Modal ---------- */
@@ -2268,8 +2305,8 @@ function addExerciseFromCatalog(name) {
 
   addToRoundNameHistory(name);
   savePrefs();
-  markDirty();
   renderRoundNameInputs();
+  autoSaveActivePreset();
   reset();
   return true;
 }
@@ -2390,8 +2427,8 @@ function renderPickerList(filter) {
         prefs.roundNames[activePickerRound] = name;
         addToRoundNameHistory(name);
         savePrefs();
-        markDirty();
         renderRoundNameInputs();
+        autoSaveActivePreset();
         if (state !== 'idle') render();
       }
       closeExercisePicker();
@@ -2471,8 +2508,8 @@ pasteApplyBtn.addEventListener('click', () => {
   prefs.roundWorkSec = Array(lines.length).fill(defaultWork);
   prefs.roundRestSec = Array(lines.length).fill(defaultRest);
   savePrefs();
-  markDirty();
   renderRoundNameInputs();
+  autoSaveActivePreset();
   if (state === 'idle') reset();
   closePasteModal();
   showStatus('Inseriti ' + lines.length + ' esercizi nella sequenza.');
@@ -2650,8 +2687,8 @@ function swapRounds(a, b) {
   [prefs.roundWorkSec[a], prefs.roundWorkSec[b]] = [prefs.roundWorkSec[b], prefs.roundWorkSec[a]];
   [prefs.roundRestSec[a], prefs.roundRestSec[b]] = [prefs.roundRestSec[b], prefs.roundRestSec[a]];
   savePrefs();
-  markDirty();
   renderRoundNameInputs();
+  autoSaveActivePreset();
   if (state === 'idle') reset();
 }
 
@@ -2663,8 +2700,8 @@ function duplicateRound(i) {
   prefs.roundRestSec.splice(i + 1, 0, roundRestDuration(i));
   roundsInput.value = String(count + 1);
   savePrefs();
-  markDirty();
   renderRoundNameInputs();
+  autoSaveActivePreset();
   if (state === 'idle') reset();
 }
 
@@ -2676,8 +2713,8 @@ function deleteRound(i) {
   prefs.roundRestSec.splice(i, 1);
   roundsInput.value = String(count - 1);
   savePrefs();
-  markDirty();
   renderRoundNameInputs();
+  autoSaveActivePreset();
   if (state === 'idle') reset();
 }
 
@@ -2732,8 +2769,8 @@ function renderRoundNameInputs() {
     input.addEventListener('input', () => {
       prefs.roundNames[i] = input.value;
       savePrefs();
-      markDirty();
       refreshVideoLink();
+      autoSaveActivePreset();
       if (state !== 'idle') render();
     });
     input.addEventListener('change', () => addToRoundNameHistory(input.value));
@@ -2750,15 +2787,16 @@ function renderRoundNameInputs() {
     times.appendChild(buildRoundTimeMini('Lavoro', prefs.roundWorkSec[i], (secs) => {
       prefs.roundWorkSec[i] = secs;
       savePrefs();
-      markDirty();
+      autoSaveActivePreset();
       if (state === 'idle') reset();
       else updateTotalMeta();
     }));
     times.appendChild(buildRoundTimeMini('Recupero', prefs.roundRestSec[i], (secs) => {
       prefs.roundRestSec[i] = secs;
       savePrefs();
-      markDirty();
-      updateTotalMeta();
+      autoSaveActivePreset();
+      if (state === 'idle') reset();
+      else updateTotalMeta();
     }));
 
     const actions = document.createElement('div');
@@ -2799,10 +2837,8 @@ try {
   presets = savedPresets ? JSON.parse(savedPresets) : [];
 } catch (e) {}
 
-// Rimuovi eventuale vecchio demo/catalogo dal menu degli allenamenti
 presets = presets.filter(p => !String(p.id).startsWith('p_demo_'));
 
-// Al primo avvio, inserisci 2 schede pronte reali per iniziare subito senza obbligo di configurare tutto da zero
 let startersSeeded = false;
 try { startersSeeded = localStorage.getItem(STARTER_SEED_KEY) === '1'; } catch (e) {}
 if (!startersSeeded) {
@@ -2865,6 +2901,16 @@ function toSafeFilename(name) {
   return cleaned || 'Allenamento RastaPowerFlow';
 }
 
+function downloadWorkoutFile(name, cfg) {
+  const payload = Object.assign({ name }, cfg);
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = toSafeFilename(name) + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 function applyConfig(cfg) {
   warmupMin.value = cfg.warmupMin ?? '0'; warmupSec.value = cfg.warmupSec ?? '0';
   workMin.value = cfg.workMin ?? '0'; workSec.value = cfg.workSec ?? '40';
@@ -2881,8 +2927,9 @@ function applyConfig(cfg) {
   reset();
 }
 
-let isDirty = false;
 let toastTimer = null;
+let autoSaveFeedbackTimer = null;
+
 function showStatus(msg) {
   topStatus.textContent = msg;
   topStatus.classList.toggle('visible', !!msg);
@@ -2895,88 +2942,76 @@ function showStatus(msg) {
   }
 }
 
-function updateSaveButtonState() {
-  const id = presetSelect.value;
-  if (!id) {
-    const hasName = !!presetNameInput.value.trim();
-    savePresetBtn.disabled = false;
-    savePresetBtn.textContent = 'Salva scheda';
-    savePresetBtn.classList.toggle('dirty', hasName);
-  } else if (isDirty) {
-    savePresetBtn.disabled = false;
-    savePresetBtn.textContent = 'Salva modifiche';
-    savePresetBtn.classList.add('dirty');
+function updateActiveCardUI() {
+  const hasSelection = !!presetSelect.value;
+  saveTempPresetBtn.style.display = hasSelection ? 'none' : 'inline-block';
+  deletePresetBtn.disabled = !hasSelection;
+  activeCardStatus.classList.toggle('temp', !hasSelection);
+  if (hasSelection) {
+    activeCardStatus.textContent = '✓ Salvataggio automatico attivo';
   } else {
-    savePresetBtn.disabled = true;
-    savePresetBtn.textContent = 'Salvata';
-    savePresetBtn.classList.remove('dirty');
+    activeCardStatus.textContent = 'Scheda temporanea (dai un nome e premi Salva scheda per tenerla in elenco)';
   }
 }
 
-function markDirty() {
-  if (!presetSelect.value) {
-    updateSaveButtonState();
+function autoSaveActivePreset() {
+  const selectedId = presetSelect.value;
+  if (!selectedId) {
+    updateActiveCardUI();
     return;
   }
-  if (isDirty) return;
-  isDirty = true;
-  updateSaveButtonState();
+  const idx = presets.findIndex(p => p.id === selectedId);
+  if (idx === -1) return;
+  const trimmedName = presetNameInput.value.trim();
+  const name = trimmedName || presets[idx].name;
+  presets[idx] = Object.assign({ id: selectedId, name }, collectCurrentConfig());
+  savePresets();
+
+  const opt = Array.from(presetSelect.options).find(o => o.value === selectedId);
+  if (opt && opt.textContent !== name) opt.textContent = name;
+
+  activeCardStatus.classList.remove('temp');
+  activeCardStatus.textContent = '✓ Modifiche salvate';
+  clearTimeout(autoSaveFeedbackTimer);
+  autoSaveFeedbackTimer = setTimeout(() => {
+    if (presetSelect.value === selectedId) {
+      activeCardStatus.textContent = '✓ Salvataggio automatico attivo';
+    }
+  }, 1800);
 }
 
 function selectPreset(id) {
   presetSelect.value = id;
-  deletePresetBtn.disabled = !id;
-  isDirty = false;
   prefs.lastPresetId = id || '';
   savePrefs();
   if (!id) {
     presetNameInput.value = '';
-    updateSaveButtonState();
+    updateActiveCardUI();
     return;
   }
   const preset = presets.find(p => p.id === id);
-  if (!preset) { updateSaveButtonState(); return; }
+  if (!preset) { updateActiveCardUI(); return; }
   applyConfig(preset);
   presetNameInput.value = preset.name;
-  updateSaveButtonState();
+  updateActiveCardUI();
 }
 
 presetSelect.addEventListener('change', () => selectPreset(presetSelect.value));
-presetNameInput.addEventListener('input', markDirty);
+presetNameInput.addEventListener('input', autoSaveActivePreset);
 
-savePresetBtn.addEventListener('click', () => {
-  const selectedId = presetSelect.value;
+saveTempPresetBtn.addEventListener('click', () => {
   const name = presetNameInput.value.trim();
-
   if (!name) {
     presetNameInput.focus();
-    showStatus('Inserisci un nome per la scheda qui accanto prima di salvare.');
+    showStatus('Scrivi un nome per la scheda prima di salvarla.');
     return;
   }
-
-  if (selectedId) {
-    const idx = presets.findIndex(p => p.id === selectedId);
-    if (idx === -1) return;
-    presets[idx] = Object.assign({ id: selectedId, name }, collectCurrentConfig());
-    savePresets();
-    renderPresetsSelect();
-    presetSelect.value = selectedId;
-    showStatus('Scheda "' + name + '" aggiornata!');
-  } else {
-    const id = 'p_' + Date.now();
-    presets.push(Object.assign({ id, name }, collectCurrentConfig()));
-    savePresets();
-    renderPresetsSelect();
-    presetSelect.value = id;
-    prefs.lastPresetId = id;
-    savePrefs();
-    deletePresetBtn.disabled = false;
-    showStatus('Scheda "' + name + '" salvata!');
-  }
-
-  presetNameInput.value = name;
-  isDirty = false;
-  updateSaveButtonState();
+  const id = 'p_' + Date.now();
+  presets.push(Object.assign({ id, name }, collectCurrentConfig()));
+  savePresets();
+  renderPresetsSelect();
+  selectPreset(id);
+  showStatus('Scheda "' + name + '" salvata! D\'ora in poi si aggiorna in automatico.');
 });
 
 deletePresetBtn.addEventListener('click', () => {
@@ -2986,10 +3021,25 @@ deletePresetBtn.addEventListener('click', () => {
   savePresets();
   prefs.lastPresetId = '';
   savePrefs();
-  presetNameInput.value = '';
-  isDirty = false;
+  if (presets.length > 0) {
+    selectPreset(presets[0].id);
+  } else {
+    startFreshWorkout({
+      warmupMin: '0', warmupSec: '0',
+      workMin: '0', workSec: '40',
+      restMin: '0', restSec: '20',
+      rounds: '4',
+      cycles: '1',
+      cycleRestMin: '0', cycleRestSec: '0',
+      cooldownMin: '0', cooldownSec: '0',
+      roundNames: ['', '', '', ''],
+      roundWorkSec: [40, 40, 40, 40],
+      roundRestSec: [20, 20, 20, 20]
+    }, '');
+  }
   renderPresetsSelect();
-  updateSaveButtonState();
+  if (presetSelect.value) selectPreset(presetSelect.value);
+  else updateActiveCardUI();
   showStatus('Scheda eliminata.');
 });
 
@@ -2997,23 +3047,15 @@ function startFreshWorkout(cfg, suggestedName) {
   presetSelect.value = '';
   presetNameInput.value = suggestedName || '';
   prefs.lastPresetId = '';
-  deletePresetBtn.disabled = true;
-  isDirty = false;
   applyConfig(cfg);
-  updateSaveButtonState();
+  updateActiveCardUI();
 }
 
 /* ---------- Salvataggio & Caricamento da File ---------- */
 exportPresetsBtn.addEventListener('click', () => {
   const workoutName = getActiveWorkoutName();
-  const payload = Object.assign({ name: workoutName }, collectCurrentConfig());
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = toSafeFilename(workoutName) + '.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showStatus('Allenamento "' + workoutName + '" salvato sul dispositivo.');
+  downloadWorkoutFile(workoutName, collectCurrentConfig());
+  showStatus('File "' + toSafeFilename(workoutName) + '.json" scaricato sul dispositivo.');
 });
 
 importPresetsBtn.addEventListener('click', () => importFileInput.click());
@@ -3040,7 +3082,7 @@ importFileInput.addEventListener('change', () => {
         if (lastAddedId) selectPreset(lastAddedId);
         const loadedPreset = presets.find(p => p.id === lastAddedId);
         showStatus(added === 1 && loadedPreset
-          ? 'Allenamento "' + loadedPreset.name + '" caricato!'
+          ? 'Scheda "' + loadedPreset.name + '" caricata e salvata nell\'app!'
           : 'Caricati ' + added + ' allenamenti dal file.');
       } else {
         showStatus('Nessun allenamento trovato in questo file.');
@@ -3214,17 +3256,6 @@ soundOptions.addEventListener('click', (e) => {
   prefs.sound = btn.dataset.sound;
   applySound(prefs.sound);
   savePrefs();
-});
-
-roundsInput.addEventListener('input', () => {
-  renderRoundNameInputs();
-  if (state === 'idle') reset();
-});
-
-cyclesInput.addEventListener('input', () => {
-  updateCycleRestUI();
-  updateTotalMeta();
-  if (state === 'idle') reset();
 });
 
 /* ---------- Audio & Speech ---------- */
@@ -3748,16 +3779,12 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'f' || e.key === 'F') toggleGymMode();
 });
 
-allInputs.forEach(el => {
-  el.addEventListener('input', markDirty);
-  el.addEventListener('change', () => { if (state === 'idle') reset(); });
-});
-
 function syncAllRoundWork() {
   const v = getDuration(workMin, workSec);
   for (let i = 0; i < prefs.roundWorkSec.length; i++) prefs.roundWorkSec[i] = v;
   savePrefs();
   renderRoundNameInputs();
+  autoSaveActivePreset();
   if (state === 'idle') reset();
 }
 function syncAllRoundRest() {
@@ -3765,14 +3792,35 @@ function syncAllRoundRest() {
   for (let i = 0; i < prefs.roundRestSec.length; i++) prefs.roundRestSec[i] = v;
   savePrefs();
   renderRoundNameInputs();
+  autoSaveActivePreset();
   if (state === 'idle') reset();
 }
+
 [workMin, workSec].forEach(el => el.addEventListener('input', syncAllRoundWork));
 [restMin, restSec].forEach(el => el.addEventListener('input', syncAllRoundRest));
+
+roundsInput.addEventListener('input', () => {
+  renderRoundNameInputs();
+  autoSaveActivePreset();
+  if (state === 'idle') reset();
+});
+
+cyclesInput.addEventListener('input', () => {
+  updateCycleRestUI();
+  updateTotalMeta();
+  autoSaveActivePreset();
+  if (state === 'idle') reset();
+});
+
 [warmupMin, warmupSec, cycleRestMin, cycleRestSec, cooldownMin, cooldownSec].forEach(el => el.addEventListener('input', () => {
+  autoSaveActivePreset();
   if (state === 'idle') reset();
   else updateTotalMeta();
 }));
+
+allInputs.forEach(el => {
+  el.addEventListener('change', () => { if (state === 'idle') reset(); });
+});
 
 reset();
 </script>
