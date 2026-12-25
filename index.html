@@ -32,19 +32,6 @@
     flex-direction: column;
   }
 
-  /* Announcement Bar */
-  .announcement-bar {
-    width: 100%;
-    background: var(--accent);
-    color: #fff;
-    text-align: center;
-    padding: 7px 14px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
   /* Sticky Site Header */
   .site-header {
     position: sticky;
@@ -68,20 +55,18 @@
   .brand-lockup {
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     max-width: 100%;
   }
   .brand-logo {
-    height: clamp(40px, 5.8vw, 56px);
-    width: auto;
+    width: clamp(230px, 24vw, 320px);
+    height: auto;
     max-width: 100%;
     display: block;
     object-fit: contain;
+    margin: -6px 0;
   }
   .brand-fallback { display: none; }
-  .brand-lockup.fallback {
-    background: transparent;
-    padding: 0;
-  }
   .brand-lockup.fallback .brand-fallback {
     display: flex;
     flex-direction: column;
@@ -374,6 +359,8 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+    text-align: center;
+    line-height: 1.4;
   }
   .total-meta strong { color: var(--text); }
 
@@ -842,7 +829,6 @@
   .site-footer a:hover { text-decoration: underline; }
 
   /* Gym / Fullscreen Mode */
-  body.gym-mode .announcement-bar,
   body.gym-mode .site-header,
   body.gym-mode .top-status,
   body.gym-mode .settings-drawer,
@@ -1229,10 +1215,11 @@
     flex: 1;
   }
 
-@media (max-width: 960px) {
+  @media (max-width: 960px) {
     .site-header { position: static; }
     .site-header-inner { justify-content: center; gap: 10px; }
-    .brand-logo { width: min(330px, 86vw); margin: -12px 0; }
+    .brand-lockup { width: 100%; justify-content: center; }
+    .brand-logo { width: min(360px, 92vw); height: auto; margin: -6px 0; }
     .header-nav { flex: 1 1 100%; justify-content: stretch; flex-wrap: wrap; }
     .header-nav select { flex: 1 1 calc(100% - 50px); order: 1; }
     #settingsToggle { flex: 0 0 42px; order: 2; padding: 9px 0; }
@@ -1261,8 +1248,6 @@
 </style>
 </head>
 <body>
-
-<div class="announcement-bar">FORTE. VERSATILE. ETERNO. &middot; FREEDOM OF POWER</div>
 
 <header class="site-header">
   <div class="site-header-inner">
