@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RastaPowerFlow — Timer App</title>
+<title>RastaPowerFlow — Freedom of Power</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <script data-goatcounter="https://plx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -326,6 +326,11 @@
     letter-spacing: 0.02em;
     line-height: 1;
     transition: color 0.2s;
+    text-align: center;
+  }
+  .time.reps-mode {
+    font-size: clamp(44px, 11vw, 96px);
+    letter-spacing: 0.04em;
   }
   .round-info {
     font-size: clamp(16px, 2.5vw, 23px);
@@ -431,6 +436,35 @@
   }
   button#resetBtn { flex: 1; }
 
+  /* Mode Switch (Tempo / Reps) */
+  .mode-switch {
+    display: inline-flex;
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .mode-switch-btn {
+    padding: 4px 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .mode-switch-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .mode-switch-btn:hover:not(.active):not(:disabled) {
+    background: #222;
+    color: var(--text);
+  }
+
   /* Panel Cards */
   .panel-card {
     width: 100%;
@@ -449,13 +483,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
   }
   .panel-heading::after {
     content: "";
     flex: 1;
     height: 1px;
     background: var(--border);
-    margin-left: 12px;
+    margin-left: 6px;
   }
 
   /* Controls Grid */
@@ -643,7 +678,7 @@
   /* Round Rows */
   .round-names-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
     gap: 10px;
     max-height: 440px;
     overflow-y: auto;
@@ -722,7 +757,7 @@
     padding-left: 30px;
     flex-wrap: wrap;
   }
-  .round-name-times { display: flex; gap: 6px; flex: 1; min-width: 170px; }
+  .round-name-times { display: flex; gap: 6px; flex: 1; min-width: 170px; align-items: flex-end; }
   .round-time-mini { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .round-time-mini-label {
     font-size: 9.5px;
@@ -853,6 +888,9 @@
   body.gym-mode .time {
     font-size: clamp(76px, 24vw, 196px);
   }
+  body.gym-mode .time.reps-mode {
+    font-size: clamp(54px, 16vw, 130px);
+  }
   body.gym-mode .round-info {
     font-size: clamp(20px, 4vw, 34px);
   }
@@ -882,6 +920,7 @@
     flex-direction: column;
     max-height: 92vh;
   }
+  .modal-dialog.vertical-video { width: min(390px, 92vw); }
   .modal-dialog.picker-dialog { width: min(480px, 96vw); }
   .modal-dialog.catalog-dialog { width: min(640px, 96vw); }
   .modal-dialog.builder-dialog { width: min(920px, 96vw); }
@@ -923,8 +962,43 @@
     font-size: 20px;
     line-height: 1;
   }
-  .round-video-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-  .round-video-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .round-video-frame-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .round-video-frame-wrap.vertical {
+    aspect-ratio: 9 / 16;
+    max-height: 76vh;
+  }
+  .round-video-frame-wrap iframe,
+  .round-video-frame-wrap video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .round-video-frame-wrap video { object-fit: contain; background: #000; }
+  .video-play-overlay {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    padding: 13px 18px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+    background: rgba(226, 20, 31, 0.92);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
 
   .picker-body {
     padding: 12px;
@@ -1060,6 +1134,13 @@
     color: var(--text);
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .builder-step-title-left {
+    display: flex;
+    align-items: center;
     gap: 8px;
   }
   .step-num {
@@ -1165,6 +1246,18 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .builder-reps-pill {
+    width: 52px;
+    background: #181818;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    padding: 4px 2px;
+  }
+  .builder-reps-pill:focus { outline: none; border-color: var(--accent); }
   .builder-empty {
     padding: 18px 12px;
     border: 1px dashed var(--border);
@@ -1367,7 +1460,13 @@
 
     <aside class="setup-col" aria-label="Configurazione">
       <div class="panel-card">
-        <h2 class="panel-heading">Tempi dell'allenamento</h2>
+        <h2 class="panel-heading">
+          <span>Tempi dell'allenamento</span>
+          <div class="mode-switch" id="workModeSwitch" title="Imposta tutti gli esercizi a Tempo oppure a Ripetizioni (Reps)">
+            <button type="button" class="mode-switch-btn active" data-mode="time">⏱️ Tempo</button>
+            <button type="button" class="mode-switch-btn" data-mode="reps">🔁 Reps</button>
+          </div>
+        </h2>
         <div class="controls">
           <div class="field">
             <label>Riscaldamento</label>
@@ -1385,13 +1484,17 @@
               <div class="time-unit"><input type="number" id="cooldownSec" value="0" min="0" max="59" aria-label="secondi defaticamento"><span class="unit-label">sec</span></div>
             </div>
           </div>
-          <div class="field">
+          <div class="field" id="workTimeField">
             <label>Tempo lavoro</label>
             <div class="time-group" id="workGroup">
               <div class="time-unit"><input type="number" id="workMin" value="0" min="0" max="99" aria-label="minuti tempo lavoro"><span class="unit-label">min</span></div>
               <span class="sep">:</span>
               <div class="time-unit"><input type="number" id="workSec" value="40" min="0" max="59" aria-label="secondi tempo lavoro"><span class="unit-label">sec</span></div>
             </div>
+          </div>
+          <div class="field single" id="workRepsField" style="display:none;">
+            <label for="workRepsInput">Ripetizioni base</label>
+            <input type="number" id="workRepsInput" value="10" min="1" max="999" step="1">
           </div>
           <div class="field">
             <label>Recupero</label>
@@ -1437,9 +1540,9 @@
 
   <!-- Round Names & Per-Round Durations -->
   <details class="round-names-details">
-    <summary>Sequenza esercizi &amp; tempi nella sessione <span class="summary-count" id="roundNamesCount">(0)</span></summary>
+    <summary>Sequenza esercizi &amp; tempi/reps nella sessione <span class="summary-count" id="roundNamesCount">(0)</span></summary>
     <div class="round-toolbar">
-      <span class="round-toolbar-hint">Gli esercizi qui sotto verranno ripetuti per tutte le sessioni.</span>
+      <span class="round-toolbar-hint">Gli esercizi qui sotto verranno ripetuti per tutte le sessioni. Puoi impostare ciascuno a Tempo o a Reps.</span>
       <div class="round-toolbar-actions">
         <button type="button" class="preset-btn" id="openCatalogFromListBtn" style="flex:0 0 auto;">📚 Dal catalogo</button>
         <button type="button" class="preset-btn" id="pasteListBtn" style="flex:0 0 auto;">📋 Incolla lista</button>
@@ -1475,21 +1578,33 @@
     <div class="builder-body">
       <!-- Step 1: Name -->
       <div class="builder-step">
-        <div class="builder-step-title"><span class="step-num">1</span> Dai un nome alla scheda</div>
-        <input type="text" id="builderName" class="builder-input" placeholder="Es. Circuito Sera, Allenamento Wildbag..." maxlength="40">
+        <div class="builder-step-title">
+          <div class="builder-step-title-left"><span class="step-num">1</span> Dai un nome alla scheda</div>
+        </div>
+        <input type="text" id="builderName" class="builder-input" placeholder="Es. Circuito Sera, Scala Pull up..." maxlength="40">
       </div>
 
-      <!-- Step 2: Timings -->
+      <!-- Step 2: Timings / Reps -->
       <div class="builder-step">
-        <div class="builder-step-title"><span class="step-num">2</span> Imposta tempi e sessioni</div>
+        <div class="builder-step-title">
+          <div class="builder-step-title-left"><span class="step-num">2</span> Imposta tipo di lavoro, tempi e sessioni</div>
+          <div class="mode-switch" id="builderModeSwitch">
+            <button type="button" class="mode-switch-btn active" data-mode="time">⏱️ A Tempo</button>
+            <button type="button" class="mode-switch-btn" data-mode="reps">🔁 A Reps</button>
+          </div>
+        </div>
         <div class="builder-times-grid">
-          <div class="field">
+          <div class="field" id="builderWorkTimeField">
             <label>Tempo lavoro</label>
             <div class="time-group">
               <div class="time-unit"><input type="number" id="builderWorkMin" value="0" min="0" max="99" aria-label="minuti lavoro"><span class="unit-label">min</span></div>
               <span class="sep">:</span>
               <div class="time-unit"><input type="number" id="builderWorkSec" value="40" min="0" max="59" aria-label="secondi lavoro"><span class="unit-label">sec</span></div>
             </div>
+          </div>
+          <div class="field single" id="builderWorkRepsField" style="display:none;">
+            <label for="builderWorkReps">Reps base</label>
+            <input type="number" id="builderWorkReps" value="10" min="1" max="999" step="1">
           </div>
           <div class="field">
             <label>Recupero</label>
@@ -1538,7 +1653,9 @@
 
       <!-- Step 3: Exercises -->
       <div class="builder-step">
-        <div class="builder-step-title"><span class="step-num">3</span> Scegli o scrivi gli esercizi</div>
+        <div class="builder-step-title">
+          <div class="builder-step-title-left"><span class="step-num">3</span> Scegli o scrivi gli esercizi</div>
+        </div>
         <div class="builder-split">
           <div class="builder-pane">
             <div class="builder-pane-head">
@@ -1546,7 +1663,7 @@
               <button type="button" class="mini-icon-btn" id="builderPasteBtn">📋 Incolla lista</button>
             </div>
             <div class="builder-custom-row">
-              <input type="text" id="builderCustomInput" class="builder-input" placeholder="Scrivi esercizio libero (es. Swing kettlebell)" maxlength="60">
+              <input type="text" id="builderCustomInput" class="builder-input" placeholder="Scrivi esercizio libero (es. Pull up)" maxlength="60">
               <button type="button" class="mini-icon-btn" id="builderAddCustomBtn">+</button>
             </div>
             <div class="builder-list" id="builderSelectedList"></div>
@@ -1589,9 +1706,9 @@
   </div>
 </div>
 
-<!-- Video Modal -->
+<!-- Video Modal (YouTube & Fine Allenamento) -->
 <div id="roundVideoModal" class="modal-backdrop" aria-hidden="true">
-  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="roundVideoTitle">
+  <div id="roundVideoDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="roundVideoTitle">
     <div class="modal-header">
       <div id="roundVideoTitle" class="modal-title">Video esercizio</div>
       <div class="modal-header-actions">
@@ -1599,8 +1716,10 @@
         <button id="roundVideoClose" class="modal-close" type="button" aria-label="Chiudi video">×</button>
       </div>
     </div>
-    <div class="round-video-frame-wrap">
+    <div id="roundVideoWrap" class="round-video-frame-wrap">
       <iframe id="roundVideoFrame" title="Video esercizio RastaPower" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <video id="roundVideoPlayer" playsinline controls preload="metadata" style="display:none;"></video>
+      <button id="roundVideoPlayOverlay" class="video-play-overlay" type="button">▶ Tocca per avviare con audio</button>
     </div>
   </div>
 </div>
@@ -1627,19 +1746,26 @@
       <button id="pasteClose" class="modal-close" type="button" aria-label="Chiudi">×</button>
     </div>
     <div class="picker-body">
-      <div class="paste-hint">Scrivi o incolla un esercizio per riga (anche copiato da WhatsApp o dalle Note).</div>
-      <textarea id="pasteTextarea" class="paste-textarea" placeholder="Esempio:&#10;Rastapower&#10;Affondi camminati con wild&#10;Vogatore in piedi&#10;Squat con lancio palla"></textarea>
+      <div class="paste-hint">Un esercizio per riga. Per schede a Reps puoi scrivere anche il numero (es. <em>5 Pull up</em> oppure <em>Rastapower x10</em>).</div>
+      <textarea id="pasteTextarea" class="paste-textarea" placeholder="Esempio:&#10;1 Pull up&#10;2 Rastapower Rastapower&#10;2 Pull up&#10;4 Rastapower Rastapower"></textarea>
       <button type="button" class="preset-btn primary-action" id="pasteApplyBtn">Applica questi esercizi</button>
     </div>
   </div>
 </div>
 
 <script>
+/* ---------- Video di fine allenamento ---------- */
+const FINISH_VIDEO_SRC = 'fine.mp4';
+
 /* ---------- Elements ---------- */
 const warmupMin = document.getElementById('warmupMin');
 const warmupSec = document.getElementById('warmupSec');
 const workMin = document.getElementById('workMin');
 const workSec = document.getElementById('workSec');
+const workRepsInput = document.getElementById('workRepsInput');
+const workTimeField = document.getElementById('workTimeField');
+const workRepsField = document.getElementById('workRepsField');
+const workModeSwitch = document.getElementById('workModeSwitch');
 const restMin = document.getElementById('restMin');
 const restSec = document.getElementById('restSec');
 const roundsInput = document.getElementById('roundsInput');
@@ -1701,7 +1827,7 @@ const topStatus = document.getElementById('topStatus');
 const historyList = document.getElementById('historyList');
 const historyCount = document.getElementById('historyCount');
 
-const allInputs = [warmupMin, warmupSec, workMin, workSec, restMin, restSec, roundsInput, cyclesInput, cycleRestMin, cycleRestSec, cooldownMin, cooldownSec];
+const allInputs = [warmupMin, warmupSec, workMin, workSec, workRepsInput, restMin, restSec, roundsInput, cyclesInput, cycleRestMin, cycleRestSec, cooldownMin, cooldownSec];
 const allGroups = [warmupGroup, workGroup, restGroup, cycleRestGroup, cooldownGroup];
 const RING_CIRC = 628.3;
 const COUNTDOWN_WORDS = { 3: 'Tre', 2: 'Due', 1: 'Uno' };
@@ -1709,6 +1835,7 @@ const COUNTDOWN_WORDS = { 3: 'Tre', 2: 'Due', 1: 'Uno' };
 /* ---------- State ---------- */
 let state = 'idle'; // 'idle' | 'running' | 'paused'
 let phase = 'work'; // 'prep' | 'warmup' | 'work' | 'rest' | 'cycleRest' | 'cooldown'
+let globalWorkMode = 'time'; // 'time' | 'reps'
 let currentRound = 1;
 let totalRounds = 8;
 let currentCycle = 1;
@@ -1716,11 +1843,17 @@ let totalCycles = 1;
 let timeLeft = 40;
 let phaseDuration = 40;
 let phaseEndTime = 0;
+let phaseStartTime = 0;
+let elapsedWorkSec = 0;
+let workoutElapsedMs = 0;
+let runSegmentStartMs = 0;
 let intervalId = null;
 let wakeLock = null;
 let pausedByVideo = false;
 let activePickerRound = -1;
 let pasteTarget = 'main'; // 'main' | 'builder'
+let finishVideoTimeout = null;
+let finishFallbackTimeout = null;
 
 const phaseLabel = {
   prep: 'Preparati',
@@ -1852,7 +1985,9 @@ let prefs = {
   lastPresetId: '',
   roundNames: ['', '', '', ''],
   roundWorkSec: [40, 40, 40, 40],
-  roundRestSec: [20, 20, 20, 20]
+  roundRestSec: [20, 20, 20, 20],
+  roundModes: ['time', 'time', 'time', 'time'],
+  roundReps: [10, 10, 10, 10]
 };
 try {
   const saved = localStorage.getItem('rastatimer-prefs');
@@ -1862,6 +1997,8 @@ try {
   if (!Array.isArray(prefs.roundNames)) prefs.roundNames = [];
   if (!Array.isArray(prefs.roundWorkSec)) prefs.roundWorkSec = [];
   if (!Array.isArray(prefs.roundRestSec)) prefs.roundRestSec = [];
+  if (!Array.isArray(prefs.roundModes)) prefs.roundModes = [];
+  if (!Array.isArray(prefs.roundReps)) prefs.roundReps = [];
 } catch (e) {}
 
 function savePrefs() {
@@ -1986,6 +2123,10 @@ function getExerciseVideoUrl(name) {
 const builderModal = document.getElementById('builderModal');
 const builderClose = document.getElementById('builderClose');
 const builderName = document.getElementById('builderName');
+const builderModeSwitch = document.getElementById('builderModeSwitch');
+const builderWorkTimeField = document.getElementById('builderWorkTimeField');
+const builderWorkRepsField = document.getElementById('builderWorkRepsField');
+const builderWorkReps = document.getElementById('builderWorkReps');
 const builderWorkMin = document.getElementById('builderWorkMin');
 const builderWorkSec = document.getElementById('builderWorkSec');
 const builderRestMin = document.getElementById('builderRestMin');
@@ -2016,7 +2157,11 @@ const catalogStatus = document.getElementById('catalogStatus');
 const catalogClose = document.getElementById('catalogClose');
 
 const roundVideoModal = document.getElementById('roundVideoModal');
+const roundVideoDialog = document.getElementById('roundVideoDialog');
+const roundVideoWrap = document.getElementById('roundVideoWrap');
 const roundVideoFrame = document.getElementById('roundVideoFrame');
+const roundVideoPlayer = document.getElementById('roundVideoPlayer');
+const roundVideoPlayOverlay = document.getElementById('roundVideoPlayOverlay');
 const roundVideoTitle = document.getElementById('roundVideoTitle');
 const roundVideoClose = document.getElementById('roundVideoClose');
 const roundVideoResume = document.getElementById('roundVideoResume');
@@ -2045,6 +2190,7 @@ function youtubeEmbedUrl(url) {
     const u = new URL(url);
     let id = u.searchParams.get('v') || '';
     if (!id && u.hostname === 'youtu.be') id = u.pathname.replace(/^\//, '');
+    if (!id && u.pathname.startsWith('/shorts/')) id = u.pathname.split('/')[2] || '';
     return id ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1' : '';
   } catch (e) { return ''; }
 }
@@ -2058,6 +2204,13 @@ function openExerciseVideo(name) {
   } else {
     pausedByVideo = false;
   }
+  roundVideoDialog.classList.remove('vertical-video');
+  roundVideoWrap.classList.remove('vertical');
+  roundVideoPlayer.pause();
+  roundVideoPlayer.removeAttribute('src');
+  roundVideoPlayer.style.display = 'none';
+  roundVideoPlayOverlay.style.display = 'none';
+  roundVideoFrame.style.display = 'block';
   roundVideoResume.style.display = pausedByVideo ? 'inline-block' : 'none';
   roundVideoTitle.textContent = name || 'Video esercizio';
   roundVideoFrame.src = embed;
@@ -2066,10 +2219,62 @@ function openExerciseVideo(name) {
   syncBodyOverflow();
 }
 
+function openFinishVideo() {
+  if (!FINISH_VIDEO_SRC) return;
+  pausedByVideo = false;
+  roundVideoResume.style.display = 'none';
+  roundVideoTitle.textContent = 'RastaPower — Freedom of Power';
+  roundVideoDialog.classList.add('vertical-video');
+  roundVideoWrap.classList.add('vertical');
+  roundVideoPlayOverlay.style.display = 'none';
+
+  const ytEmbed = youtubeEmbedUrl(FINISH_VIDEO_SRC);
+  if (ytEmbed) {
+    roundVideoPlayer.pause();
+    roundVideoPlayer.removeAttribute('src');
+    roundVideoPlayer.style.display = 'none';
+    roundVideoFrame.style.display = 'block';
+    roundVideoFrame.src = ytEmbed;
+  } else {
+    roundVideoFrame.src = '';
+    roundVideoFrame.style.display = 'none';
+    roundVideoPlayer.style.display = 'block';
+    roundVideoPlayer.src = FINISH_VIDEO_SRC;
+    roundVideoPlayer.currentTime = 0;
+    const playPromise = roundVideoPlayer.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        roundVideoPlayOverlay.style.display = 'flex';
+      });
+    }
+  }
+
+  roundVideoModal.classList.add('open');
+  roundVideoModal.setAttribute('aria-hidden', 'false');
+  syncBodyOverflow();
+}
+
+roundVideoPlayOverlay.addEventListener('click', () => {
+  roundVideoPlayOverlay.style.display = 'none';
+  roundVideoPlayer.muted = false;
+  roundVideoPlayer.play().catch(() => {});
+});
+roundVideoPlayer.addEventListener('play', () => {
+  roundVideoPlayOverlay.style.display = 'none';
+});
+
 function closeExerciseVideo(resume) {
   roundVideoModal.classList.remove('open');
   roundVideoModal.setAttribute('aria-hidden', 'true');
   roundVideoFrame.src = '';
+  roundVideoPlayer.pause();
+  roundVideoPlayer.removeAttribute('src');
+  roundVideoPlayer.load();
+  roundVideoPlayer.style.display = 'none';
+  roundVideoPlayOverlay.style.display = 'none';
+  roundVideoFrame.style.display = 'block';
+  roundVideoDialog.classList.remove('vertical-video');
+  roundVideoWrap.classList.remove('vertical');
   syncBodyOverflow();
   const shouldResume = resume && pausedByVideo && state === 'paused';
   pausedByVideo = false;
@@ -2081,8 +2286,57 @@ roundVideoClose.addEventListener('click', () => closeExerciseVideo(false));
 roundVideoResume.addEventListener('click', () => closeExerciseVideo(true));
 roundVideoModal.addEventListener('click', (e) => { if (e.target === roundVideoModal) closeExerciseVideo(false); });
 
+/* ---------- Parse Paste Line (supports "5 Pull up" / "Pull up x5" / "1. Pull up") ---------- */
+function parseExerciseLine(raw) {
+  const cleaned = (raw || '').replace(/^\s*(?:\d+[.)]\s*|[-•*]\s+)/, '').trim();
+  if (!cleaned) return null;
+
+  const trailMatch = cleaned.match(/^(.+?)\s+(?:x\s*(\d+)|(\d+)\s*(?:reps?|ripetizioni))$/i);
+  if (trailMatch) {
+    const reps = Math.max(1, Math.min(999, parseInt(trailMatch[2] || trailMatch[3], 10)));
+    return { name: trailMatch[1].trim().slice(0, 60), mode: 'reps', reps };
+  }
+
+  const leadMatch = cleaned.match(/^(\d+)\s*(?:x\s+)?(.+)$/i);
+  if (leadMatch) {
+    const reps = Math.max(1, Math.min(999, parseInt(leadMatch[1], 10)));
+    return { name: leadMatch[2].trim().slice(0, 60), mode: 'reps', reps };
+  }
+
+  return { name: cleaned.slice(0, 60), mode: null, reps: null };
+}
+
 /* ---------- Guided Builder Modal ---------- */
-let builderExercises = [];
+let builderItems = []; // [{ name, mode, reps }]
+let builderWorkMode = 'time';
+
+function setBuilderWorkMode(mode) {
+  builderWorkMode = mode === 'reps' ? 'reps' : 'time';
+  builderModeSwitch.querySelectorAll('.mode-switch-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === builderWorkMode);
+  });
+  builderWorkTimeField.style.display = builderWorkMode === 'time' ? 'block' : 'none';
+  builderWorkRepsField.style.display = builderWorkMode === 'reps' ? 'block' : 'none';
+}
+
+builderModeSwitch.addEventListener('click', (e) => {
+  const btn = e.target.closest('.mode-switch-btn');
+  if (!btn) return;
+  const newMode = btn.dataset.mode;
+  setBuilderWorkMode(newMode);
+  const defReps = Math.max(1, parseInt(builderWorkReps.value) || 10);
+  builderItems.forEach(item => {
+    item.mode = newMode;
+    if (!item.reps) item.reps = defReps;
+  });
+  renderBuilderSelected();
+});
+
+builderWorkReps.addEventListener('input', () => {
+  const r = Math.max(1, Math.min(999, parseInt(builderWorkReps.value) || 1));
+  builderItems.forEach(item => { item.reps = r; });
+  renderBuilderSelected();
+});
 
 function updateBuilderCycleRestUI() {
   const cyc = Math.max(1, parseInt(builderCycles.value) || 1);
@@ -2090,13 +2344,13 @@ function updateBuilderCycleRestUI() {
 }
 
 function renderBuilderSelected() {
-  builderSelectedCount.textContent = '(' + builderExercises.length + ')';
+  builderSelectedCount.textContent = '(' + builderItems.length + ')';
   builderSelectedList.innerHTML = '';
-  if (builderExercises.length === 0) {
+  if (builderItems.length === 0) {
     builderSelectedList.innerHTML = '<div class="builder-empty">Nessun esercizio scelto.<br>Tocca <strong>+</strong> sugli esercizi del catalogo qui accanto, oppure scrivine uno libero sopra.</div>';
     return;
   }
-  builderExercises.forEach((name, i) => {
+  builderItems.forEach((item, i) => {
     const row = document.createElement('div');
     row.className = 'builder-selected-row';
 
@@ -2106,32 +2360,51 @@ function renderBuilderSelected() {
 
     const title = document.createElement('span');
     title.className = 'builder-selected-name';
-    title.textContent = name;
+    title.textContent = item.name;
+
+    row.append(idx, title);
+
+    if (item.mode === 'reps') {
+      const rInput = document.createElement('input');
+      rInput.type = 'number';
+      rInput.min = '1';
+      rInput.max = '999';
+      rInput.className = 'builder-reps-pill';
+      rInput.value = item.reps || 10;
+      rInput.title = 'Ripetizioni';
+      rInput.addEventListener('input', () => {
+        item.reps = Math.max(1, Math.min(999, parseInt(rInput.value) || 1));
+      });
+      const rLbl = document.createElement('span');
+      rLbl.style.cssText = 'font-size:10.5px; color:var(--text-secondary); font-weight:700;';
+      rLbl.textContent = 'reps';
+      row.append(rInput, rLbl);
+    }
 
     const up = document.createElement('button');
     up.type = 'button'; up.className = 'mini-icon-btn'; up.textContent = '↑';
     up.disabled = i === 0;
     up.addEventListener('click', () => {
-      [builderExercises[i], builderExercises[i - 1]] = [builderExercises[i - 1], builderExercises[i]];
+      [builderItems[i], builderItems[i - 1]] = [builderItems[i - 1], builderItems[i]];
       renderBuilderSelected();
     });
 
     const down = document.createElement('button');
     down.type = 'button'; down.className = 'mini-icon-btn'; down.textContent = '↓';
-    down.disabled = i === builderExercises.length - 1;
+    down.disabled = i === builderItems.length - 1;
     down.addEventListener('click', () => {
-      [builderExercises[i], builderExercises[i + 1]] = [builderExercises[i + 1], builderExercises[i]];
+      [builderItems[i], builderItems[i + 1]] = [builderItems[i + 1], builderItems[i]];
       renderBuilderSelected();
     });
 
     const del = document.createElement('button');
     del.type = 'button'; del.className = 'mini-icon-btn del'; del.textContent = '✕';
     del.addEventListener('click', () => {
-      builderExercises.splice(i, 1);
+      builderItems.splice(i, 1);
       renderBuilderSelected();
     });
 
-    row.append(idx, title, up, down, del);
+    row.append(up, down, del);
     builderSelectedList.appendChild(row);
   });
 }
@@ -2170,8 +2443,9 @@ function renderBuilderCatalog(filter) {
     addBtn.textContent = '+';
     addBtn.title = 'Aggiungi alla scheda';
     addBtn.addEventListener('click', () => {
-      if (builderExercises.length >= 100) return;
-      builderExercises.push(name);
+      if (builderItems.length >= 100) return;
+      const defReps = Math.max(1, Math.min(999, parseInt(builderWorkReps.value) || 10));
+      builderItems.push({ name, mode: builderWorkMode, reps: defReps });
       builderError.textContent = '';
       renderBuilderSelected();
       addBtn.textContent = '✓';
@@ -2187,7 +2461,9 @@ function renderBuilderCatalog(filter) {
 
 function openBuilderModal() {
   builderName.value = '';
+  setBuilderWorkMode('time');
   builderWorkMin.value = '0'; builderWorkSec.value = '40';
+  builderWorkReps.value = '10';
   builderRestMin.value = '0'; builderRestSec.value = '20';
   builderCycles.value = '1';
   builderCycleRestMin.value = '2'; builderCycleRestSec.value = '0';
@@ -2197,7 +2473,7 @@ function openBuilderModal() {
   builderSearch.value = '';
   builderError.textContent = '';
   builderDownloadCopy.checked = false;
-  builderExercises = [];
+  builderItems = [];
   updateBuilderCycleRestUI();
   renderBuilderSelected();
   renderBuilderCatalog('');
@@ -2220,9 +2496,13 @@ builderCycles.addEventListener('input', updateBuilderCycleRestUI);
 builderSearch.addEventListener('input', () => renderBuilderCatalog(builderSearch.value));
 
 function addCustomExerciseInBuilder() {
-  const val = builderCustomInput.value.trim().slice(0, 60);
-  if (!val || builderExercises.length >= 100) return;
-  builderExercises.push(val);
+  const parsed = parseExerciseLine(builderCustomInput.value);
+  if (!parsed || builderItems.length >= 100) return;
+  const defReps = Math.max(1, Math.min(999, parseInt(builderWorkReps.value) || 10));
+  const mode = parsed.mode || builderWorkMode;
+  const reps = parsed.reps || defReps;
+  if (parsed.mode === 'reps') setBuilderWorkMode('reps');
+  builderItems.push({ name: parsed.name, mode, reps });
   builderCustomInput.value = '';
   builderError.textContent = '';
   renderBuilderSelected();
@@ -2233,7 +2513,7 @@ builderCustomInput.addEventListener('keydown', (e) => {
 });
 builderPasteBtn.addEventListener('click', () => {
   pasteTarget = 'builder';
-  pasteTextarea.value = builderExercises.join('\n');
+  pasteTextarea.value = builderItems.map(it => it.mode === 'reps' ? (it.reps + ' ' + it.name) : it.name).join('\n');
   pasteListModal.classList.add('open');
   pasteListModal.setAttribute('aria-hidden', 'false');
   syncBodyOverflow();
@@ -2246,14 +2526,15 @@ builderSaveBtn.addEventListener('click', () => {
     builderName.focus();
     return;
   }
-  if (builderExercises.length === 0) {
+  if (builderItems.length === 0) {
     builderError.textContent = 'Aggiungi almeno un esercizio dalla lista o scrivine uno.';
     return;
   }
+  const hasAnyReps = builderItems.some(it => it.mode === 'reps');
   const workTotal = getDuration(builderWorkMin, builderWorkSec);
   const warmupTotal = getDuration(builderWarmupMin, builderWarmupSec);
   const cooldownTotal = getDuration(builderCooldownMin, builderCooldownSec);
-  if (workTotal <= 0 && warmupTotal <= 0 && cooldownTotal <= 0) {
+  if (!hasAnyReps && workTotal <= 0 && warmupTotal <= 0 && cooldownTotal <= 0) {
     builderError.textContent = 'Imposta un tempo di lavoro maggiore di 0:00.';
     builderWorkSec.focus();
     return;
@@ -2271,18 +2552,20 @@ builderSaveBtn.addEventListener('click', () => {
     workSec: String(clampSec(builderWorkSec.value)),
     restMin: String(clampMin(builderRestMin.value)),
     restSec: String(clampSec(builderRestSec.value)),
-    rounds: String(builderExercises.length),
+    rounds: String(builderItems.length),
     cycles: String(cyc),
     cycleRestMin: cyc > 1 ? String(clampMin(builderCycleRestMin.value)) : '0',
     cycleRestSec: cyc > 1 ? String(clampSec(builderCycleRestSec.value)) : '0',
     cooldownMin: String(clampMin(builderCooldownMin.value)),
     cooldownSec: String(clampSec(builderCooldownSec.value)),
-    roundNames: builderExercises.slice(),
-    roundWorkSec: Array(builderExercises.length).fill(workTotal),
-    roundRestSec: Array(builderExercises.length).fill(restTotal)
+    roundNames: builderItems.map(it => it.name),
+    roundModes: builderItems.map(it => it.mode === 'reps' ? 'reps' : 'time'),
+    roundReps: builderItems.map(it => Math.max(1, parseInt(it.reps) || 10)),
+    roundWorkSec: builderItems.map(it => it.mode === 'reps' ? 0 : workTotal),
+    roundRestSec: Array(builderItems.length).fill(restTotal)
   };
 
-  builderExercises.forEach(addToRoundNameHistory);
+  builderItems.forEach(it => addToRoundNameHistory(it.name));
   presets.push(newPreset);
   savePresets();
   renderPresetsSelect();
@@ -2312,8 +2595,11 @@ function addExerciseFromCatalog(name) {
     }
     const defaultWork = getDuration(workMin, workSec);
     const defaultRest = getDuration(restMin, restSec);
+    const defaultReps = Math.max(1, parseInt(workRepsInput.value) || 10);
     prefs.roundNames[count] = name;
-    prefs.roundWorkSec[count] = defaultWork;
+    prefs.roundModes[count] = globalWorkMode;
+    prefs.roundReps[count] = defaultReps;
+    prefs.roundWorkSec[count] = globalWorkMode === 'reps' ? 0 : defaultWork;
     prefs.roundRestSec[count] = defaultRest;
     roundsInput.value = String(count + 1);
   }
@@ -2476,8 +2762,13 @@ exercisePickerModal.addEventListener('click', (e) => { if (e.target === exercise
 function openPasteModal() {
   pasteTarget = 'main';
   const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
-  const current = prefs.roundNames.slice(0, count).filter(n => n && n.trim());
-  pasteTextarea.value = current.join('\n');
+  const lines = [];
+  for (let i = 0; i < count; i++) {
+    const n = (prefs.roundNames[i] || '').trim();
+    if (!n) continue;
+    lines.push(roundMode(i) === 'reps' ? (roundRepsCount(i) + ' ' + n) : n);
+  }
+  pasteTextarea.value = lines.join('\n');
   pasteListModal.classList.add('open');
   pasteListModal.setAttribute('aria-hidden', 'false');
   syncBodyOverflow();
@@ -2494,21 +2785,28 @@ pasteClose.addEventListener('click', closePasteModal);
 pasteListModal.addEventListener('click', (e) => { if (e.target === pasteListModal) closePasteModal(); });
 
 pasteApplyBtn.addEventListener('click', () => {
-  const lines = pasteTextarea.value
+  const parsed = pasteTextarea.value
     .split(/\r?\n/)
-    .map(l => l.replace(/^\s*(?:\d+[.)]\s*|[-•*]\s+)/, '').trim().slice(0, 60))
+    .map(parseExerciseLine)
     .filter(Boolean)
     .slice(0, 100);
 
-  if (lines.length === 0) {
+  if (parsed.length === 0) {
     pasteTextarea.focus();
     return;
   }
 
-  lines.forEach(addToRoundNameHistory);
+  parsed.forEach(p => addToRoundNameHistory(p.name));
 
   if (pasteTarget === 'builder') {
-    builderExercises = lines.slice();
+    const defReps = Math.max(1, parseInt(builderWorkReps.value) || 10);
+    const anyParsedReps = parsed.some(p => p.mode === 'reps');
+    if (anyParsedReps) setBuilderWorkMode('reps');
+    builderItems = parsed.map(p => ({
+      name: p.name,
+      mode: p.mode || builderWorkMode,
+      reps: p.reps || defReps
+    }));
     builderError.textContent = '';
     renderBuilderSelected();
     closePasteModal();
@@ -2517,17 +2815,22 @@ pasteApplyBtn.addEventListener('click', () => {
 
   const defaultWork = getDuration(workMin, workSec);
   const defaultRest = getDuration(restMin, restSec);
+  const defaultReps = Math.max(1, parseInt(workRepsInput.value) || 10);
+  const anyParsedReps = parsed.some(p => p.mode === 'reps');
+  if (anyParsedReps) setGlobalWorkModeUI('reps');
 
-  roundsInput.value = String(lines.length);
-  prefs.roundNames = lines.slice();
-  prefs.roundWorkSec = Array(lines.length).fill(defaultWork);
-  prefs.roundRestSec = Array(lines.length).fill(defaultRest);
+  roundsInput.value = String(parsed.length);
+  prefs.roundNames = parsed.map(p => p.name);
+  prefs.roundModes = parsed.map(p => p.mode || globalWorkMode);
+  prefs.roundReps = parsed.map(p => p.reps || defaultReps);
+  prefs.roundWorkSec = parsed.map(p => (p.mode || globalWorkMode) === 'reps' ? 0 : defaultWork);
+  prefs.roundRestSec = Array(parsed.length).fill(defaultRest);
   savePrefs();
   renderRoundNameInputs();
   autoSaveActivePreset();
   if (state === 'idle') reset();
   closePasteModal();
-  showStatus('Inseriti ' + lines.length + ' esercizi nella sequenza.');
+  showStatus('Inseriti ' + parsed.length + ' esercizi nella sequenza.');
 });
 
 /* ---------- Fullscreen / Gym Mode ---------- */
@@ -2549,12 +2852,20 @@ document.addEventListener('fullscreenchange', () => {
   }
 });
 
-/* ---------- Duration & Round Names ---------- */
+/* ---------- Duration, Reps & Round Names ---------- */
 function clampSec(v) { const n = parseInt(v); return (isNaN(n) || n < 0) ? 0 : Math.min(59, n); }
 function clampMin(v) { const n = parseInt(v); return (isNaN(n) || n < 0) ? 0 : n; }
 function getDuration(minEl, secEl) { return clampMin(minEl.value) * 60 + clampSec(secEl.value); }
 
+function roundMode(roundIndex) {
+  return prefs.roundModes[roundIndex] === 'reps' ? 'reps' : 'time';
+}
+function roundRepsCount(roundIndex) {
+  const v = parseInt(prefs.roundReps[roundIndex]);
+  return (!isNaN(v) && v >= 1) ? v : Math.max(1, parseInt(workRepsInput.value) || 10);
+}
 function roundWorkDuration(roundIndex) {
+  if (roundMode(roundIndex) === 'reps') return 0;
   const v = prefs.roundWorkSec[roundIndex];
   return (v != null && v >= 0) ? v : getDuration(workMin, workSec);
 }
@@ -2570,6 +2881,46 @@ function getEffectiveCycleRest(count) {
   if (custom > 0) return custom;
   return count > 0 ? roundRestDuration(count - 1) : 0;
 }
+
+function isCurrentRoundReps() {
+  return phase === 'work' && roundMode(currentRound - 1) === 'reps';
+}
+
+function setGlobalWorkModeUI(mode) {
+  globalWorkMode = mode === 'reps' ? 'reps' : 'time';
+  workModeSwitch.querySelectorAll('.mode-switch-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === globalWorkMode);
+  });
+  workTimeField.style.display = globalWorkMode === 'time' ? 'block' : 'none';
+  workRepsField.style.display = globalWorkMode === 'reps' ? 'block' : 'none';
+}
+
+workModeSwitch.addEventListener('click', (e) => {
+  if (state !== 'idle') return;
+  const btn = e.target.closest('.mode-switch-btn');
+  if (!btn) return;
+  const mode = btn.dataset.mode;
+  setGlobalWorkModeUI(mode);
+  const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
+  const defaultWork = getDuration(workMin, workSec) || 40;
+  const defaultReps = Math.max(1, parseInt(workRepsInput.value) || 10);
+  for (let i = 0; i < Math.max(count, prefs.roundModes.length); i++) {
+    prefs.roundModes[i] = mode;
+    if (mode === 'reps') {
+      if (!prefs.roundReps[i]) prefs.roundReps[i] = defaultReps;
+      prefs.roundWorkSec[i] = 0;
+    } else if (!prefs.roundWorkSec[i]) {
+      prefs.roundWorkSec[i] = defaultWork;
+    }
+  }
+  if (mode === 'time' && getDuration(workMin, workSec) === 0) {
+    workMin.value = '0'; workSec.value = '40';
+  }
+  savePrefs();
+  renderRoundNameInputs();
+  autoSaveActivePreset();
+  reset();
+});
 
 function updateCycleRestUI() {
   const cyc = Math.max(1, parseInt(cyclesInput.value) || 1);
@@ -2600,6 +2951,14 @@ function computeTotalDuration() {
   return getDuration(warmupMin, warmupSec) + getDuration(cooldownMin, cooldownSec) + (cycleWork + cycleInternalRest) * cyc + betweenCycles;
 }
 
+function computeTotalReps(count, cyc) {
+  let total = 0;
+  for (let i = 0; i < count; i++) {
+    if (roundMode(i) === 'reps') total += roundRepsCount(i);
+  }
+  return total * (cyc || 1);
+}
+
 function computeTotalWorkDuration(count, cyc) {
   let total = 0;
   for (let i = 0; i < count; i++) total += roundWorkDuration(i);
@@ -2607,7 +2966,7 @@ function computeTotalWorkDuration(count, cyc) {
 }
 
 function computeRemainingTotal() {
-  let rem = Math.max(0, timeLeft);
+  let rem = isCurrentRoundReps() ? 0 : Math.max(0, timeLeft);
   if (phase === 'cooldown') return rem;
 
   const count = totalRounds;
@@ -2652,13 +3011,28 @@ function computeRemainingTotal() {
 }
 
 function updateTotalMeta() {
+  const cyc = state === 'idle' ? Math.max(1, Math.min(20, parseInt(cyclesInput.value) || 1)) : totalCycles;
+  const count = state === 'idle' ? Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1)) : totalRounds;
+  const totalReps = computeTotalReps(count, cyc);
+  const totalSec = computeTotalDuration();
+
   if (state === 'idle') {
-    const cyc = Math.max(1, Math.min(20, parseInt(cyclesInput.value) || 1));
-    const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
     const prefix = cyc > 1 ? cyc + ' sessioni × ' + count + ' es. · ' : '';
-    totalMeta.innerHTML = prefix + 'Durata totale: <strong>' + formatDurationHuman(computeTotalDuration()) + '</strong>';
+    if (totalReps > 0 && computeTotalWorkDuration(count, cyc) === 0) {
+      const pauseNote = totalSec > 0 ? ' · Pause: <strong>' + formatDurationHuman(totalSec) + '</strong>' : '';
+      totalMeta.innerHTML = prefix + 'Totale: <strong>' + totalReps + ' reps</strong>' + pauseNote;
+    } else if (totalReps > 0) {
+      totalMeta.innerHTML = prefix + 'Durata fissa: <strong>' + formatDurationHuman(totalSec) + ' + ' + totalReps + ' reps</strong>';
+    } else {
+      totalMeta.innerHTML = prefix + 'Durata totale: <strong>' + formatDurationHuman(totalSec) + '</strong>';
+    }
   } else {
-    totalMeta.innerHTML = 'Rimanente: <strong>' + fmt(computeRemainingTotal()) + '</strong>';
+    if (isCurrentRoundReps()) {
+      const remTime = computeRemainingTotal();
+      totalMeta.innerHTML = 'Tempo serie: <strong>' + fmt(elapsedWorkSec) + '</strong>' + (remTime > 0 ? ' · Pause restanti: <strong>' + fmt(remTime) + '</strong>' : '');
+    } else {
+      totalMeta.innerHTML = 'Rimanente: <strong>' + fmt(computeRemainingTotal()) + '</strong>' + (totalReps > 0 ? ' (+ reps)' : '');
+    }
   }
 }
 
@@ -2697,10 +3071,37 @@ function buildRoundTimeMini(label, totalSec, onChange) {
   return wrap;
 }
 
+function buildRoundRepsMini(repsVal, onChange) {
+  const wrap = document.createElement('div');
+  wrap.className = 'round-time-mini';
+
+  const lbl = document.createElement('div');
+  lbl.className = 'round-time-mini-label';
+  lbl.textContent = 'Reps';
+  wrap.appendChild(lbl);
+
+  const group = document.createElement('div');
+  group.className = 'round-time-mini-group';
+
+  const input = document.createElement('input');
+  input.type = 'number'; input.min = '1'; input.max = '999';
+  input.value = repsVal || 10;
+  input.setAttribute('aria-label', 'Ripetizioni');
+  input.addEventListener('input', () => {
+    onChange(Math.max(1, Math.min(999, parseInt(input.value) || 1)));
+  });
+
+  group.appendChild(input);
+  wrap.appendChild(group);
+  return wrap;
+}
+
 function swapRounds(a, b) {
   [prefs.roundNames[a], prefs.roundNames[b]] = [prefs.roundNames[b], prefs.roundNames[a]];
   [prefs.roundWorkSec[a], prefs.roundWorkSec[b]] = [prefs.roundWorkSec[b], prefs.roundWorkSec[a]];
   [prefs.roundRestSec[a], prefs.roundRestSec[b]] = [prefs.roundRestSec[b], prefs.roundRestSec[a]];
+  [prefs.roundModes[a], prefs.roundModes[b]] = [prefs.roundModes[b], prefs.roundModes[a]];
+  [prefs.roundReps[a], prefs.roundReps[b]] = [prefs.roundReps[b], prefs.roundReps[a]];
   savePrefs();
   renderRoundNameInputs();
   autoSaveActivePreset();
@@ -2713,6 +3114,8 @@ function duplicateRound(i) {
   prefs.roundNames.splice(i + 1, 0, prefs.roundNames[i] || '');
   prefs.roundWorkSec.splice(i + 1, 0, roundWorkDuration(i));
   prefs.roundRestSec.splice(i + 1, 0, roundRestDuration(i));
+  prefs.roundModes.splice(i + 1, 0, roundMode(i));
+  prefs.roundReps.splice(i + 1, 0, roundRepsCount(i));
   roundsInput.value = String(count + 1);
   savePrefs();
   renderRoundNameInputs();
@@ -2726,6 +3129,8 @@ function deleteRound(i) {
   prefs.roundNames.splice(i, 1);
   prefs.roundWorkSec.splice(i, 1);
   prefs.roundRestSec.splice(i, 1);
+  prefs.roundModes.splice(i, 1);
+  prefs.roundReps.splice(i, 1);
   roundsInput.value = String(count - 1);
   savePrefs();
   renderRoundNameInputs();
@@ -2737,9 +3142,12 @@ function renderRoundNameInputs() {
   const count = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
   const defaultWork = getDuration(workMin, workSec);
   const defaultRest = getDuration(restMin, restSec);
+  const defaultReps = Math.max(1, parseInt(workRepsInput.value) || 10);
   while (prefs.roundNames.length < count) prefs.roundNames.push('');
   while (prefs.roundWorkSec.length < count) prefs.roundWorkSec.push(defaultWork);
   while (prefs.roundRestSec.length < count) prefs.roundRestSec.push(defaultRest);
+  while (prefs.roundModes.length < count) prefs.roundModes.push(globalWorkMode);
+  while (prefs.roundReps.length < count) prefs.roundReps.push(defaultReps);
   savePrefs();
   roundNamesCount.textContent = '(' + count + ')';
   updateCycleRestUI();
@@ -2797,15 +3205,42 @@ function renderRoundNameInputs() {
     const bottom = document.createElement('div');
     bottom.className = 'round-name-bottom';
 
-    const times = document.createElement('div');
-    times.className = 'round-name-times';
-    times.appendChild(buildRoundTimeMini('Lavoro', prefs.roundWorkSec[i], (secs) => {
-      prefs.roundWorkSec[i] = secs;
+    const modeBtn = document.createElement('button');
+    modeBtn.type = 'button';
+    modeBtn.className = 'mini-icon-btn';
+    const isReps = roundMode(i) === 'reps';
+    modeBtn.textContent = isReps ? '🔁' : '⏱️';
+    modeBtn.title = isReps ? 'Modalità Reps (tocca per cambiare a Tempo)' : 'Modalità Tempo (tocca per cambiare a Reps)';
+    modeBtn.addEventListener('click', () => {
+      prefs.roundModes[i] = isReps ? 'time' : 'reps';
+      if (prefs.roundModes[i] === 'time' && !prefs.roundWorkSec[i]) {
+        prefs.roundWorkSec[i] = getDuration(workMin, workSec) || 40;
+      }
       savePrefs();
+      renderRoundNameInputs();
       autoSaveActivePreset();
       if (state === 'idle') reset();
-      else updateTotalMeta();
-    }));
+    });
+
+    const times = document.createElement('div');
+    times.className = 'round-name-times';
+    if (isReps) {
+      times.appendChild(buildRoundRepsMini(roundRepsCount(i), (repsVal) => {
+        prefs.roundReps[i] = repsVal;
+        savePrefs();
+        autoSaveActivePreset();
+        if (state === 'idle') reset();
+        else updateTotalMeta();
+      }));
+    } else {
+      times.appendChild(buildRoundTimeMini('Lavoro', prefs.roundWorkSec[i], (secs) => {
+        prefs.roundWorkSec[i] = secs;
+        savePrefs();
+        autoSaveActivePreset();
+        if (state === 'idle') reset();
+        else updateTotalMeta();
+      }));
+    }
     times.appendChild(buildRoundTimeMini('Recupero', prefs.roundRestSec[i], (secs) => {
       prefs.roundRestSec[i] = secs;
       savePrefs();
@@ -2838,7 +3273,7 @@ function renderRoundNameInputs() {
     delBtn.addEventListener('click', () => deleteRound(i));
 
     actions.append(upBtn, downBtn, dupBtn, delBtn);
-    bottom.append(times, actions);
+    bottom.append(modeBtn, times, actions);
     row.appendChild(bottom);
     roundNamesList.appendChild(row);
   }
@@ -2897,6 +3332,8 @@ function collectCurrentConfig() {
     cycleRestMin: cycleRestMin.value, cycleRestSec: cycleRestSec.value,
     cooldownMin: cooldownMin.value, cooldownSec: cooldownSec.value,
     roundNames: prefs.roundNames.slice(),
+    roundModes: prefs.roundModes.slice(),
+    roundReps: prefs.roundReps.slice(),
     roundWorkSec: prefs.roundWorkSec.slice(),
     roundRestSec: prefs.roundRestSec.slice()
   };
@@ -2935,8 +3372,14 @@ function applyConfig(cfg) {
   cycleRestMin.value = cfg.cycleRestMin ?? '0'; cycleRestSec.value = cfg.cycleRestSec ?? '0';
   cooldownMin.value = cfg.cooldownMin ?? '0'; cooldownSec.value = cfg.cooldownSec ?? '0';
   prefs.roundNames = Array.isArray(cfg.roundNames) ? cfg.roundNames.slice() : [];
+  prefs.roundModes = Array.isArray(cfg.roundModes) ? cfg.roundModes.slice() : [];
+  prefs.roundReps = Array.isArray(cfg.roundReps) ? cfg.roundReps.slice() : [];
   prefs.roundWorkSec = Array.isArray(cfg.roundWorkSec) ? cfg.roundWorkSec.slice() : [];
   prefs.roundRestSec = Array.isArray(cfg.roundRestSec) ? cfg.roundRestSec.slice() : [];
+  const count = Math.max(1, parseInt(roundsInput.value) || 1);
+  const allReps = prefs.roundModes.length >= count && prefs.roundModes.slice(0, count).every(m => m === 'reps');
+  setGlobalWorkModeUI(allReps ? 'reps' : 'time');
+  if (allReps && prefs.roundReps[0]) workRepsInput.value = String(prefs.roundReps[0]);
   savePrefs();
   renderRoundNameInputs();
   reset();
@@ -3048,6 +3491,8 @@ deletePresetBtn.addEventListener('click', () => {
       cycleRestMin: '0', cycleRestSec: '0',
       cooldownMin: '0', cooldownSec: '0',
       roundNames: ['', '', '', ''],
+      roundModes: ['time', 'time', 'time', 'time'],
+      roundReps: [10, 10, 10, 10],
       roundWorkSec: [40, 40, 40, 40],
       roundRestSec: [20, 20, 20, 20]
     }, '');
@@ -3138,20 +3583,23 @@ function renderWorkoutHistory() {
     const roundSummary = entry.cycles && entry.cycles > 1
       ? entry.cycles + ' sessioni × ' + (entry.exercises || Math.round(entry.rounds / entry.cycles)) + ' es.'
       : entry.rounds + ' round';
-    item.innerHTML = '<div><div>' + escapeHtml(entry.name) + '</div><div class="history-item-sub">' + dateStr + ' &middot; ' + roundSummary + '</div></div>' +
+    const repsExtra = entry.reps ? ' · ' + entry.reps + ' reps' : '';
+    item.innerHTML = '<div><div>' + escapeHtml(entry.name) + '</div><div class="history-item-sub">' + dateStr + ' &middot; ' + roundSummary + repsExtra + '</div></div>' +
       '<div>' + formatDurationHuman(entry.durationSec) + '</div>';
     historyList.appendChild(item);
   });
 }
 
-function recordCompletedWorkout() {
+function recordCompletedWorkout(actualSec) {
+  const totalReps = computeTotalReps(totalRounds, totalCycles);
   workoutHistory.unshift({
     date: new Date().toISOString(),
     name: getActiveWorkoutName(),
     rounds: totalRounds * totalCycles,
     exercises: totalRounds,
     cycles: totalCycles,
-    durationSec: computeTotalDuration()
+    reps: totalReps || 0,
+    durationSec: actualSec
   });
   workoutHistory = workoutHistory.slice(0, 20);
   saveWorkoutHistory();
@@ -3181,6 +3629,8 @@ if (presets.length > 0 && presets.some(p => p.id === prefs.lastPresetId)) {
     cycleRestMin: '0', cycleRestSec: '0',
     cooldownMin: '0', cooldownSec: '0',
     roundNames: ['', '', '', ''],
+    roundModes: ['time', 'time', 'time', 'time'],
+    roundReps: [10, 10, 10, 10],
     roundWorkSec: [40, 40, 40, 40],
     roundRestSec: [20, 20, 20, 20]
   }, '');
@@ -3338,8 +3788,11 @@ function stopSpeech() {
   }
 }
 
-function speak(text, rate) {
-  if (!prefs.voice || !('speechSynthesis' in window) || !text) return;
+function speak(text, rate, onEnd) {
+  if (!prefs.voice || !('speechSynthesis' in window) || !text) {
+    if (onEnd) onEnd(false);
+    return;
+  }
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -3348,8 +3801,16 @@ function speak(text, rate) {
     const voices = window.speechSynthesis.getVoices();
     const itVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('it'));
     if (itVoice) u.voice = itVoice;
+    let called = false;
+    const done = () => { if (!called) { called = true; if (onEnd) onEnd(true); } };
+    if (onEnd) {
+      u.onend = done;
+      u.onerror = done;
+    }
     window.speechSynthesis.speak(u);
-  } catch (e) {}
+  } catch (e) {
+    if (onEnd) onEnd(false);
+  }
 }
 if ('speechSynthesis' in window) {
   window.speechSynthesis.getVoices();
@@ -3416,24 +3877,27 @@ function updateColors() {
   timeDisplay.style.color = color;
 }
 
+function formatExerciseLabelForNext(roundIndex) {
+  const n = prefs.roundNames[roundIndex];
+  const base = n ? escapeHtml(n) : ('Esercizio ' + (roundIndex + 1));
+  return roundMode(roundIndex) === 'reps' ? (roundRepsCount(roundIndex) + ' ' + base) : base;
+}
+
 function renderNextUp() {
   if (state === 'idle') {
     nextUpDisplay.style.display = 'none';
     return;
   }
   if (phase === 'warmup') {
-    const firstName = prefs.roundNames[0];
     const cycTag = totalCycles > 1 ? 'Sessione 1/' + totalCycles + ' &middot; ' : '';
-    nextUpDisplay.innerHTML = 'Prossimo: <strong>' + cycTag + (firstName ? escapeHtml(firstName) : 'Esercizio 1') + '</strong>';
+    nextUpDisplay.innerHTML = 'Prossimo: <strong>' + cycTag + formatExerciseLabelForNext(0) + '</strong>';
     nextUpDisplay.style.display = 'block';
   } else if (phase === 'work') {
     if (currentRound < totalRounds) {
-      const nextName = prefs.roundNames[currentRound];
-      nextUpDisplay.innerHTML = 'Prossimo: <strong>' + (nextName ? escapeHtml(nextName) : 'Esercizio ' + (currentRound + 1)) + '</strong>';
+      nextUpDisplay.innerHTML = 'Prossimo: <strong>' + formatExerciseLabelForNext(currentRound) + '</strong>';
       nextUpDisplay.style.display = 'block';
     } else if (currentCycle < totalCycles) {
-      const firstName = prefs.roundNames[0];
-      nextUpDisplay.innerHTML = 'Dopo: <strong>Sessione ' + (currentCycle + 1) + '/' + totalCycles + ' &middot; ' + (firstName ? escapeHtml(firstName) : 'Esercizio 1') + '</strong>';
+      nextUpDisplay.innerHTML = 'Dopo: <strong>Sessione ' + (currentCycle + 1) + '/' + totalCycles + ' &middot; ' + formatExerciseLabelForNext(0) + '</strong>';
       nextUpDisplay.style.display = 'block';
     } else if (getDuration(cooldownMin, cooldownSec) > 0) {
       nextUpDisplay.innerHTML = 'Dopo: <strong>Defaticamento</strong>';
@@ -3447,7 +3911,15 @@ function renderNextUp() {
 }
 
 function render() {
-  timeDisplay.textContent = fmt(Math.max(0, timeLeft));
+  const isRepsNow = isCurrentRoundReps();
+  timeDisplay.classList.toggle('reps-mode', isRepsNow);
+
+  if (isRepsNow) {
+    timeDisplay.textContent = roundRepsCount(currentRound - 1) + ' REPS';
+  } else {
+    timeDisplay.textContent = fmt(Math.max(0, timeLeft));
+  }
+
   const cycPrefix = totalCycles > 1 ? 'Sessione ' + currentCycle + '/' + totalCycles + ' &middot; ' : '';
   const unitLabel = totalCycles > 1 ? 'Es. ' : 'Round ';
 
@@ -3459,14 +3931,17 @@ function render() {
     const nextCycle = isNextCycle ? currentCycle + 1 : currentCycle;
     const nextRound = isNextCycle ? 1 : currentRound + 1;
     const nextName = prefs.roundNames[nextRound - 1];
+    const nextRepsTag = roundMode(nextRound - 1) === 'reps' ? (roundRepsCount(nextRound - 1) + ' reps &middot; ') : '';
     const nextCycPrefix = totalCycles > 1 ? 'Sessione ' + nextCycle + '/' + totalCycles + ' &middot; ' : '';
-    roundDisplay.innerHTML = 'Prossimo: ' + nextCycPrefix + unitLabel + nextRound + ' / ' + totalRounds + (nextName ? ' <span class="round-name">&middot; ' + renderExerciseName(nextName) + '</span>' : '');
+    roundDisplay.innerHTML = 'Prossimo: ' + nextCycPrefix + unitLabel + nextRound + ' / ' + totalRounds + ' &middot; ' + nextRepsTag + (nextName ? '<span class="round-name">' + renderExerciseName(nextName) + '</span>' : '');
   } else if (phase === 'cycleRest') {
     const firstName = prefs.roundNames[0];
-    roundDisplay.innerHTML = 'Fine Sessione ' + currentCycle + '/' + totalCycles + ' &middot; Prossimo: ' + (firstName ? '<span class="round-name">' + renderExerciseName(firstName) + '</span>' : 'Sessione ' + (currentCycle + 1));
+    const firstRepsTag = roundMode(0) === 'reps' ? (roundRepsCount(0) + ' reps &middot; ') : '';
+    roundDisplay.innerHTML = 'Fine Sessione ' + currentCycle + '/' + totalCycles + ' &middot; Prossimo: ' + firstRepsTag + (firstName ? '<span class="round-name">' + renderExerciseName(firstName) + '</span>' : 'Sessione ' + (currentCycle + 1));
   } else if (phase === 'prep') {
     const firstName = prefs.roundNames[0];
-    roundDisplay.innerHTML = 'Preparati &middot; ' + cycPrefix + unitLabel + '1 / ' + totalRounds + (firstName ? ' <span class="round-name">&middot; ' + renderExerciseName(firstName) + '</span>' : '');
+    const firstRepsTag = roundMode(0) === 'reps' ? (roundRepsCount(0) + ' reps &middot; ') : '';
+    roundDisplay.innerHTML = 'Preparati &middot; ' + cycPrefix + unitLabel + '1 / ' + totalRounds + ' &middot; ' + firstRepsTag + (firstName ? '<span class="round-name">' + renderExerciseName(firstName) + '</span>' : '');
   } else {
     roundDisplay.textContent = phaseLabel[phase];
   }
@@ -3474,14 +3949,22 @@ function render() {
   if (state === 'idle') {
     phaseBadge.textContent = '';
     phaseBadge.classList.remove('visible');
+    startBtn.textContent = 'Avvia';
   } else {
-    phaseBadge.textContent = state === 'paused' ? 'In pausa' : phaseLabel[phase];
+    phaseBadge.textContent = state === 'paused' ? 'In pausa' : (isRepsNow ? 'Ripetizioni' : phaseLabel[phase]);
     phaseBadge.classList.add('visible');
+    if (state === 'running') startBtn.textContent = isRepsNow ? '✓ Fatto' : 'Pausa';
+    else startBtn.textContent = 'Riprendi';
   }
 
-  const pct = phaseDuration > 0 ? Math.max(0, Math.min(100, (timeLeft / phaseDuration) * 100)) : 0;
-  progressBar.style.width = pct + '%';
-  ringProgress.style.strokeDashoffset = RING_CIRC * (1 - pct / 100);
+  if (isRepsNow) {
+    progressBar.style.width = '100%';
+    ringProgress.style.strokeDashoffset = 0;
+  } else {
+    const pct = phaseDuration > 0 ? Math.max(0, Math.min(100, (timeLeft / phaseDuration) * 100)) : 0;
+    progressBar.style.width = pct + '%';
+    ringProgress.style.strokeDashoffset = RING_CIRC * (1 - pct / 100);
+  }
   prevBtn.disabled = state === 'idle';
   nextBtn.disabled = state === 'idle';
   renderNextUp();
@@ -3491,14 +3974,31 @@ function render() {
 
 function enterWork(alreadyAnnounced) {
   phase = 'work';
-  phaseDuration = Math.max(1, roundWorkDuration(currentRound - 1));
-  timeLeft = phaseDuration;
+  const idx = currentRound - 1;
+  const isReps = roundMode(idx) === 'reps';
+  elapsedWorkSec = 0;
+  phaseStartTime = Date.now();
   playPhaseSignal('work');
-  const name = cleanVoiceName(prefs.roundNames[currentRound - 1]);
-  if (alreadyAnnounced) {
-    speak(currentRound === 1 && currentCycle > 1 ? 'Sessione ' + currentCycle + ', via!' : 'Via!');
+
+  const name = cleanVoiceName(prefs.roundNames[idx]);
+  if (isReps) {
+    const reps = roundRepsCount(idx);
+    phaseDuration = 0;
+    timeLeft = 0;
+    const repsPhrase = reps + (reps === 1 ? ' ripetizione' : ' ripetizioni');
+    if (alreadyAnnounced) {
+      speak((currentRound === 1 && currentCycle > 1 ? 'Sessione ' + currentCycle + '. ' : '') + repsPhrase + ', via!');
+    } else {
+      speak((name ? name + ', ' : '') + repsPhrase + ', via!');
+    }
   } else {
-    speak(name ? name + ', via!' : 'Esercizio ' + currentRound + ', via!');
+    phaseDuration = Math.max(1, roundWorkDuration(idx));
+    timeLeft = phaseDuration;
+    if (alreadyAnnounced) {
+      speak(currentRound === 1 && currentCycle > 1 ? 'Sessione ' + currentCycle + ', via!' : 'Via!');
+    } else {
+      speak(name ? name + ', via!' : 'Esercizio ' + currentRound + ', via!');
+    }
   }
 }
 
@@ -3510,10 +4010,12 @@ function enterRest() {
   const isNextCycle = currentRound >= totalRounds && currentCycle < totalCycles;
   const nextRoundIdx = isNextCycle ? 0 : currentRound;
   const nextName = cleanVoiceName(prefs.roundNames[nextRoundIdx]);
+  const nextReps = roundMode(nextRoundIdx) === 'reps' ? (roundRepsCount(nextRoundIdx) + ' ') : '';
+  const nextFull = nextReps + (nextName || ('Esercizio ' + (nextRoundIdx + 1)));
   if (isNextCycle) {
-    speak(nextName ? 'Fine sessione ' + currentCycle + '. Prossimo: ' + nextName : 'Fine sessione ' + currentCycle);
+    speak('Fine sessione ' + currentCycle + '. Prossimo: ' + nextFull);
   } else {
-    speak(nextName ? 'Recupero. Prossimo: ' + nextName : 'Recupero. Prossimo: Esercizio ' + (currentRound + 1));
+    speak('Recupero. Prossimo: ' + nextFull);
   }
 }
 
@@ -3523,7 +4025,8 @@ function enterCycleRest() {
   timeLeft = phaseDuration;
   playPhaseSignal('cycleRest');
   const firstName = cleanVoiceName(prefs.roundNames[0]);
-  speak('Fine sessione ' + currentCycle + '. Pausa. ' + (firstName ? 'Prossimo: ' + firstName : ''));
+  const firstReps = roundMode(0) === 'reps' ? (roundRepsCount(0) + ' ') : '';
+  speak('Fine sessione ' + currentCycle + '. Pausa. Prossimo: ' + firstReps + (firstName || 'Esercizio 1'));
 }
 
 function enterCooldown() {
@@ -3588,10 +4091,19 @@ function advancePhase() {
 
 function syncTimer() {
   if (state !== 'running') return;
+  if (isCurrentRoundReps()) {
+    const newElapsed = Math.max(0, Math.floor((Date.now() - phaseStartTime) / 1000));
+    if (newElapsed !== elapsedWorkSec) {
+      elapsedWorkSec = newElapsed;
+      updateTotalMeta();
+    }
+    return;
+  }
   const remMs = phaseEndTime - Date.now();
   if (remMs <= 0) {
     if (!advancePhase()) return;
     phaseEndTime = Date.now() + phaseDuration * 1000;
+    phaseStartTime = Date.now();
     render();
     return;
   }
@@ -3606,47 +4118,81 @@ function syncTimer() {
   }
 }
 
+function clearFinishVideoTimers() {
+  clearTimeout(finishVideoTimeout);
+  clearTimeout(finishFallbackTimeout);
+  finishVideoTimeout = null;
+  finishFallbackTimeout = null;
+}
+
 function finish() {
   clearInterval(intervalId);
   intervalId = null;
+  clearFinishVideoTimers();
   releaseWakeLock();
+  const actualElapsedSec = Math.max(1, Math.round((workoutElapsedMs + (Date.now() - runSegmentStartMs)) / 1000));
   state = 'idle';
   phase = 'work';
   timeLeft = 0;
   phaseDuration = 1;
+  timeDisplay.classList.remove('reps-mode');
   phaseBadge.textContent = 'Completato';
   phaseBadge.classList.add('visible');
   timeDisplay.textContent = '00:00';
   timeDisplay.style.color = '#ffffff';
+  const totalReps = computeTotalReps(totalRounds, totalCycles);
   const workStr = fmt(computeTotalWorkDuration(totalRounds, totalCycles));
-  roundDisplay.textContent = totalCycles > 1
-    ? 'Allenamento completato · ' + totalCycles + ' sessioni (' + (totalRounds * totalCycles) + ' round) · Lavoro: ' + workStr
-    : 'Allenamento completato · ' + totalRounds + ' round · Lavoro: ' + workStr;
+  const summaryParts = [];
+  if (totalCycles > 1) summaryParts.push(totalCycles + ' sessioni (' + (totalRounds * totalCycles) + ' es.)');
+  else summaryParts.push(totalRounds + ' round');
+  if (totalReps > 0) summaryParts.push(totalReps + ' reps');
+  if (computeTotalWorkDuration(totalRounds, totalCycles) > 0) summaryParts.push('Lavoro: ' + workStr);
+  roundDisplay.textContent = 'Allenamento completato · ' + summaryParts.join(' · ');
   nextUpDisplay.style.display = 'none';
-  totalMeta.innerHTML = 'Durata totale: <strong>' + formatDurationHuman(computeTotalDuration()) + '</strong>';
+  const recordedDur = totalReps > 0 ? actualElapsedSec : computeTotalDuration();
+  totalMeta.innerHTML = 'Durata totale: <strong>' + formatDurationHuman(recordedDur) + '</strong>';
   progressBar.style.width = '0%';
   ringProgress.style.strokeDashoffset = RING_CIRC;
   startBtn.textContent = 'Ripeti';
   prevBtn.disabled = true;
   nextBtn.disabled = true;
   playSound('gong');
-  speak('Allenamento completato!');
-  recordCompletedWorkout();
+  recordCompletedWorkout(recordedDur);
   allInputs.forEach(el => el.disabled = false);
   allGroups.forEach(g => g.classList.remove('disabled'));
   if (catalogModal.classList.contains('open')) renderCatalogList(catalogSearch.value);
+
+  if (FINISH_VIDEO_SRC) {
+    let scheduled = false;
+    const scheduleVideo = (delayMs) => {
+      if (scheduled) return;
+      scheduled = true;
+      clearTimeout(finishFallbackTimeout);
+      finishVideoTimeout = setTimeout(() => {
+        if (state === 'idle') openFinishVideo();
+      }, delayMs);
+    };
+    finishFallbackTimeout = setTimeout(() => scheduleVideo(0), 3800);
+    speak('Allenamento completato!', null, (spoke) => {
+      scheduleVideo(spoke ? 1500 : 2200);
+    });
+  } else {
+    speak('Allenamento completato!');
+  }
 }
 
 function start() {
   ctx();
+  clearFinishVideoTimers();
   if (state === 'idle') {
-    if (computeTotalDuration() <= 0) {
-      showStatus('Imposta prima i tempi dell\'allenamento (es. Tempo lavoro) prima di avviare.');
+    totalRounds = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
+    totalCycles = Math.max(1, Math.min(20, parseInt(cyclesInput.value) || 1));
+    if (computeTotalDuration() <= 0 && computeTotalReps(totalRounds, totalCycles) <= 0) {
+      showStatus('Imposta prima i tempi o le ripetizioni prima di avviare.');
       workSec.focus();
       return;
     }
-    totalRounds = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
-    totalCycles = Math.max(1, Math.min(20, parseInt(cyclesInput.value) || 1));
+    workoutElapsedMs = 0;
     currentRound = 1;
     currentCycle = 1;
     const warmupDur = getDuration(warmupMin, warmupSec);
@@ -3662,16 +4208,20 @@ function start() {
       timeLeft = prefs.prepSec;
       playPhaseSignal('prep');
       const firstName = cleanVoiceName(prefs.roundNames[0]);
-      speak(firstName ? 'Preparati. ' + firstName : 'Preparati');
+      const firstReps = roundMode(0) === 'reps' ? (roundRepsCount(0) + ' ') : '';
+      speak('Preparati. ' + firstReps + (firstName || ''));
     } else {
       enterWork(false);
     }
     allInputs.forEach(el => el.disabled = true);
     allGroups.forEach(g => g.classList.add('disabled'));
+  } else if (state === 'paused' && isCurrentRoundReps()) {
+    phaseStartTime = Date.now() - elapsedWorkSec * 1000;
   }
   state = 'running';
+  runSegmentStartMs = Date.now();
   phaseEndTime = Date.now() + timeLeft * 1000;
-  startBtn.textContent = 'Pausa';
+  if (!isCurrentRoundReps()) phaseStartTime = Date.now();
   clearInterval(intervalId);
   intervalId = setInterval(syncTimer, 200);
   requestWakeLock();
@@ -3681,25 +4231,32 @@ function start() {
 
 function pause() {
   if (state !== 'running') return;
-  timeLeft = Math.max(0, Math.ceil((phaseEndTime - Date.now()) / 1000));
+  workoutElapsedMs += Date.now() - runSegmentStartMs;
+  if (isCurrentRoundReps()) {
+    elapsedWorkSec = Math.max(0, Math.floor((Date.now() - phaseStartTime) / 1000));
+  } else {
+    timeLeft = Math.max(0, Math.ceil((phaseEndTime - Date.now()) / 1000));
+  }
   state = 'paused';
   clearInterval(intervalId);
   intervalId = null;
   releaseWakeLock();
   stopSpeech();
-  startBtn.textContent = 'Riprendi';
   render();
 }
 
 function reset() {
   clearInterval(intervalId);
   intervalId = null;
+  clearFinishVideoTimers();
   releaseWakeLock();
   stopSpeech();
   pausedByVideo = false;
   state = 'idle';
   currentRound = 1;
   currentCycle = 1;
+  elapsedWorkSec = 0;
+  workoutElapsedMs = 0;
   totalRounds = Math.max(1, Math.min(100, parseInt(roundsInput.value) || 1));
   totalCycles = Math.max(1, Math.min(20, parseInt(cyclesInput.value) || 1));
   const warmupDur = getDuration(warmupMin, warmupSec);
@@ -3713,7 +4270,6 @@ function reset() {
   timeLeft = phaseDuration;
   allInputs.forEach(el => el.disabled = false);
   allGroups.forEach(g => g.classList.remove('disabled'));
-  startBtn.textContent = 'Avvia';
   render();
   if (catalogModal.classList.contains('open')) renderCatalogList(catalogSearch.value);
 }
@@ -3723,6 +4279,7 @@ function nextStep() {
   ctx();
   if (advancePhase()) {
     phaseEndTime = Date.now() + phaseDuration * 1000;
+    phaseStartTime = Date.now();
     render();
   }
 }
@@ -3730,8 +4287,10 @@ function nextStep() {
 function prevStep() {
   if (state === 'idle') return;
   ctx();
-  if (phaseDuration - timeLeft >= 3) {
+  const elapsed = isCurrentRoundReps() ? elapsedWorkSec : (phaseDuration - timeLeft);
+  if (elapsed >= 3) {
     timeLeft = phaseDuration;
+    elapsedWorkSec = 0;
   } else if (phase === 'cooldown') {
     currentCycle = totalCycles;
     currentRound = totalRounds;
@@ -3763,15 +4322,24 @@ function prevStep() {
       speak('Preparati');
     } else {
       timeLeft = phaseDuration;
+      elapsedWorkSec = 0;
     }
   } else {
     timeLeft = phaseDuration;
   }
   phaseEndTime = Date.now() + timeLeft * 1000;
+  phaseStartTime = Date.now();
   render();
 }
 
-startBtn.addEventListener('click', () => { if (state === 'running') pause(); else start(); });
+startBtn.addEventListener('click', () => {
+  if (state === 'running') {
+    if (isCurrentRoundReps()) nextStep();
+    else pause();
+  } else {
+    start();
+  }
+});
 resetBtn.addEventListener('click', reset);
 prevBtn.addEventListener('click', prevStep);
 nextBtn.addEventListener('click', nextStep);
@@ -3787,7 +4355,15 @@ document.addEventListener('keydown', (e) => {
   }
   if (roundVideoModal.classList.contains('open') || builderModal.classList.contains('open') || catalogModal.classList.contains('open') || exercisePickerModal.classList.contains('open') || pasteListModal.classList.contains('open')) return;
   if (e.target.matches('input, select, textarea')) return;
-  if (e.code === 'Space') { e.preventDefault(); if (state === 'running') pause(); else start(); }
+  if (e.code === 'Space') {
+    e.preventDefault();
+    if (state === 'running') {
+      if (isCurrentRoundReps()) nextStep();
+      else pause();
+    } else {
+      start();
+    }
+  }
   else if (e.key === 'ArrowRight') nextStep();
   else if (e.key === 'ArrowLeft') prevStep();
   else if (e.key === 'r' || e.key === 'R') reset();
@@ -3796,7 +4372,19 @@ document.addEventListener('keydown', (e) => {
 
 function syncAllRoundWork() {
   const v = getDuration(workMin, workSec);
-  for (let i = 0; i < prefs.roundWorkSec.length; i++) prefs.roundWorkSec[i] = v;
+  for (let i = 0; i < prefs.roundWorkSec.length; i++) {
+    if (roundMode(i) === 'time') prefs.roundWorkSec[i] = v;
+  }
+  savePrefs();
+  renderRoundNameInputs();
+  autoSaveActivePreset();
+  if (state === 'idle') reset();
+}
+function syncAllRoundReps() {
+  const r = Math.max(1, Math.min(999, parseInt(workRepsInput.value) || 1));
+  for (let i = 0; i < prefs.roundReps.length; i++) {
+    if (roundMode(i) === 'reps') prefs.roundReps[i] = r;
+  }
   savePrefs();
   renderRoundNameInputs();
   autoSaveActivePreset();
@@ -3812,6 +4400,7 @@ function syncAllRoundRest() {
 }
 
 [workMin, workSec].forEach(el => el.addEventListener('input', syncAllRoundWork));
+workRepsInput.addEventListener('input', syncAllRoundReps);
 [restMin, restSec].forEach(el => el.addEventListener('input', syncAllRoundRest));
 
 roundsInput.addEventListener('input', () => {
