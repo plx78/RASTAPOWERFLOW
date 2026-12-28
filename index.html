@@ -8,10 +8,10 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script data-goatcounter="https://plx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
-:root{--bg:#080808;--surface:#111111;--card:#161616;--card-inner:#0f0f0f;--text:#ffffff;--text-secondary:#a6a6a6;--accent:#e2141f;--accent-dark:#b3080f;--border:#2a2a2a;--prep:#4a93ea;--radius:8px}
+:root{--bg:#080808;--surface:#111;--card:#161616;--card-inner:#0f0f0f;--text:#fff;--text-secondary:#a6a6a6;--accent:#e2141f;--accent-dark:#b3080f;--border:#2a2a2a;--prep:#4a93ea;--radius:8px}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
-.site-header{position:sticky;top:0;z-index:100;width:100%;background:rgba(12,12,12,0.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.site-header{position:sticky;top:0;z-index:100;width:100%;background:rgba(12,12,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 .site-header-inner{max-width:1140px;margin:0 auto;padding:10px clamp(14px,3vw,28px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand-lockup{display:inline-flex;align-items:center;flex-shrink:0;max-width:100%}
 .brand-logo{width:clamp(230px,24vw,320px);height:auto;max-width:100%;display:block;object-fit:contain;margin:-6px 0}
@@ -140,22 +140,28 @@ details[open]>summary{margin-bottom:14px}
 .round-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .round-toolbar-hint{font-size:12px;color:var(--text-secondary);font-weight:600}
 .round-toolbar-actions{display:flex;gap:6px;flex-wrap:wrap}
-.round-names-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;max-height:440px;overflow-y:auto;padding-right:4px;scrollbar-color:var(--accent) transparent}
+.round-names-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;max-height:460px;overflow-y:auto;padding-right:4px;scrollbar-color:var(--accent) transparent}
 .round-names-list::-webkit-scrollbar{width:6px}
 .round-names-list::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
 .round-name-row{display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--card-inner);border:1px solid var(--border);border-radius:var(--radius)}
-.round-name-top{display:flex;align-items:center;gap:6px}
+.round-name-top{display:flex;align-items:center;gap:5px}
 .round-name-index{font-size:12.5px;font-weight:800;color:var(--accent);width:24px;flex-shrink:0;text-align:right}
 .round-name-row input[type="text"]{flex:1;min-width:0;background:#161616;border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13.5px;font-weight:700;padding:8px 10px}
 .round-name-row input[type="text"]:focus{outline:none;border-color:var(--accent)}
 .round-name-row input[type="text"]::placeholder{color:#666}
-.mini-icon-btn{flex:0 0 auto;padding:7px 9px;border:1px solid var(--border);border-radius:6px;background:#161616;color:var(--text-secondary);font-size:12px;font-weight:800;text-transform:none;letter-spacing:normal;line-height:1}
+.round-video-url-row{display:none;align-items:center;gap:6px;width:100%;flex-basis:100%;padding-top:2px}
+.round-video-url-row.open{display:flex}
+.round-video-url-row input{flex:1;min-width:0;background:#161616;border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px;font-weight:600;padding:6px 9px}
+.round-video-url-row input:focus{outline:none;border-color:var(--accent)}
+.round-video-url-row input::placeholder{color:#666}
+.mini-icon-btn{flex:0 0 auto;padding:7px 8px;border:1px solid var(--border);border-radius:6px;background:#161616;color:var(--text-secondary);font-size:12px;font-weight:800;text-transform:none;letter-spacing:normal;line-height:1}
 .mini-icon-btn:hover:not(:disabled){color:var(--text);border-color:var(--accent);background:#222}
 .mini-icon-btn.del:hover:not(:disabled){color:#ff5b62;border-color:#e2141f}
 .mini-icon-btn.mode-reps{border-color:rgba(226,20,31,.55);color:#fff;background:rgba(226,20,31,.14)}
-.round-video-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:7px 9px;border:1px solid var(--border);border-radius:6px;background:#161616;color:var(--accent);text-decoration:none;font-size:11.5px;font-weight:800;white-space:nowrap}
+.mini-icon-btn.video-set{border-color:rgba(226,20,31,.6);color:#ff8a8f;background:rgba(226,20,31,.14)}
+.round-video-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:7px 8px;border:1px solid var(--border);border-radius:6px;background:#161616;color:var(--accent);text-decoration:none;font-size:11.5px;font-weight:800;white-space:nowrap}
 .round-video-link:hover{background:#222;border-color:var(--accent)}
-.round-name-bottom{display:flex;align-items:flex-end;gap:8px;padding-left:30px;flex-wrap:wrap}
+.round-name-bottom{display:flex;align-items:flex-end;gap:8px;padding-left:29px;flex-wrap:wrap}
 .round-name-times{display:flex;gap:6px;flex:1;min-width:170px;align-items:flex-end}
 .round-time-mini{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .round-time-mini-label{font-size:9.5px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
@@ -237,11 +243,11 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 .builder-custom-row input{flex:1;min-width:0}
 .builder-list{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;padding-right:2px}
 .builder-selected-row{display:flex;align-items:center;gap:6px;padding:7px 9px;background:#101010;border:1px solid var(--border);border-radius:6px;font-size:13px;font-weight:700;flex-wrap:wrap}
-.builder-selected-main{display:flex;align-items:center;gap:6px;flex:1;min-width:140px}
-.builder-selected-controls{display:flex;align-items:center;gap:5px;flex-shrink:0;margin-left:auto}
+.builder-selected-main{display:flex;align-items:center;gap:6px;flex:1;min-width:130px}
+.builder-selected-controls{display:flex;align-items:center;gap:4px;flex-shrink:0;margin-left:auto}
 .builder-selected-idx{color:var(--accent);font-weight:800;width:22px;text-align:right;flex-shrink:0}
 .builder-selected-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.builder-val-pill{width:48px;background:#181818;border:1px solid var(--border);border-radius:5px;color:#fff;font-size:12px;font-weight:800;text-align:center;padding:5px 2px;font-variant-numeric:tabular-nums}
+.builder-val-pill{width:46px;background:#181818;border:1px solid var(--border);border-radius:5px;color:#fff;font-size:12px;font-weight:800;text-align:center;padding:5px 2px;font-variant-numeric:tabular-nums}
 .builder-val-pill:focus{outline:none;border-color:var(--accent)}
 .builder-val-pill::-webkit-outer-spin-button,.builder-val-pill::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .builder-val-pill[type=number]{-moz-appearance:textfield}
@@ -262,11 +268,8 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 <header class="site-header">
   <div class="site-header-inner">
     <div class="brand-lockup" id="brandLockup">
-      <img src="logo.png" alt="RastaPowerFlow — Functional Training Timer App" class="brand-logo" onerror="this.style.display='none'; this.parentElement.classList.add('fallback');">
-      <div class="brand-fallback">
-        <div class="brand-title"><span>RASTAPOWER</span><span class="brand-accent">FLOW</span></div>
-        <div class="brand-sub">Freedom of Power</div>
-      </div>
+      <img src="logo.png" alt="RastaPowerFlow — Functional Training Timer App" class="brand-logo" onerror="this.style.display='none';this.parentElement.classList.add('fallback');">
+      <div class="brand-fallback"><div class="brand-title"><span>RASTAPOWER</span><span class="brand-accent">FLOW</span></div><div class="brand-sub">Freedom of Power</div></div>
     </div>
     <nav class="header-nav" aria-label="Controlli rapidi">
       <select id="presetSelect" aria-label="Seleziona allenamento"></select>
@@ -275,10 +278,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
       <button class="nav-btn load" id="importPresetsBtn" type="button" title="Carica una scheda file (.json) dal telefono">📂 Carica</button>
       <input type="file" id="importFileInput" accept="application/json,.json" hidden>
       <button class="nav-btn active" id="voiceQuickBtn" type="button" title="Attiva o disattiva guida vocale">🎙️ Voce</button>
-      <button class="nav-btn" id="settingsToggle" type="button" title="Opzioni" aria-label="Opzioni">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        <span class="opt-text">Opzioni</span>
-      </button>
+      <button class="nav-btn" id="settingsToggle" type="button" title="Opzioni" aria-label="Opzioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span class="opt-text">Opzioni</span></button>
     </nav>
   </div>
 </header>
@@ -290,73 +290,52 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
     <div>
       <div class="settings-block-title">Colore Chakra</div>
       <div class="swatches" id="colorSwatches">
-        <div class="swatch-item"><button class="swatch" data-color="#e2141f,#b3080f" style="background:#e2141f;" aria-label="Rosso — Radice"></button><span class="swatch-name">Radice</span></div>
-        <div class="swatch-item"><button class="swatch" data-color="#ef7d0c,#b85f09" style="background:#ef7d0c;" aria-label="Arancio — Sacrale"></button><span class="swatch-name">Sacrale</span></div>
-        <div class="swatch-item"><button class="swatch" data-color="#f0c60c,#b8940a" style="background:#f0c60c;" aria-label="Giallo — Plesso"></button><span class="swatch-name">Plesso</span></div>
-        <div class="swatch-item"><button class="swatch" data-color="#1d9e75,#0f6e56" style="background:#1d9e75;" aria-label="Verde — Cuore"></button><span class="swatch-name">Cuore</span></div>
-        <div class="swatch-item"><button class="swatch" data-color="#3a86e2,#1c4e94" style="background:#3a86e2;" aria-label="Blu — Gola"></button><span class="swatch-name">Gola</span></div>
-        <div class="swatch-item"><button class="swatch" data-color="#4b3f96,#332a6b" style="background:#4b3f96;" aria-label="Indaco — Terzo occhio"></button><span class="swatch-name">Terzo occhio</span></div>
-        <div class="swatch-item"><button class="swatch" data-color="#8b3fa3,#632d76" style="background:#8b3fa3;" aria-label="Viola — Corona"></button><span class="swatch-name">Corona</span></div>
+        <div class="swatch-item"><button class="swatch" data-color="#e2141f,#b3080f" style="background:#e2141f" aria-label="Rosso — Radice"></button><span class="swatch-name">Radice</span></div>
+        <div class="swatch-item"><button class="swatch" data-color="#ef7d0c,#b85f09" style="background:#ef7d0c" aria-label="Arancio — Sacrale"></button><span class="swatch-name">Sacrale</span></div>
+        <div class="swatch-item"><button class="swatch" data-color="#f0c60c,#b8940a" style="background:#f0c60c" aria-label="Giallo — Plesso"></button><span class="swatch-name">Plesso</span></div>
+        <div class="swatch-item"><button class="swatch" data-color="#1d9e75,#0f6e56" style="background:#1d9e75" aria-label="Verde — Cuore"></button><span class="swatch-name">Cuore</span></div>
+        <div class="swatch-item"><button class="swatch" data-color="#3a86e2,#1c4e94" style="background:#3a86e2" aria-label="Blu — Gola"></button><span class="swatch-name">Gola</span></div>
+        <div class="swatch-item"><button class="swatch" data-color="#4b3f96,#332a6b" style="background:#4b3f96" aria-label="Indaco — Terzo occhio"></button><span class="swatch-name">Terzo occhio</span></div>
+        <div class="swatch-item"><button class="swatch" data-color="#8b3fa3,#632d76" style="background:#8b3fa3" aria-label="Viola — Corona"></button><span class="swatch-name">Corona</span></div>
       </div>
-      <div class="settings-block-title" style="margin-top:18px;">Aspetto del Timer</div>
-      <div class="option-row" id="layoutOptions">
-        <button class="option-btn" data-layout="bar">Barra</button>
-        <button class="option-btn" data-layout="ring">Cerchio</button>
-      </div>
+      <div class="settings-block-title" style="margin-top:18px">Aspetto del Timer</div>
+      <div class="option-row" id="layoutOptions"><button class="option-btn" data-layout="bar">Barra</button><button class="option-btn" data-layout="ring">Cerchio</button></div>
     </div>
     <div>
       <div class="settings-block-title">Guida vocale</div>
-      <div class="option-row" id="voiceOptions">
-        <button class="option-btn" data-voice="1">Attiva</button>
-        <button class="option-btn" data-voice="0">Disattiva</button>
-        <button class="test-sound-btn" id="testVoiceBtn" style="margin-left:auto;">Prova voce</button>
-      </div>
+      <div class="option-row" id="voiceOptions"><button class="option-btn" data-voice="1">Attiva</button><button class="option-btn" data-voice="0">Disattiva</button><button class="test-sound-btn" id="testVoiceBtn" style="margin-left:auto">Prova voce</button></div>
       <div class="settings-hint">Annuncia esercizio nel recupero, sessione successiva, conto alla rovescia 3-2-1, "Via!" e fine allenamento.</div>
-      <div class="settings-block-title" style="margin-top:18px;">Conto alla rovescia iniziale (se Riscaldamento è 0:00)</div>
-      <div class="option-row" id="prepOptions">
-        <button class="option-btn" data-prep="0">Off</button>
-        <button class="option-btn" data-prep="5">5 sec</button>
-        <button class="option-btn" data-prep="10">10 sec</button>
-      </div>
+      <div class="settings-block-title" style="margin-top:18px">Conto alla rovescia iniziale (se Riscaldamento è 0:00)</div>
+      <div class="option-row" id="prepOptions"><button class="option-btn" data-prep="0">Off</button><button class="option-btn" data-prep="5">5 sec</button><button class="option-btn" data-prep="10">10 sec</button></div>
     </div>
     <div>
       <div class="settings-block-title">Suoneria Lavoro</div>
-      <div class="option-row" id="soundOptions" style="flex-direction:column;align-items:stretch;">
-        <div class="sound-row"><button class="option-btn" data-sound="bell" style="flex:1;">Campana da ring</button><button class="test-sound-btn" data-test="bell">Ascolta</button></div>
-        <div class="sound-row"><button class="option-btn" data-sound="double-bell" style="flex:1;">Doppio rintocco</button><button class="test-sound-btn" data-test="double-bell">Ascolta</button></div>
-        <div class="sound-row"><button class="option-btn" data-sound="gong" style="flex:1;">Gong</button><button class="test-sound-btn" data-test="gong">Ascolta</button></div>
-        <div class="sound-row"><button class="option-btn" data-sound="electronic" style="flex:1;">Elettronico</button><button class="test-sound-btn" data-test="electronic">Ascolta</button></div>
+      <div class="option-row" id="soundOptions" style="flex-direction:column;align-items:stretch">
+        <div class="sound-row"><button class="option-btn" data-sound="bell" style="flex:1">Campana da ring</button><button class="test-sound-btn" data-test="bell">Ascolta</button></div>
+        <div class="sound-row"><button class="option-btn" data-sound="double-bell" style="flex:1">Doppio rintocco</button><button class="test-sound-btn" data-test="double-bell">Ascolta</button></div>
+        <div class="sound-row"><button class="option-btn" data-sound="gong" style="flex:1">Gong</button><button class="test-sound-btn" data-test="gong">Ascolta</button></div>
+        <div class="sound-row"><button class="option-btn" data-sound="electronic" style="flex:1">Elettronico</button><button class="test-sound-btn" data-test="electronic">Ascolta</button></div>
       </div>
       <div class="settings-hint">Il recupero usa un tono più morbido e basso per distinguerlo dal lavoro.</div>
     </div>
     <div>
       <div class="settings-block-title">Stima Calorie</div>
-      <div class="option-row" id="kcalToggleOptions">
-        <button class="option-btn" data-kcal-on="1">Attiva</button>
-        <button class="option-btn" data-kcal-on="0">Disattiva</button>
-      </div>
+      <div class="option-row" id="kcalToggleOptions"><button class="option-btn" data-kcal-on="1">Attiva</button><button class="option-btn" data-kcal-on="0">Disattiva</button></div>
       <div id="kcalProfileFields" class="profile-details">
-        <div class="option-row" id="kcalSexOptions" style="margin-top:10px;">
-          <button class="option-btn" data-sex="f" style="flex:1;">Donna</button>
-          <button class="option-btn" data-sex="m" style="flex:1;">Uomo</button>
-        </div>
+        <div class="option-row" id="kcalSexOptions" style="margin-top:10px"><button class="option-btn" data-sex="f" style="flex:1">Donna</button><button class="option-btn" data-sex="m" style="flex:1">Uomo</button></div>
         <div class="profile-grid">
           <div class="profile-field"><label for="kcalWeightInput">Peso (kg)</label><input type="number" id="kcalWeightInput" min="35" max="200" step="1" value="62"></div>
           <div class="profile-field"><label for="kcalHeightInput">Alt. (cm)</label><input type="number" id="kcalHeightInput" min="120" max="230" step="1" value="165"></div>
           <div class="profile-field"><label for="kcalAgeInput">Età</label><input type="number" id="kcalAgeInput" min="14" max="99" step="1" value="38"></div>
         </div>
-        <div class="settings-block-title" style="margin-top:12px;">Intensità percepita</div>
-        <div class="option-row" id="kcalIntensityOptions">
-          <button class="option-btn" data-intensity="0.85">Leggera</button>
-          <button class="option-btn" data-intensity="1">Media</button>
-          <button class="option-btn" data-intensity="1.25">Alta</button>
-        </div>
+        <div class="settings-block-title" style="margin-top:12px">Intensità percepita</div>
+        <div class="option-row" id="kcalIntensityOptions"><button class="option-btn" data-intensity="0.85">Leggera</button><button class="option-btn" data-intensity="1">Media</button><button class="option-btn" data-intensity="1.25">Alta</button></div>
       </div>
       <div class="settings-hint">Stima indicativa (Mifflin-St Jeor + dati reali funzionali). I dati restano solo sul tuo dispositivo.</div>
     </div>
     <div>
       <div class="settings-block-title">Azzera dati su questo dispositivo</div>
-      <button class="preset-btn" id="factoryResetBtn" style="width:100%;border-color:#e2141f;color:#ff8a8f;">Ripristina tutto</button>
+      <button class="preset-btn" id="factoryResetBtn" style="width:100%;border-color:#e2141f;color:#ff8a8f">Ripristina tutto</button>
       <div class="settings-hint">Cancella allenamenti salvati, preferenze e cronologia da questo browser.</div>
     </div>
   </div>
@@ -373,12 +352,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
         <div class="next-up" id="nextUpDisplay"></div>
         <div class="total-meta" id="totalMeta">Durata totale: <strong id="totalDurationValue">3 min 40 sec</strong></div>
         <div class="progress-track" id="barLayout"><div class="progress-bar" id="progressBar"></div></div>
-        <div class="ring-wrap" id="ringLayout" style="display:none;">
-          <svg viewBox="0 0 220 220">
-            <circle class="ring-track" cx="110" cy="110" r="100"></circle>
-            <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="100" stroke-dasharray="628.3" stroke-dashoffset="0"></circle>
-          </svg>
-        </div>
+        <div class="ring-wrap" id="ringLayout" style="display:none"><svg viewBox="0 0 220 220"><circle class="ring-track" cx="110" cy="110" r="100"></circle><circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="100" stroke-dasharray="628.3" stroke-dashoffset="0"></circle></svg></div>
       </div>
       <div class="buttons">
         <button class="step-btn" id="prevBtn" title="Fase precedente (←)" aria-label="Fase precedente" disabled>⏮</button>
@@ -400,72 +374,22 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
         </h2>
         <div class="mixed-hint" id="mixedModeHint">Modalità mista: apri la <strong>Sequenza esercizi</strong> qui sotto per impostare ogni singolo esercizio a <strong>⏱️ Tempo</strong> o <strong>🔁 Reps</strong>.</div>
         <div class="controls">
-          <div class="field">
-            <label>Riscaldamento</label>
-            <div class="time-group" id="warmupGroup">
-              <div class="time-unit"><input type="number" id="warmupMin" value="1" min="0" max="99" aria-label="minuti riscaldamento"><span class="unit-label">min</span></div>
-              <span class="sep">:</span>
-              <div class="time-unit"><input type="number" id="warmupSec" value="0" min="0" max="59" aria-label="secondi riscaldamento"><span class="unit-label">sec</span></div>
-            </div>
-          </div>
-          <div class="field">
-            <label>Defaticamento</label>
-            <div class="time-group" id="cooldownGroup">
-              <div class="time-unit"><input type="number" id="cooldownMin" value="1" min="0" max="99" aria-label="minuti defaticamento"><span class="unit-label">min</span></div>
-              <span class="sep">:</span>
-              <div class="time-unit"><input type="number" id="cooldownSec" value="0" min="0" max="59" aria-label="secondi defaticamento"><span class="unit-label">sec</span></div>
-            </div>
-          </div>
-          <div class="field" id="workTimeField">
-            <label id="workTimeLabel">Tempo lavoro</label>
-            <div class="time-group" id="workGroup">
-              <div class="time-unit"><input type="number" id="workMin" value="0" min="0" max="99" aria-label="minuti tempo lavoro"><span class="unit-label">min</span></div>
-              <span class="sep">:</span>
-              <div class="time-unit"><input type="number" id="workSec" value="40" min="0" max="59" aria-label="secondi tempo lavoro"><span class="unit-label">sec</span></div>
-            </div>
-          </div>
-          <div class="field single" id="workRepsField" style="display:none;">
-            <label for="workRepsInput">Ripetizioni base</label>
-            <input type="number" id="workRepsInput" value="10" min="1" max="999" step="1">
-          </div>
-          <div class="field" id="restField">
-            <label>Recupero</label>
-            <div class="time-group" id="restGroup">
-              <div class="time-unit"><input type="number" id="restMin" value="0" min="0" max="99" aria-label="minuti recupero"><span class="unit-label">min</span></div>
-              <span class="sep">:</span>
-              <div class="time-unit"><input type="number" id="restSec" value="20" min="0" max="59" aria-label="secondi recupero"><span class="unit-label">sec</span></div>
-            </div>
-          </div>
-          <div class="field single">
-            <label for="roundsInput">Esercizi per sessione</label>
-            <input type="number" id="roundsInput" value="8" min="1" max="100" step="1">
-          </div>
-          <div class="field single">
-            <label for="cyclesInput">Numero sessioni</label>
-            <input type="number" id="cyclesInput" value="1" min="1" max="20" step="1">
-          </div>
-          <div class="field full dimmed" id="cycleRestField">
-            <label>Pausa tra le sessioni <span class="field-hint" id="cycleRestHint">(attiva con 2+ sessioni)</span></label>
-            <div class="time-group" id="cycleRestGroup">
-              <div class="time-unit"><input type="number" id="cycleRestMin" value="0" min="0" max="99" aria-label="minuti pausa tra le sessioni"><span class="unit-label">min</span></div>
-              <span class="sep">:</span>
-              <div class="time-unit"><input type="number" id="cycleRestSec" value="0" min="0" max="59" aria-label="secondi pausa tra le sessioni"><span class="unit-label">sec</span></div>
-            </div>
-          </div>
+          <div class="field"><label>Riscaldamento</label><div class="time-group" id="warmupGroup"><div class="time-unit"><input type="number" id="warmupMin" value="1" min="0" max="99" aria-label="minuti riscaldamento"><span class="unit-label">min</span></div><span class="sep">:</span><div class="time-unit"><input type="number" id="warmupSec" value="0" min="0" max="59" aria-label="secondi riscaldamento"><span class="unit-label">sec</span></div></div></div>
+          <div class="field"><label>Defaticamento</label><div class="time-group" id="cooldownGroup"><div class="time-unit"><input type="number" id="cooldownMin" value="1" min="0" max="99" aria-label="minuti defaticamento"><span class="unit-label">min</span></div><span class="sep">:</span><div class="time-unit"><input type="number" id="cooldownSec" value="0" min="0" max="59" aria-label="secondi defaticamento"><span class="unit-label">sec</span></div></div></div>
+          <div class="field" id="workTimeField"><label id="workTimeLabel">Tempo lavoro</label><div class="time-group" id="workGroup"><div class="time-unit"><input type="number" id="workMin" value="0" min="0" max="99" aria-label="minuti tempo lavoro"><span class="unit-label">min</span></div><span class="sep">:</span><div class="time-unit"><input type="number" id="workSec" value="40" min="0" max="59" aria-label="secondi tempo lavoro"><span class="unit-label">sec</span></div></div></div>
+          <div class="field single" id="workRepsField" style="display:none"><label for="workRepsInput">Ripetizioni base</label><input type="number" id="workRepsInput" value="10" min="1" max="999" step="1"></div>
+          <div class="field" id="restField"><label>Recupero</label><div class="time-group" id="restGroup"><div class="time-unit"><input type="number" id="restMin" value="0" min="0" max="99" aria-label="minuti recupero"><span class="unit-label">min</span></div><span class="sep">:</span><div class="time-unit"><input type="number" id="restSec" value="20" min="0" max="59" aria-label="secondi recupero"><span class="unit-label">sec</span></div></div></div>
+          <div class="field single"><label for="roundsInput">Esercizi per sessione</label><input type="number" id="roundsInput" value="8" min="1" max="100" step="1"></div>
+          <div class="field single"><label for="cyclesInput">Numero sessioni</label><input type="number" id="cyclesInput" value="1" min="1" max="20" step="1"></div>
+          <div class="field full dimmed" id="cycleRestField"><label>Pausa tra le sessioni <span class="field-hint" id="cycleRestHint">(attiva con 2+ sessioni)</span></label><div class="time-group" id="cycleRestGroup"><div class="time-unit"><input type="number" id="cycleRestMin" value="0" min="0" max="99" aria-label="minuti pausa tra le sessioni"><span class="unit-label">min</span></div><span class="sep">:</span><div class="time-unit"><input type="number" id="cycleRestSec" value="0" min="0" max="59" aria-label="secondi pausa tra le sessioni"><span class="unit-label">sec</span></div></div></div>
         </div>
       </div>
 
       <div class="panel-card" id="activeCardPanel">
         <h2 class="panel-heading">Scheda attiva</h2>
-        <div class="presets-save-row">
-          <input type="text" id="presetNameInput" placeholder="Nome della scheda (es. Circuito sera)" maxlength="40">
-          <button class="preset-btn primary-action" id="saveTempPresetBtn" type="button" style="display:none;flex:0 0 auto;">Salva scheda</button>
-        </div>
+        <div class="presets-save-row"><input type="text" id="presetNameInput" placeholder="Nome della scheda (es. Circuito sera)" maxlength="40"><button class="preset-btn primary-action" id="saveTempPresetBtn" type="button" style="display:none;flex:0 0 auto">Salva scheda</button></div>
         <div class="auto-save-note" id="activeCardStatus">✓ Salvataggio automatico attivo</div>
-        <div class="presets-save-row">
-          <button class="preset-btn" id="exportPresetsBtn" type="button" title="Scarica una copia in file (.json) per inviarla su WhatsApp/Telegram o fare backup">📥 Scarica file scheda</button>
-          <button class="preset-btn delete" id="deletePresetBtn" disabled>Elimina</button>
-        </div>
+        <div class="presets-save-row"><button class="preset-btn" id="exportPresetsBtn" type="button" title="Scarica una copia in file (.json) per inviarla su WhatsApp/Telegram o fare backup">📥 Scarica file scheda</button><button class="preset-btn delete" id="deletePresetBtn" disabled>Elimina</button></div>
       </div>
     </aside>
   </div>
@@ -473,10 +397,10 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
   <details class="round-names-details" id="roundNamesDetails">
     <summary>Sequenza esercizi &amp; tempi/reps nella sessione <span class="summary-count" id="roundNamesCount">(0)</span></summary>
     <div class="round-toolbar">
-      <span class="round-toolbar-hint">Gli esercizi qui sotto verranno ripetuti per tutte le sessioni. Tocca <strong>⏱️ / 🔁</strong> su ogni riga per creare anche schede miste.</span>
+      <span class="round-toolbar-hint">Tocca <strong>🔗</strong> per aggiungere un URL video personalizzato e <strong>⏱️ / 🔁</strong> per creare schede miste.</span>
       <div class="round-toolbar-actions">
-        <button type="button" class="preset-btn" id="openCatalogFromListBtn" style="flex:0 0 auto;">📚 Dal catalogo</button>
-        <button type="button" class="preset-btn" id="pasteListBtn" style="flex:0 0 auto;">📋 Incolla lista</button>
+        <button type="button" class="preset-btn" id="openCatalogFromListBtn" style="flex:0 0 auto">📚 Dal catalogo</button>
+        <button type="button" class="preset-btn" id="pasteListBtn" style="flex:0 0 auto">📋 Incolla lista</button>
       </div>
     </div>
     <div class="round-names-list" id="roundNamesList"></div>
@@ -498,10 +422,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 
 <div id="builderModal" class="modal-backdrop" aria-hidden="true">
   <div class="modal-dialog builder-dialog" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
-    <div class="modal-header">
-      <div id="builderTitle" class="modal-title">+ Nuova scheda di allenamento</div>
-      <button id="builderClose" class="modal-close" type="button" aria-label="Chiudi">×</button>
-    </div>
+    <div class="modal-header"><div id="builderTitle" class="modal-title">+ Nuova scheda di allenamento</div><button id="builderClose" class="modal-close" type="button" aria-label="Chiudi">×</button></div>
     <div class="builder-body">
       <div class="builder-step">
         <div class="builder-step-title"><div class="builder-step-title-left"><span class="step-num">1</span> Dai un nome alla scheda</div></div>
@@ -517,38 +438,11 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
           </div>
         </div>
         <div class="builder-times-grid">
-          <div class="field" id="builderWorkTimeField">
-            <label>Tempo base</label>
-            <div class="time-group">
-              <div class="time-unit"><input type="number" id="builderWorkMin" value="0" min="0" max="99" aria-label="minuti lavoro"><span class="unit-label">min</span></div>
-              <span class="sep">:</span>
-              <div class="time-unit"><input type="number" id="builderWorkSec" value="40" min="0" max="59" aria-label="secondi lavoro"><span class="unit-label">sec</span></div>
-            </div>
-          </div>
-          <div class="field single" id="builderWorkRepsField" style="display:none;">
-            <label for="builderWorkReps">Reps base</label>
-            <input type="number" id="builderWorkReps" value="10" min="1" max="999" step="1">
-          </div>
-          <div class="field">
-            <label>Recupero</label>
-            <div class="time-group">
-              <div class="time-unit"><input type="number" id="builderRestMin" value="0" min="0" max="99" aria-label="minuti recupero"><span class="unit-label">min</span></div>
-              <span class="sep">:</span>
-              <div class="time-unit"><input type="number" id="builderRestSec" value="20" min="0" max="59" aria-label="secondi recupero"><span class="unit-label">sec</span></div>
-            </div>
-          </div>
-          <div class="field single">
-            <label for="builderCycles">Sessioni</label>
-            <input type="number" id="builderCycles" value="1" min="1" max="20" step="1">
-          </div>
-          <div class="field dimmed" id="builderCycleRestField">
-            <label>Pausa sessioni</label>
-            <div class="time-group">
-              <div class="time-unit"><input type="number" id="builderCycleRestMin" value="2" min="0" max="99" aria-label="minuti pausa sessioni"><span class="unit-label">min</span></div>
-              <span class="sep">:</span>
-              <div class="time-unit"><input type="number" id="builderCycleRestSec" value="0" min="0" max="59" aria-label="secondi pausa sessioni"><span class="unit-label">sec</span></div>
-            </div>
-          </div>
+          <div class="field" id="builderWorkTimeField"><label>Tempo base</label><div class="time-group"><div class="time-unit"><input type="number" id="builderWorkMin" value="0" min="0" max="99" aria-label="minuti lavoro"><span class="unit-label">min</span></div><span class="sep">:</span><div class="time-unit"><input type="number" id="builderWorkSec" value="40" min="0" max="59" aria-label="secondi lavoro"><span class="unit-label">sec</span></div></div></div>
+          <div class="field single" id="builderWorkRepsField" style="display:none"><label for="builderWorkReps">Reps base</label><input type="number" id="builderWorkReps" value="10" min="1" max="999" step="1"></div>
+          <div class="field"><label>Recupero</label><div class="time-group"><div class="time-unit"><input type="number" id="builderRestMin" value="0" min="0" max="99" aria-label="minuti recupero"><span class="unit-label">min</span></div><span class="sep">:</span><div class="time-unit"><input type="number" id="builderRestSec" value="20" min="0" max="59" aria-label="secondi recupero"><span class="unit-label">sec</span></div></div></div>
+          <div class="field single"><label for="builderCycles">Sessioni</label><input type="number" id="builderCycles" value="1" min="1" max="20" step="1"></div>
+          <div class="field dimmed" id="builderCycleRestField"><label>Pausa sessioni</label><div class="time-group"><div class="time-unit"><input type="number" id="builderCycleRestMin" value="2" min="0" max="99" aria-label="minuti pausa sessioni"><span class="unit-label">min</span></div><span class="sep">:</span><div class="time-unit"><input type="number" id="builderCycleRestSec" value="0" min="0" max="59" aria-label="secondi pausa sessioni"><span class="unit-label">sec</span></div></div></div>
         </div>
         <details class="builder-extra-details">
           <summary>Riscaldamento e defaticamento (opzionali)</summary>
@@ -559,14 +453,11 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
         </details>
       </div>
       <div class="builder-step">
-        <div class="builder-step-title"><div class="builder-step-title-left"><span class="step-num">3</span> Scegli o scrivi gli esercizi (tocca ⏱️/🔁 per misto)</div></div>
+        <div class="builder-step-title"><div class="builder-step-title-left"><span class="step-num">3</span> Scegli o scrivi gli esercizi (🔗 URL video · ⏱️/🔁 misto)</div></div>
         <div class="builder-split">
           <div class="builder-pane">
             <div class="builder-pane-head"><span>La tua sequenza <strong id="builderSelectedCount">(0)</strong></span><button type="button" class="mini-icon-btn" id="builderPasteBtn">📋 Incolla lista</button></div>
-            <div class="builder-custom-row">
-              <input type="text" id="builderCustomInput" class="builder-input" placeholder="Es. Pull up, 10 Push up, Plank 45s..." maxlength="60">
-              <button type="button" class="mini-icon-btn" id="builderAddCustomBtn">+</button>
-            </div>
+            <div class="builder-custom-row"><input type="text" id="builderCustomInput" class="builder-input" placeholder="Es. Pull up, 10 Push up, Plank 45s..." maxlength="60"><button type="button" class="mini-icon-btn" id="builderAddCustomBtn">+</button></div>
             <div class="builder-list" id="builderSelectedList"></div>
           </div>
           <div class="builder-pane">
@@ -581,7 +472,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
       <div class="builder-error" id="builderError"></div>
       <div class="builder-footer-actions">
         <label class="builder-check"><input type="checkbox" id="builderDownloadCopy"> Scarica anche copia file</label>
-        <button type="button" class="preset-btn primary-action" id="builderSaveBtn" style="flex:0 0 auto;padding:12px 20px;">✓ Crea e usa scheda</button>
+        <button type="button" class="preset-btn primary-action" id="builderSaveBtn" style="flex:0 0 auto;padding:12px 20px">✓ Crea e usa scheda</button>
       </div>
     </div>
   </div>
@@ -589,10 +480,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 
 <div id="catalogModal" class="modal-backdrop" aria-hidden="true">
   <div class="modal-dialog catalog-dialog" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
-    <div class="modal-header">
-      <div id="catalogTitle" class="modal-title">📚 Catalogo Ufficiale RastaPower (59 esercizi)</div>
-      <button id="catalogClose" class="modal-close" type="button" aria-label="Chiudi catalogo">×</button>
-    </div>
+    <div class="modal-header"><div id="catalogTitle" class="modal-title">📚 Catalogo Ufficiale RastaPower (59 esercizi)</div><button id="catalogClose" class="modal-close" type="button" aria-label="Chiudi catalogo">×</button></div>
     <div class="picker-body">
       <div class="paste-hint">Archivio di consultazione di tutti gli esercizi ufficiali. Guarda i video per imparare i movimenti o premi <strong>+ Aggiungi</strong> per inserirli nella scheda attiva.</div>
       <input type="text" id="catalogSearch" class="picker-search" placeholder="Cerca esercizio (es. Samurai, Wildbag, Clock...)">
@@ -604,16 +492,10 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 
 <div id="roundVideoModal" class="modal-backdrop" aria-hidden="true">
   <div id="roundVideoDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="roundVideoTitle">
-    <div class="modal-header">
-      <div id="roundVideoTitle" class="modal-title">Video esercizio</div>
-      <div class="modal-header-actions">
-        <button id="roundVideoResume" class="modal-resume-btn" type="button">▶ Riprendi timer</button>
-        <button id="roundVideoClose" class="modal-close" type="button" aria-label="Chiudi video">×</button>
-      </div>
-    </div>
+    <div class="modal-header"><div id="roundVideoTitle" class="modal-title">Video esercizio</div><div class="modal-header-actions"><button id="roundVideoResume" class="modal-resume-btn" type="button">▶ Riprendi timer</button><button id="roundVideoClose" class="modal-close" type="button" aria-label="Chiudi video">×</button></div></div>
     <div id="roundVideoWrap" class="round-video-frame-wrap">
       <iframe id="roundVideoFrame" title="Video esercizio RastaPower" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-      <video id="roundVideoPlayer" playsinline controls preload="metadata" style="display:none;"></video>
+      <video id="roundVideoPlayer" playsinline controls preload="metadata" style="display:none"></video>
       <button id="roundVideoPlayOverlay" class="video-play-overlay" type="button">▶ Tocca per avviare con audio</button>
     </div>
   </div>
@@ -621,23 +503,14 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 
 <div id="exercisePickerModal" class="modal-backdrop" aria-hidden="true">
   <div class="modal-dialog picker-dialog" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
-    <div class="modal-header">
-      <div id="pickerTitle" class="modal-title">Scegli esercizio</div>
-      <button id="pickerClose" class="modal-close" type="button" aria-label="Chiudi elenco">×</button>
-    </div>
-    <div class="picker-body">
-      <input type="text" id="pickerSearch" class="picker-search" placeholder="Cerca esercizio (es. Samurai, Clock...)">
-      <div class="picker-list" id="pickerList"></div>
-    </div>
+    <div class="modal-header"><div id="pickerTitle" class="modal-title">Scegli esercizio</div><button id="pickerClose" class="modal-close" type="button" aria-label="Chiudi elenco">×</button></div>
+    <div class="picker-body"><input type="text" id="pickerSearch" class="picker-search" placeholder="Cerca esercizio (es. Samurai, Clock...)"><div class="picker-list" id="pickerList"></div></div>
   </div>
 </div>
 
 <div id="pasteListModal" class="modal-backdrop" aria-hidden="true">
   <div class="modal-dialog picker-dialog" role="dialog" aria-modal="true" aria-labelledby="pasteTitle">
-    <div class="modal-header">
-      <div id="pasteTitle" class="modal-title">Incolla lista esercizi</div>
-      <button id="pasteClose" class="modal-close" type="button" aria-label="Chiudi">×</button>
-    </div>
+    <div class="modal-header"><div id="pasteTitle" class="modal-title">Incolla lista esercizi</div><button id="pasteClose" class="modal-close" type="button" aria-label="Chiudi">×</button></div>
     <div class="picker-body">
       <div class="paste-hint">Un esercizio per riga. Puoi anche mescolare <strong>tempo</strong> e <strong>reps</strong> nella stessa scheda (es. <em>Rastapower Samurai 40s</em>, <em>Plank 1:00</em>, <em>5 Pull up</em>, <em>Push up x12</em>).</div>
       <textarea id="pasteTextarea" class="paste-textarea" placeholder="Esempio misto:&#10;Rastapower Samurai 40s&#10;5 Pull up&#10;Rastapower Clock 1:00&#10;Push up x10"></textarea>
@@ -647,8 +520,8 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 </div>
 
 <script>
-const FINISH_VIDEO_SRC = 'https://www.youtube.com/watch?v=RceOpxxPg4o';
-const $ = id => document.getElementById(id);
+const FINISH_VIDEO_SRC='https://www.youtube.com/watch?v=RceOpxxPg4o';
+const $=id=>document.getElementById(id);
 const warmupMin=$('warmupMin'),warmupSec=$('warmupSec'),workMin=$('workMin'),workSec=$('workSec'),
   workRepsInput=$('workRepsInput'),workTimeField=$('workTimeField'),workTimeLabel=$('workTimeLabel'),
   workRepsField=$('workRepsField'),restField=$('restField'),workModeSwitch=$('workModeSwitch'),
@@ -676,8 +549,8 @@ const warmupMin=$('warmupMin'),warmupSec=$('warmupSec'),workMin=$('workMin'),wor
 
 const allInputs=[warmupMin,warmupSec,workMin,workSec,workRepsInput,restMin,restSec,roundsInput,cyclesInput,cycleRestMin,cycleRestSec,cooldownMin,cooldownSec];
 const allGroups=[warmupGroup,workGroup,restGroup,cycleRestGroup,cooldownGroup];
-const RING_CIRC=628.3, COUNTDOWN_WORDS={3:'Tre',2:'Due',1:'Uno'};
-const PHASE_NET_MET={work:4.7,rest:1.8,warmup:2.5,cooldown:2.5};
+const RING_CIRC=628.3,COUNTDOWN_WORDS={3:'Tre',2:'Due',1:'Uno'},PHASE_NET_MET={work:4.7,rest:1.8,warmup:2.5,cooldown:2.5};
+const ROUND_KEYS=['roundNames','roundWorkSec','roundRestSec','roundModes','roundReps','roundVideos'];
 
 let state='idle',phase='work',globalWorkMode='time',currentRound=1,totalRounds=8,currentCycle=1,totalCycles=1,
   timeLeft=40,phaseDuration=40,phaseEndTime=0,phaseStartTime=0,elapsedWorkSec=0,workoutElapsedMs=0,
@@ -686,42 +559,25 @@ let state='idle',phase='work',globalWorkMode='time',currentRound=1,totalRounds=8
 
 const phaseLabel={prep:'Preparati',warmup:'Riscaldamento',work:'Lavoro',rest:'Recupero',cycleRest:'Pausa sessione',cooldown:'Defaticamento'};
 
-const CATALOG_EXERCISES=[
-  'Rastapower - Six Twelve','Rastapower - Ugly Rope','Rastapower - Powerslave','Rastapower - Berserker',
-  'Rastapower - Uppercut','Rastapower - 45','Rastapower Stamford Bridge Cocktail','Rastapower Knight Cocktail',
-  'Rastapower Swing and Rastaelasta','Plank and Rastapower','Rastapower Cocktail Fly Away','Rastapower - Nunchaku',
-  'Rastapower - Hammer Throw','Rastapower Elastic Trunk','Rasta Wildbag Conditioning','Rastapower - Lion',
-  'Rastapower Alan','Rastapower - Cross','Rastapower Wildbag','Rastapower Wildbag (Handle)',
-  'Rastapower Shin Conditioning','Rastapower Samurai Surprise','Rastapower Sakara','Rastapower Clock',
-  'Rastapower Jungle','Rastapower Silver Back','Rastapower Wildbag with Elasta','Rastapower Samurai Inverted',
-  'Rastapower Samurai','Rastapower Cocktail n°1','Rastapower Victory','Rastapower Hells Bells',
-  'Rastapower - Double Bells','Rasta Elasta Strengthening','Rastapower Judo Throwing','Rastapower - Triswitch',
-  'Rastapower - Conan','Rastapower - Thor','Rastapower - Fisherman','Rastapower - Baby',
-  'Rastapower - Baseball Fury','Rastapower - Wildbag Rocket','Rastapower - Swing','Rastapower - Eagle',
-  'Rastapower Around - Plus','Rastapower - Around','Rastapower - Tormentor','Rastapower - Dead Man Walking',
-  'Rastapower One Two','Rastapower Halo','Rastapower Tornado','Rastapower Bridge','Rastapower Launch',
-  'Rastapower Lumberjack','Rasta Attack','Rastapower Combo Centurion','Rasta Power Smash','Rasta Bell',
-  'Rastapower Rastapower'
-];
+const CATALOG_EXERCISES=['Rastapower - Six Twelve','Rastapower - Ugly Rope','Rastapower - Powerslave','Rastapower - Berserker','Rastapower - Uppercut','Rastapower - 45','Rastapower Stamford Bridge Cocktail','Rastapower Knight Cocktail','Rastapower Swing and Rastaelasta','Plank and Rastapower','Rastapower Cocktail Fly Away','Rastapower - Nunchaku','Rastapower - Hammer Throw','Rastapower Elastic Trunk','Rasta Wildbag Conditioning','Rastapower - Lion','Rastapower Alan','Rastapower - Cross','Rastapower Wildbag','Rastapower Wildbag (Handle)','Rastapower Shin Conditioning','Rastapower Samurai Surprise','Rastapower Sakara','Rastapower Clock','Rastapower Jungle','Rastapower Silver Back','Rastapower Wildbag with Elasta','Rastapower Samurai Inverted','Rastapower Samurai','Rastapower Cocktail n°1','Rastapower Victory','Rastapower Hells Bells','Rastapower - Double Bells','Rasta Elasta Strengthening','Rastapower Judo Throwing','Rastapower - Triswitch','Rastapower - Conan','Rastapower - Thor','Rastapower - Fisherman','Rastapower - Baby','Rastapower - Baseball Fury','Rastapower - Wildbag Rocket','Rastapower - Swing','Rastapower - Eagle','Rastapower Around - Plus','Rastapower - Around','Rastapower - Tormentor','Rastapower - Dead Man Walking','Rastapower One Two','Rastapower Halo','Rastapower Tornado','Rastapower Bridge','Rastapower Launch','Rastapower Lumberjack','Rasta Attack','Rastapower Combo Centurion','Rasta Power Smash','Rasta Bell','Rastapower Rastapower'];
 
 const STARTER_PRESETS=[
   {id:'p_starter_base',name:'RastaPower Base (8 es.)',warmupMin:'1',warmupSec:'0',workMin:'0',workSec:'40',restMin:'0',restSec:'20',rounds:'8',cycles:'1',cycleRestMin:'0',cycleRestSec:'0',cooldownMin:'1',cooldownSec:'0',roundNames:['Rastapower Rastapower','Rastapower Sakara','Rastapower Clock','Rastapower Samurai','Rastapower Halo','Rastapower Tornado','Rastapower Bridge','Rastapower Lumberjack'],roundWorkSec:[40,40,40,40,40,40,40,40],roundRestSec:[20,20,20,20,20,20,20,20]},
   {id:'p_starter_circuito4',name:'Circuito Completo (4 sessioni)',warmupMin:'5',warmupSec:'0',workMin:'0',workSec:'40',restMin:'0',restSec:'20',rounds:'8',cycles:'4',cycleRestMin:'2',cycleRestSec:'0',cooldownMin:'5',cooldownSec:'0',roundNames:['Rastapower Rastapower','Rastapower Wildbag','Rastapower - Fisherman','Rastapower - Baseball Fury','Rastapower Tornado','Rastapower - Double Bells','Rastapower - Triswitch','Rastapower - Dead Man Walking'],roundWorkSec:[40,40,40,40,40,40,40,40],roundRestSec:[20,20,20,20,20,20,20,20]}
 ];
 
-let prefs={color:'#e2141f,#b3080f',layout:'bar',sound:'bell',voice:true,prepSec:5,kcalEnabled:true,kcalSex:'f',kcalWeight:62,kcalHeight:165,kcalAge:38,kcalIntensity:1,lastPresetId:'',roundNames:['','','',''],roundWorkSec:[40,40,40,40],roundRestSec:[20,20,20,20],roundModes:['time','time','time','time'],roundReps:[10,10,10,10]};
+let prefs={color:'#e2141f,#b3080f',layout:'bar',sound:'bell',voice:true,prepSec:5,kcalEnabled:true,kcalSex:'f',kcalWeight:62,kcalHeight:165,kcalAge:38,kcalIntensity:1,lastPresetId:'',roundNames:['','','',''],roundWorkSec:[40,40,40,40],roundRestSec:[20,20,20,20],roundModes:['time','time','time','time'],roundReps:[10,10,10,10],roundVideos:['','','','']};
 try{
-  const s=localStorage.getItem('rastatimer-prefs');
-  if(s) prefs=Object.assign(prefs,JSON.parse(s));
-  if(typeof prefs.voice!=='boolean') prefs.voice=true;
-  if(typeof prefs.prepSec!=='number') prefs.prepSec=5;
-  if(typeof prefs.kcalEnabled!=='boolean') prefs.kcalEnabled=true;
-  if(prefs.kcalSex!=='m'&&prefs.kcalSex!=='f') prefs.kcalSex='f';
-  if(typeof prefs.kcalWeight!=='number'||isNaN(prefs.kcalWeight)) prefs.kcalWeight=62;
-  if(typeof prefs.kcalHeight!=='number'||isNaN(prefs.kcalHeight)) prefs.kcalHeight=165;
-  if(typeof prefs.kcalAge!=='number'||isNaN(prefs.kcalAge)) prefs.kcalAge=38;
-  if(typeof prefs.kcalIntensity!=='number'||isNaN(prefs.kcalIntensity)) prefs.kcalIntensity=1;
-  ['roundNames','roundWorkSec','roundRestSec','roundModes','roundReps'].forEach(k=>{if(!Array.isArray(prefs[k]))prefs[k]=[]});
+  const s=localStorage.getItem('rastatimer-prefs');if(s)prefs=Object.assign(prefs,JSON.parse(s));
+  if(typeof prefs.voice!=='boolean')prefs.voice=true;
+  if(typeof prefs.prepSec!=='number')prefs.prepSec=5;
+  if(typeof prefs.kcalEnabled!=='boolean')prefs.kcalEnabled=true;
+  if(prefs.kcalSex!=='m'&&prefs.kcalSex!=='f')prefs.kcalSex='f';
+  if(typeof prefs.kcalWeight!=='number'||isNaN(prefs.kcalWeight))prefs.kcalWeight=62;
+  if(typeof prefs.kcalHeight!=='number'||isNaN(prefs.kcalHeight))prefs.kcalHeight=165;
+  if(typeof prefs.kcalAge!=='number'||isNaN(prefs.kcalAge))prefs.kcalAge=38;
+  if(typeof prefs.kcalIntensity!=='number'||isNaN(prefs.kcalIntensity))prefs.kcalIntensity=1;
+  ROUND_KEYS.forEach(k=>{if(!Array.isArray(prefs[k]))prefs[k]=[]});
 }catch(e){}
 
 function savePrefs(){try{localStorage.setItem('rastatimer-prefs',JSON.stringify(prefs))}catch(e){}}
@@ -740,146 +596,73 @@ function applyKcalProfile(){
 
 function computeBmrPerMin(){
   const w=Math.max(35,Math.min(200,prefs.kcalWeight||62)),h=Math.max(120,Math.min(230,prefs.kcalHeight||165)),a=Math.max(14,Math.min(99,prefs.kcalAge||38));
-  const bmr=prefs.kcalSex==='m'?(10*w+6.25*h-5*a+5):(10*w+6.25*h-5*a-161);
-  return Math.max(.6,bmr/1440);
+  return Math.max(.6,(prefs.kcalSex==='m'?(10*w+6.25*h-5*a+5):(10*w+6.25*h-5*a-161))/1440);
 }
 function computePlannedPhaseSeconds(){
-  const count=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),cyc=Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1));
-  let workSec=0,restSec=0;
-  for(let i=0;i<count;i++){workSec+=roundWorkDuration(i);if(i<count-1)restSec+=roundRestDuration(i)}
-  return {warmup:getDuration(warmupMin,warmupSec),cooldown:getDuration(cooldownMin,cooldownSec),work:workSec*cyc,rest:restSec*cyc+(cyc>1?getEffectiveCycleRest(count)*(cyc-1):0)};
+  const c=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),y=Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1));
+  let ws=0,rs=0;for(let i=0;i<c;i++){ws+=roundWorkDuration(i);if(i<c-1)rs+=roundRestDuration(i)}
+  return {warmup:getDuration(warmupMin,warmupSec),cooldown:getDuration(cooldownMin,cooldownSec),work:ws*y,rest:rs*y+(y>1?getEffectiveCycleRest(c)*(y-1):0)};
 }
 function estimateCaloriesFromSec(p){
-  const bmr=computeBmrPerMin(),m=prefs.kcalIntensity||1,totMin=(p.warmup+p.work+p.rest+p.cooldown)/60;
+  const bmr=computeBmrPerMin(),m=prefs.kcalIntensity||1,tm=(p.warmup+p.work+p.rest+p.cooldown)/60;
   const active=((p.work/60)*PHASE_NET_MET.work+(p.rest/60)*PHASE_NET_MET.rest+(p.warmup/60)*PHASE_NET_MET.warmup+(p.cooldown/60)*PHASE_NET_MET.cooldown)*bmr*m;
-  return {active:Math.round(active),total:Math.round(active+totMin*bmr)};
+  return {active:Math.round(active),total:Math.round(active+tm*bmr)};
 }
 function flushCurrentPhaseMs(){
-  if(state!=='running')return;
-  const d=Math.max(0,Date.now()-runSegmentStartMs);
-  runSegmentStartMs=Date.now();
-  if(phase==='work')actualPhaseMs.work+=d;
-  else if(phase==='rest'||phase==='cycleRest')actualPhaseMs.rest+=d;
-  else if(phase==='warmup'||phase==='prep')actualPhaseMs.warmup+=d;
-  else if(phase==='cooldown')actualPhaseMs.cooldown+=d;
+  if(state!=='running')return;const d=Math.max(0,Date.now()-runSegmentStartMs);runSegmentStartMs=Date.now();
+  if(phase==='work')actualPhaseMs.work+=d;else if(phase==='rest'||phase==='cycleRest')actualPhaseMs.rest+=d;
+  else if(phase==='warmup'||phase==='prep')actualPhaseMs.warmup+=d;else if(phase==='cooldown')actualPhaseMs.cooldown+=d;
 }
 
-const EXERCISE_VIDEO_URLS={
-  'Rastapower - Six Twelve':'https://www.youtube.com/watch?v=mthyHGG10Bc',
-  'Rastapower - Ugly Rope':'https://www.youtube.com/watch?v=jf2kdWUoKNI',
-  'Rastapower - Powerslave':'https://www.youtube.com/watch?v=Ox4ydoxw6ZQ',
-  'Rastapower - Berserker':'https://www.youtube.com/watch?v=mqTNqhkPzhY',
-  'Rastapower - Uppercut':'https://www.youtube.com/watch?v=4JHMm_neL-E',
-  'Rastapower - 45':'https://www.youtube.com/watch?v=kKBsIkSMseY',
-  'Rastapower - Forty Five':'https://www.youtube.com/watch?v=kKBsIkSMseY',
-  'Rastapower Stamford Bridge Cocktail':'https://www.youtube.com/watch?v=wDwa9OtjTd4',
-  'Rastapower Knight Cocktail':'https://www.youtube.com/watch?v=kbPtfCq50_s',
-  'Rastapower Swing and Rastaelasta':'https://www.youtube.com/watch?v=3LI5GkUPYiY',
-  'Plank and Rastapower':'https://www.youtube.com/watch?v=Zv7PZWkyxPI',
-  'Rastapower Cocktail Fly Away':'https://www.youtube.com/watch?v=XIbJvrPQXoM',
-  'Rastapower - Nunchaku':'https://www.youtube.com/watch?v=hLjr5TOeqAE',
-  'Rastapower - Hammer Throw':'https://www.youtube.com/watch?v=V5TEyCZln4A',
-  'Rastapower Elastic Trunk':'https://www.youtube.com/watch?v=7zoiTSWZMl0',
-  'Rasta Wildbag Conditioning':'https://www.youtube.com/watch?v=Xu4r9YEl_yI',
-  'Rastapower - Lion':'https://www.youtube.com/watch?v=9RHTFJaPFkk',
-  'Rastapower Alan':'https://www.youtube.com/watch?v=tk6VoRHaxuU',
-  'Rastapower - Cross':'https://www.youtube.com/watch?v=YCDF9j44Q-E',
-  'Rastapower Wildbag':'https://www.youtube.com/watch?v=ZKM4fFJA-eo',
-  'Rastapower Wildbag (Handle)':'https://www.youtube.com/watch?v=VnmLzxqNDWo',
-  'Rastapower Shin Conditioning':'https://www.youtube.com/watch?v=fm8Af99eWEM',
-  'Rastapower Samurai Surprise':'https://www.youtube.com/watch?v=RwVZV4gbumY',
-  'Rastapower Sakara':'https://www.youtube.com/watch?v=OVv35IPXEKc',
-  'Sakara Rasta Power':'https://www.youtube.com/watch?v=ZKM4fFJA-eo',
-  'Rastapower Clock':'https://www.youtube.com/watch?v=aWcIP_dvwu4',
-  'Rastapower Jungle':'https://www.youtube.com/watch?v=Bm_fZvQ3Mj8',
-  'Rastapower Silver Back':'https://www.youtube.com/watch?v=d0IB-Glweww',
-  'Rastapower Wildbag with Elasta':'https://www.youtube.com/watch?v=WjDEdRmjzFI',
-  'Rastapower Wildbag training with Elasta':'https://www.youtube.com/watch?v=AZ_S7nNkIfA',
-  'Rastapower WildBag + Rasta Elastic':'https://www.youtube.com/watch?v=6HpaD4senV0',
-  'Rastapower Samurai Inverted':'https://www.youtube.com/watch?v=mELHd0BegXM',
-  'Rastapower Samurai':'https://www.youtube.com/watch?v=KugabVIPkK4',
-  'Rastapower Cocktail n°1':'https://www.youtube.com/watch?v=QuZlSgGyAX4',
-  'Rastapower Victory':'https://www.youtube.com/watch?v=-rTbYJPQnzI',
-  'Rastapower Hells Bells':'https://www.youtube.com/watch?v=bOYyn1CjJxI',
-  'Rastapower - Double Bells':'https://www.youtube.com/watch?v=ZPzfGjBFZAs',
-  'Rasta Elasta Strengthening':'https://www.youtube.com/watch?v=8hSApsIojcw',
-  'Rastapower Judo Throwing':'https://www.youtube.com/watch?v=_2kR58lrj-k',
-  'Judo training with Rastapower':'https://www.youtube.com/watch?v=XkIJYlChjcE',
-  'Rastapower - Triswitch':'https://www.youtube.com/watch?v=_X0rqIKFarU',
-  'Rastapower - Conan':'https://www.youtube.com/watch?v=Bt2xXyv9Tb0',
-  'Rastapower - Thor':'https://www.youtube.com/watch?v=abvh7t0VtH0',
-  'Rastapower - Fisherman':'https://www.youtube.com/watch?v=bubEOm9KONE',
-  'Rastapower - Baby':'https://www.youtube.com/watch?v=Lk5iz9sEL7k',
-  'Rastapower - Baseball Fury':'https://www.youtube.com/watch?v=DwpPrXUiXxE',
-  'Rastapower - Wildbag Rocket':'https://www.youtube.com/watch?v=s4Fwpdn736I',
-  'Rastapower - Swing':'https://www.youtube.com/watch?v=zc2x9NQSfV8',
-  'Rastapower - Twist':'https://www.youtube.com/watch?v=zc2x9NQSfV8',
-  'Rastapower - Eagle':'https://www.youtube.com/watch?v=b91bp6TRpPI',
-  'Rastapower Around - Plus':'https://www.youtube.com/watch?v=CBhz3Q_asdA',
-  'Rastapower - Around':'https://www.youtube.com/watch?v=az-tmjA8Zdk',
-  'Rastapower - Tormentor':'https://www.youtube.com/watch?v=fp0pcpKwVZU',
-  'Rastapower - Dead Man Walking':'https://www.youtube.com/watch?v=ajeEnTIIQNo',
-  'Rastapower One Two':'https://www.youtube.com/watch?v=4tViHqOq0TM',
-  'Rastapower Halo':'https://www.youtube.com/watch?v=BBxoEmb1eZY',
-  'Rastapower Tornado':'https://www.youtube.com/watch?v=hMwJAtzd-Cg',
-  'Rasta Tornado':'https://www.youtube.com/watch?v=-hwJYnTxllU',
-  'Rastapower Bridge':'https://www.youtube.com/watch?v=V5ZaedRAFv0',
-  'Rastapower Launch':'https://www.youtube.com/watch?v=HbF-Pm6oMJg',
-  'Rastapower Lumberjack':'https://www.youtube.com/watch?v=STmp4w17fyo',
-  'Rasta Attack':'https://www.youtube.com/watch?v=dHqQgrG26Yg',
-  'Rastapower Combo Centurion':'https://www.youtube.com/watch?v=7R0ql2Z4Kq4',
-  'Rasta Power Smash':'https://www.youtube.com/watch?v=slFkTaTN3pw',
-  'Rasta Bell':'https://www.youtube.com/watch?v=78YpHU6KQvk',
-  'Rastapower Rastapower':'https://www.youtube.com/watch?v=cm31naYADhY',
-  'Rastapower Basic Exercise 1':'https://www.youtube.com/watch?v=cm31naYADhY'
-};
+const EXERCISE_VIDEO_URLS={'Rastapower - Six Twelve':'mthyHGG10Bc','Rastapower - Ugly Rope':'jf2kdWUoKNI','Rastapower - Powerslave':'Ox4ydoxw6ZQ','Rastapower - Berserker':'mqTNqhkPzhY','Rastapower - Uppercut':'4JHMm_neL-E','Rastapower - 45':'kKBsIkSMseY','Rastapower - Forty Five':'kKBsIkSMseY','Rastapower Stamford Bridge Cocktail':'wDwa9OtjTd4','Rastapower Knight Cocktail':'kbPtfCq50_s','Rastapower Swing and Rastaelasta':'3LI5GkUPYiY','Plank and Rastapower':'Zv7PZWkyxPI','Rastapower Cocktail Fly Away':'XIbJvrPQXoM','Rastapower - Nunchaku':'hLjr5TOeqAE','Rastapower - Hammer Throw':'V5TEyCZln4A','Rastapower Elastic Trunk':'7zoiTSWZMl0','Rasta Wildbag Conditioning':'Xu4r9YEl_yI','Rastapower - Lion':'9RHTFJaPFkk','Rastapower Alan':'tk6VoRHaxuU','Rastapower - Cross':'YCDF9j44Q-E','Rastapower Wildbag':'ZKM4fFJA-eo','Rastapower Wildbag (Handle)':'VnmLzxqNDWo','Rastapower Shin Conditioning':'fm8Af99eWEM','Rastapower Samurai Surprise':'RwVZV4gbumY','Rastapower Sakara':'OVv35IPXEKc','Sakara Rasta Power':'ZKM4fFJA-eo','Rastapower Clock':'aWcIP_dvwu4','Rastapower Jungle':'Bm_fZvQ3Mj8','Rastapower Silver Back':'d0IB-Glweww','Rastapower Wildbag with Elasta':'WjDEdRmjzFI','Rastapower Wildbag training with Elasta':'AZ_S7nNkIfA','Rastapower WildBag + Rasta Elastic':'6HpaD4senV0','Rastapower Samurai Inverted':'mELHd0BegXM','Rastapower Samurai':'KugabVIPkK4','Rastapower Cocktail n°1':'QuZlSgGyAX4','Rastapower Victory':'-rTbYJPQnzI','Rastapower Hells Bells':'bOYyn1CjJxI','Rastapower - Double Bells':'ZPzfGjBFZAs','Rasta Elasta Strengthening':'8hSApsIojcw','Rastapower Judo Throwing':'_2kR58lrj-k','Judo training with Rastapower':'XkIJYlChjcE','Rastapower - Triswitch':'_X0rqIKFarU','Rastapower - Conan':'Bt2xXyv9Tb0','Rastapower - Thor':'abvh7t0VtH0','Rastapower - Fisherman':'bubEOm9KONE','Rastapower - Baby':'Lk5iz9sEL7k','Rastapower - Baseball Fury':'DwpPrXUiXxE','Rastapower - Wildbag Rocket':'s4Fwpdn736I','Rastapower - Swing':'zc2x9NQSfV8','Rastapower - Twist':'zc2x9NQSfV8','Rastapower - Eagle':'b91bp6TRpPI','Rastapower Around - Plus':'CBhz3Q_asdA','Rastapower - Around':'az-tmjA8Zdk','Rastapower - Tormentor':'fp0pcpKwVZU','Rastapower - Dead Man Walking':'ajeEnTIIQNo','Rastapower One Two':'4tViHqOq0TM','Rastapower Halo':'BBxoEmb1eZY','Rastapower Tornado':'hMwJAtzd-Cg','Rasta Tornado':'-hwJYnTxllU','Rastapower Bridge':'V5ZaedRAFv0','Rastapower Launch':'HbF-Pm6oMJg','Rastapower Lumberjack':'STmp4w17fyo','Rasta Attack':'dHqQgrG26Yg','Rastapower Combo Centurion':'7R0ql2Z4Kq4','Rasta Power Smash':'slFkTaTN3pw','Rasta Bell':'78YpHU6KQvk','Rastapower Rastapower':'cm31naYADhY','Rastapower Basic Exercise 1':'cm31naYADhY'};
 const VIDEO_URL_BY_LOWER={};
-Object.keys(EXERCISE_VIDEO_URLS).forEach(k=>{VIDEO_URL_BY_LOWER[k.toLowerCase()]=EXERCISE_VIDEO_URLS[k]});
+Object.keys(EXERCISE_VIDEO_URLS).forEach(k=>{VIDEO_URL_BY_LOWER[k.toLowerCase()]='https://www.youtube.com/watch?v='+EXERCISE_VIDEO_URLS[k]});
 const getExerciseVideoUrl=n=>VIDEO_URL_BY_LOWER[(n||'').trim().toLowerCase()]||'';
 
-const builderModal=$('builderModal'),builderClose=$('builderClose'),builderName=$('builderName'),
-  builderModeSwitch=$('builderModeSwitch'),builderWorkTimeField=$('builderWorkTimeField'),
-  builderWorkRepsField=$('builderWorkRepsField'),builderWorkReps=$('builderWorkReps'),
-  builderWorkMin=$('builderWorkMin'),builderWorkSec=$('builderWorkSec'),builderRestMin=$('builderRestMin'),
-  builderRestSec=$('builderRestSec'),builderCycles=$('builderCycles'),builderCycleRestField=$('builderCycleRestField'),
-  builderCycleRestMin=$('builderCycleRestMin'),builderCycleRestSec=$('builderCycleRestSec'),
-  builderWarmupMin=$('builderWarmupMin'),builderWarmupSec=$('builderWarmupSec'),
-  builderCooldownMin=$('builderCooldownMin'),builderCooldownSec=$('builderCooldownSec'),
-  builderSelectedCount=$('builderSelectedCount'),builderSelectedList=$('builderSelectedList'),
-  builderPasteBtn=$('builderPasteBtn'),builderCustomInput=$('builderCustomInput'),
-  builderAddCustomBtn=$('builderAddCustomBtn'),builderSearch=$('builderSearch'),
-  builderCatalogList=$('builderCatalogList'),builderError=$('builderError'),
-  builderDownloadCopy=$('builderDownloadCopy'),builderSaveBtn=$('builderSaveBtn'),
-  catalogModal=$('catalogModal'),catalogSearch=$('catalogSearch'),catalogList=$('catalogList'),
-  catalogStatus=$('catalogStatus'),catalogClose=$('catalogClose'),
-  roundVideoModal=$('roundVideoModal'),roundVideoDialog=$('roundVideoDialog'),roundVideoWrap=$('roundVideoWrap'),
-  roundVideoFrame=$('roundVideoFrame'),roundVideoPlayer=$('roundVideoPlayer'),
-  roundVideoPlayOverlay=$('roundVideoPlayOverlay'),roundVideoTitle=$('roundVideoTitle'),
-  roundVideoClose=$('roundVideoClose'),roundVideoResume=$('roundVideoResume'),
-  exercisePickerModal=$('exercisePickerModal'),pickerSearch=$('pickerSearch'),
-  pickerList=$('pickerList'),pickerClose=$('pickerClose'),
-  pasteListModal=$('pasteListModal'),pasteTextarea=$('pasteTextarea'),
+function normalizeVideoUrl(raw){
+  const s=(raw||'').trim();if(!s)return '';
+  if(/^[a-z][a-z0-9+.-]*:/i.test(s)&&!/^https?:/i.test(s))return '';
+  try{const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s);return(u.protocol==='http:'||u.protocol==='https:')?u.href:''}catch(e){return ''}
+}
+const isDirectVideoUrl=u=>/\.(mp4|webm|mov|m4v|ogg)(\?|#|$)/i.test(u||'');
+function getRoundVideoUrl(i,name){const c=(i>=0&&prefs.roundVideos&&prefs.roundVideos[i])?normalizeVideoUrl(prefs.roundVideos[i]):'';return c||getExerciseVideoUrl(name)}
+
+const builderModal=$('builderModal'),builderClose=$('builderClose'),builderName=$('builderName'),builderModeSwitch=$('builderModeSwitch'),
+  builderWorkTimeField=$('builderWorkTimeField'),builderWorkRepsField=$('builderWorkRepsField'),builderWorkReps=$('builderWorkReps'),
+  builderWorkMin=$('builderWorkMin'),builderWorkSec=$('builderWorkSec'),builderRestMin=$('builderRestMin'),builderRestSec=$('builderRestSec'),
+  builderCycles=$('builderCycles'),builderCycleRestField=$('builderCycleRestField'),builderCycleRestMin=$('builderCycleRestMin'),
+  builderCycleRestSec=$('builderCycleRestSec'),builderWarmupMin=$('builderWarmupMin'),builderWarmupSec=$('builderWarmupSec'),
+  builderCooldownMin=$('builderCooldownMin'),builderCooldownSec=$('builderCooldownSec'),builderSelectedCount=$('builderSelectedCount'),
+  builderSelectedList=$('builderSelectedList'),builderPasteBtn=$('builderPasteBtn'),builderCustomInput=$('builderCustomInput'),
+  builderAddCustomBtn=$('builderAddCustomBtn'),builderSearch=$('builderSearch'),builderCatalogList=$('builderCatalogList'),
+  builderError=$('builderError'),builderDownloadCopy=$('builderDownloadCopy'),builderSaveBtn=$('builderSaveBtn'),
+  catalogModal=$('catalogModal'),catalogSearch=$('catalogSearch'),catalogList=$('catalogList'),catalogStatus=$('catalogStatus'),
+  catalogClose=$('catalogClose'),roundVideoModal=$('roundVideoModal'),roundVideoDialog=$('roundVideoDialog'),
+  roundVideoWrap=$('roundVideoWrap'),roundVideoFrame=$('roundVideoFrame'),roundVideoPlayer=$('roundVideoPlayer'),
+  roundVideoPlayOverlay=$('roundVideoPlayOverlay'),roundVideoTitle=$('roundVideoTitle'),roundVideoClose=$('roundVideoClose'),
+  roundVideoResume=$('roundVideoResume'),exercisePickerModal=$('exercisePickerModal'),pickerSearch=$('pickerSearch'),
+  pickerList=$('pickerList'),pickerClose=$('pickerClose'),pasteListModal=$('pasteListModal'),pasteTextarea=$('pasteTextarea'),
   pasteApplyBtn=$('pasteApplyBtn'),pasteClose=$('pasteClose');
 
-function syncBodyOverflow(){
-  document.body.style.overflow=[roundVideoModal,builderModal,catalogModal,exercisePickerModal,pasteListModal].some(m=>m.classList.contains('open'))?'hidden':'';
-}
+function syncBodyOverflow(){document.body.style.overflow=[roundVideoModal,builderModal,catalogModal,exercisePickerModal,pasteListModal].some(m=>m.classList.contains('open'))?'hidden':''}
 function youtubeEmbedUrl(url){
   try{
-    const u=new URL(url);let id=u.searchParams.get('v')||'';
-    if(!id&&u.hostname==='youtu.be')id=u.pathname.replace(/^\//,'');
-    if(!id&&u.pathname.startsWith('/shorts/'))id=u.pathname.split('/')[2]||'';
+    const u=new URL(url),host=u.hostname.replace(/^www\./,'');let id='';
+    if(host==='youtu.be')id=u.pathname.replace(/^\//,'').split('/')[0]||'';
+    else if(host.endsWith('youtube.com')||host.endsWith('youtube-nocookie.com')){id=u.searchParams.get('v')||'';if(!id&&/^\/(shorts|embed|live)\//.test(u.pathname))id=u.pathname.split('/')[2]||''}
     return id?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1':'';
   }catch(e){return ''}
 }
-function openExerciseVideo(name){
-  const embed=youtubeEmbedUrl(getExerciseVideoUrl(name));if(!embed)return;
+function openExerciseVideo(name,explicitUrl){
+  const rawUrl=normalizeVideoUrl(explicitUrl)||getExerciseVideoUrl(name);if(!rawUrl)return;
+  const embed=youtubeEmbedUrl(rawUrl),direct=isDirectVideoUrl(rawUrl);
+  if(!embed&&!direct){if(state==='running')pause();window.open(rawUrl,'_blank','noopener,noreferrer');return}
   if(state==='running'){pause();pausedByVideo=true}else pausedByVideo=false;
   roundVideoDialog.classList.remove('vertical-video');roundVideoWrap.classList.remove('vertical');
-  roundVideoPlayer.pause();roundVideoPlayer.removeAttribute('src');roundVideoPlayer.style.display='none';
-  roundVideoPlayOverlay.style.display='none';roundVideoFrame.style.display='block';
-  roundVideoResume.style.display=pausedByVideo?'inline-block':'none';
-  roundVideoTitle.textContent=name||'Video esercizio';roundVideoFrame.src=embed;
+  roundVideoPlayOverlay.style.display='none';roundVideoResume.style.display=pausedByVideo?'inline-block':'none';
+  roundVideoTitle.textContent=name||'Video esercizio';
+  if(embed){roundVideoPlayer.pause();roundVideoPlayer.removeAttribute('src');roundVideoPlayer.style.display='none';roundVideoFrame.style.display='block';roundVideoFrame.src=embed}
+  else{roundVideoFrame.src='';roundVideoFrame.style.display='none';roundVideoPlayer.style.display='block';roundVideoPlayer.src=rawUrl;roundVideoPlayer.currentTime=0;const p=roundVideoPlayer.play();if(p&&typeof p.catch==='function')p.catch(()=>{roundVideoPlayOverlay.style.display='flex'})}
   roundVideoModal.classList.add('open');roundVideoModal.setAttribute('aria-hidden','false');syncBodyOverflow();
 }
 function openFinishVideo(){
@@ -905,8 +688,7 @@ roundVideoResume.addEventListener('click',()=>closeExerciseVideo(true));
 roundVideoModal.addEventListener('click',e=>{if(e.target===roundVideoModal)closeExerciseVideo(false)});
 
 function detectModeFromModes(modes,count){
-  if(!count||count<=0)return 'time';
-  let t=false,r=false;
+  if(!count||count<=0)return 'time';let t=false,r=false;
   for(let i=0;i<count;i++){if(modes[i]==='reps')r=true;else t=true;if(t&&r)return 'mixed'}
   return r?'reps':'time';
 }
@@ -930,12 +712,9 @@ function setBuilderWorkMode(mode){
   builderWorkTimeField.style.display=builderWorkMode!=='reps'?'block':'none';
   builderWorkRepsField.style.display=builderWorkMode!=='time'?'block':'none';
 }
-function syncBuilderModeIndicator(){
-  if(builderItems.length>0)setBuilderWorkMode(detectModeFromModes(builderItems.map(it=>it.mode),builderItems.length));
-}
+function syncBuilderModeIndicator(){if(builderItems.length>0)setBuilderWorkMode(detectModeFromModes(builderItems.map(it=>it.mode),builderItems.length))}
 builderModeSwitch.addEventListener('click',e=>{
-  const b=e.target.closest('.mode-switch-btn');if(!b)return;
-  const nm=b.dataset.mode;setBuilderWorkMode(nm);
+  const b=e.target.closest('.mode-switch-btn');if(!b)return;const nm=b.dataset.mode;setBuilderWorkMode(nm);
   if(nm==='mixed'){renderBuilderSelected();return}
   const dr=Math.max(1,Math.min(999,parseInt(builderWorkReps.value)||10)),ds=getDuration(builderWorkMin,builderWorkSec)||40;
   builderItems.forEach(it=>{it.mode=nm;if(nm==='reps'&&!it.reps)it.reps=dr;if(nm==='time'&&!it.sec)it.sec=ds});
@@ -956,20 +735,27 @@ function renderBuilderSelected(){
     const title=document.createElement('span');title.className='builder-selected-name';title.textContent=item.name;title.title=item.name;
     main.append(idx,title);
     const ctrls=document.createElement('div');ctrls.className='builder-selected-controls';
+    const bUrlRow=document.createElement('div');bUrlRow.className='round-video-url-row'+(item._urlOpen?' open':'');
+    const bUrlInp=document.createElement('input');bUrlInp.type='url';bUrlInp.placeholder='Link video personalizzato (YouTube, .mp4, Instagram...)';bUrlInp.value=item.video||'';
+    const bUrlClr=document.createElement('button');bUrlClr.type='button';bUrlClr.className='mini-icon-btn del';bUrlClr.textContent='✕';bUrlClr.title='Rimuovi link';
+    const bLink=document.createElement('button');bLink.type='button';bLink.className='mini-icon-btn'+(normalizeVideoUrl(item.video)?' video-set':'');bLink.textContent='🔗';bLink.title='URL video personalizzato';
+    bLink.addEventListener('click',()=>{item._urlOpen=!item._urlOpen;bUrlRow.classList.toggle('open',item._urlOpen);if(item._urlOpen)bUrlInp.focus()});
+    bUrlInp.addEventListener('input',()=>{item.video=bUrlInp.value.trim();bLink.classList.toggle('video-set',!!normalizeVideoUrl(item.video))});
+    bUrlClr.addEventListener('click',()=>{bUrlInp.value='';item.video='';bLink.classList.remove('video-set')});
+    bUrlRow.append(bUrlInp,bUrlClr);
     const isReps=item.mode==='reps';
-    const modeBtn=document.createElement('button');modeBtn.type='button';modeBtn.className='mini-icon-btn'+(isReps?' mode-reps':'');modeBtn.textContent=isReps?'🔁':'⏱️';
-    modeBtn.title=isReps?'Modalità Reps (tocca per cambiare a Tempo)':'Modalità Tempo (tocca per cambiare a Reps)';
-    modeBtn.addEventListener('click',()=>{item.mode=isReps?'time':'reps';if(item.mode==='reps'&&!item.reps)item.reps=dr;if(item.mode==='time'&&!item.sec)item.sec=ds;syncBuilderModeIndicator();renderBuilderSelected()});
-    ctrls.appendChild(modeBtn);
-    const valInput=document.createElement('input');valInput.type='number';valInput.className='builder-val-pill';
-    if(isReps){valInput.min='1';valInput.max='999';valInput.value=item.reps||dr;valInput.title='Ripetizioni';valInput.addEventListener('input',()=>{item.reps=Math.max(1,Math.min(999,parseInt(valInput.value)||1))})}
-    else{valInput.min='1';valInput.max='5999';valInput.value=item.sec||ds;valInput.title='Durata in secondi';valInput.addEventListener('input',()=>{item.sec=Math.max(1,Math.min(5999,parseInt(valInput.value)||1))})}
+    const mb=document.createElement('button');mb.type='button';mb.className='mini-icon-btn'+(isReps?' mode-reps':'');mb.textContent=isReps?'🔁':'⏱️';
+    mb.title=isReps?'Modalità Reps (tocca per cambiare a Tempo)':'Modalità Tempo (tocca per cambiare a Reps)';
+    mb.addEventListener('click',()=>{item.mode=isReps?'time':'reps';if(item.mode==='reps'&&!item.reps)item.reps=dr;if(item.mode==='time'&&!item.sec)item.sec=ds;syncBuilderModeIndicator();renderBuilderSelected()});
+    ctrls.append(bLink,mb);
+    const vi=document.createElement('input');vi.type='number';vi.className='builder-val-pill';
+    if(isReps){vi.min='1';vi.max='999';vi.value=item.reps||dr;vi.title='Ripetizioni';vi.addEventListener('input',()=>{item.reps=Math.max(1,Math.min(999,parseInt(vi.value)||1))})}
+    else{vi.min='1';vi.max='5999';vi.value=item.sec||ds;vi.title='Durata in secondi';vi.addEventListener('input',()=>{item.sec=Math.max(1,Math.min(5999,parseInt(vi.value)||1))})}
     const unit=document.createElement('span');unit.className='builder-val-unit';unit.textContent=isReps?'reps':'sec';
-    ctrls.append(valInput,unit);
     const up=document.createElement('button');up.type='button';up.className='mini-icon-btn';up.textContent='↑';up.disabled=i===0;up.addEventListener('click',()=>{[builderItems[i],builderItems[i-1]]=[builderItems[i-1],builderItems[i]];renderBuilderSelected()});
-    const down=document.createElement('button');down.type='button';down.className='mini-icon-btn';down.textContent='↓';down.disabled=i===builderItems.length-1;down.addEventListener('click',()=>{[builderItems[i],builderItems[i+1]]=[builderItems[i+1],builderItems[i]];renderBuilderSelected()});
-    const del=document.createElement('button');del.type='button';del.className='mini-icon-btn del';del.textContent='✕';del.addEventListener('click',()=>{builderItems.splice(i,1);syncBuilderModeIndicator();renderBuilderSelected()});
-    ctrls.append(up,down,del);row.append(main,ctrls);builderSelectedList.appendChild(row);
+    const dn=document.createElement('button');dn.type='button';dn.className='mini-icon-btn';dn.textContent='↓';dn.disabled=i===builderItems.length-1;dn.addEventListener('click',()=>{[builderItems[i],builderItems[i+1]]=[builderItems[i+1],builderItems[i]];renderBuilderSelected()});
+    const dl=document.createElement('button');dl.type='button';dl.className='mini-icon-btn del';dl.textContent='✕';dl.addEventListener('click',()=>{builderItems.splice(i,1);syncBuilderModeIndicator();renderBuilderSelected()});
+    ctrls.append(vi,unit,up,dn,dl);row.append(main,ctrls,bUrlRow);builderSelectedList.appendChild(row);
   });
 }
 
@@ -985,10 +771,8 @@ function renderBuilderCatalog(filter){
     const add=document.createElement('button');add.type='button';add.className='catalog-add-btn';add.textContent='+';add.title='Aggiungi alla scheda';
     add.addEventListener('click',()=>{
       if(builderItems.length>=100)return;
-      const dr=Math.max(1,Math.min(999,parseInt(builderWorkReps.value)||10)),ds=getDuration(builderWorkMin,builderWorkSec)||40;
-      builderItems.push({name,mode:builderWorkMode==='reps'?'reps':'time',reps:dr,sec:ds});
-      builderError.textContent='';renderBuilderSelected();add.textContent='✓';add.classList.add('added');
-      setTimeout(()=>{add.textContent='+';add.classList.remove('added')},700);
+      builderItems.push({name,mode:builderWorkMode==='reps'?'reps':'time',reps:Math.max(1,Math.min(999,parseInt(builderWorkReps.value)||10)),sec:getDuration(builderWorkMin,builderWorkSec)||40,video:''});
+      builderError.textContent='';renderBuilderSelected();add.textContent='✓';add.classList.add('added');setTimeout(()=>{add.textContent='+';add.classList.remove('added')},700);
     });
     actions.appendChild(add);row.append(title,actions);builderCatalogList.appendChild(row);
   });
@@ -1013,19 +797,17 @@ builderSearch.addEventListener('input',()=>renderBuilderCatalog(builderSearch.va
 function addCustomExerciseInBuilder(){
   const p=parseExerciseLine(builderCustomInput.value);if(!p||builderItems.length>=100)return;
   const dr=Math.max(1,Math.min(999,parseInt(builderWorkReps.value)||10)),ds=getDuration(builderWorkMin,builderWorkSec)||40;
-  builderItems.push({name:p.name,mode:p.mode||(builderWorkMode==='reps'?'reps':'time'),reps:p.reps||dr,sec:p.sec||ds});
+  builderItems.push({name:p.name,mode:p.mode||(builderWorkMode==='reps'?'reps':'time'),reps:p.reps||dr,sec:p.sec||ds,video:''});
   syncBuilderModeIndicator();builderCustomInput.value='';builderError.textContent='';renderBuilderSelected();
 }
 builderAddCustomBtn.addEventListener('click',addCustomExerciseInBuilder);
 builderCustomInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomExerciseInBuilder()}});
 builderPasteBtn.addEventListener('click',()=>{
-  pasteTarget='builder';
-  pasteTextarea.value=builderItems.map(it=>it.mode==='reps'?(it.reps||10)+' '+it.name:(it.sec?it.name+' '+it.sec+'s':it.name)).join('\n');
+  pasteTarget='builder';pasteTextarea.value=builderItems.map(it=>it.mode==='reps'?(it.reps||10)+' '+it.name:(it.sec?it.name+' '+it.sec+'s':it.name)).join('\n');
   pasteListModal.classList.add('open');pasteListModal.setAttribute('aria-hidden','false');syncBodyOverflow();
 });
 builderSaveBtn.addEventListener('click',()=>{
-  const name=builderName.value.trim();
-  if(!name){builderError.textContent='Scrivi un nome per la tua scheda.';builderName.focus();return}
+  const name=builderName.value.trim();if(!name){builderError.textContent='Scrivi un nome per la tua scheda.';builderName.focus();return}
   if(!builderItems.length){builderError.textContent='Aggiungi almeno un esercizio dalla lista o scrivine uno.';return}
   const hasAnyReps=builderItems.some(it=>it.mode==='reps'),workTotal=getDuration(builderWorkMin,builderWorkSec);
   const totTimed=builderItems.reduce((s,it)=>s+(it.mode==='reps'?0:Math.max(0,it.sec||workTotal)),0);
@@ -1033,7 +815,7 @@ builderSaveBtn.addEventListener('click',()=>{
     builderError.textContent='Imposta un tempo di lavoro maggiore di 0:00.';builderWorkSec.focus();return;
   }
   const restTotal=getDuration(builderRestMin,builderRestSec),cyc=Math.max(1,Math.min(20,parseInt(builderCycles.value)||1)),id='p_'+Date.now();
-  const np={id,name,warmupMin:String(clampMin(builderWarmupMin.value)),warmupSec:String(clampSec(builderWarmupSec.value)),workMin:String(clampMin(builderWorkMin.value)),workSec:String(clampSec(builderWorkSec.value)),restMin:String(clampMin(builderRestMin.value)),restSec:String(clampSec(builderRestSec.value)),rounds:String(builderItems.length),cycles:String(cyc),cycleRestMin:cyc>1?String(clampMin(builderCycleRestMin.value)):'0',cycleRestSec:cyc>1?String(clampSec(builderCycleRestSec.value)):'0',cooldownMin:String(clampMin(builderCooldownMin.value)),cooldownSec:String(clampSec(builderCooldownSec.value)),roundNames:builderItems.map(it=>it.name),roundModes:builderItems.map(it=>it.mode==='reps'?'reps':'time'),roundReps:builderItems.map(it=>Math.max(1,parseInt(it.reps)||10)),roundWorkSec:builderItems.map(it=>it.mode==='reps'?0:Math.max(1,parseInt(it.sec)||workTotal||40)),roundRestSec:Array(builderItems.length).fill(restTotal)};
+  const np={id,name,warmupMin:String(clampMin(builderWarmupMin.value)),warmupSec:String(clampSec(builderWarmupSec.value)),workMin:String(clampMin(builderWorkMin.value)),workSec:String(clampSec(builderWorkSec.value)),restMin:String(clampMin(builderRestMin.value)),restSec:String(clampSec(builderRestSec.value)),rounds:String(builderItems.length),cycles:String(cyc),cycleRestMin:cyc>1?String(clampMin(builderCycleRestMin.value)):'0',cycleRestSec:cyc>1?String(clampSec(builderCycleRestSec.value)):'0',cooldownMin:String(clampMin(builderCooldownMin.value)),cooldownSec:String(clampSec(builderCooldownSec.value)),roundNames:builderItems.map(it=>it.name),roundModes:builderItems.map(it=>it.mode==='reps'?'reps':'time'),roundReps:builderItems.map(it=>Math.max(1,parseInt(it.reps)||10)),roundWorkSec:builderItems.map(it=>it.mode==='reps'?0:Math.max(1,parseInt(it.sec)||workTotal||40)),roundRestSec:Array(builderItems.length).fill(restTotal),roundVideos:builderItems.map(it=>normalizeVideoUrl(it.video))};
   builderItems.forEach(it=>addToRoundNameHistory(it.name));presets.push(np);savePresets();renderPresetsSelect();selectPreset(id);
   const dl=builderDownloadCopy.checked;closeBuilderModal();
   if(dl){downloadWorkoutFile(name,np);showStatus('Nuova scheda "'+name+'" creata, salvata e scaricata sul dispositivo!')}
@@ -1043,18 +825,18 @@ builderSaveBtn.addEventListener('click',()=>{
 function addExerciseFromCatalog(name){
   if(state!=='idle')return false;
   const count=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),empty=prefs.roundNames.slice(0,count).findIndex(n=>!n||!n.trim());
-  if(empty!==-1)prefs.roundNames[empty]=name;
+  if(empty!==-1){prefs.roundNames[empty]=name;prefs.roundVideos[empty]=''}
   else{
     if(count>=100){showStatus('Raggiunto il limite massimo di 100 esercizi per sessione.');return false}
     const dw=getDuration(workMin,workSec)||40,dr=getDuration(restMin,restSec),dp=Math.max(1,parseInt(workRepsInput.value)||10),m=globalWorkMode==='reps'?'reps':'time';
-    prefs.roundNames[count]=name;prefs.roundModes[count]=m;prefs.roundReps[count]=dp;prefs.roundWorkSec[count]=m==='reps'?0:dw;prefs.roundRestSec[count]=dr;
+    prefs.roundNames[count]=name;prefs.roundModes[count]=m;prefs.roundReps[count]=dp;prefs.roundWorkSec[count]=m==='reps'?0:dw;prefs.roundRestSec[count]=dr;prefs.roundVideos[count]='';
     roundsInput.value=String(count+1);
   }
   addToRoundNameHistory(name);savePrefs();renderRoundNameInputs();autoSaveActivePreset();reset();return true;
 }
 function updateCatalogStatus(){
-  const count=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),named=prefs.roundNames.slice(0,count).filter(n=>n&&n.trim()).length;
-  catalogStatus.innerHTML=(state!=='idle'?'<em>Premi Reset per modificare la scheda</em>':'<span>Scheda attiva: <strong>'+named+'/'+count+'</strong> esercizi inseriti</span>')+'<span>Totale catalogo: <strong>'+CATALOG_EXERCISES.length+'</strong></span>';
+  const c=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),named=prefs.roundNames.slice(0,c).filter(n=>n&&n.trim()).length;
+  catalogStatus.innerHTML=(state!=='idle'?'<em>Premi Reset per modificare la scheda</em>':'<span>Scheda attiva: <strong>'+named+'/'+c+'</strong> esercizi inseriti</span>')+'<span>Totale catalogo: <strong>'+CATALOG_EXERCISES.length+'</strong></span>';
 }
 function renderCatalogList(filter){
   const q=(filter||'').trim().toLowerCase(),list=q?CATALOG_EXERCISES.filter(n=>n.toLowerCase().includes(q)):CATALOG_EXERCISES;
@@ -1101,8 +883,8 @@ pickerClose.addEventListener('click',closeExercisePicker);
 exercisePickerModal.addEventListener('click',e=>{if(e.target===exercisePickerModal)closeExercisePicker()});
 
 function openPasteModal(){
-  pasteTarget='main';const count=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),lines=[];
-  for(let i=0;i<count;i++){const n=(prefs.roundNames[i]||'').trim();if(!n)continue;if(roundMode(i)==='reps')lines.push(roundRepsCount(i)+' '+n);else{const s=roundWorkDuration(i);lines.push(s>0?n+' '+s+'s':n)}}
+  pasteTarget='main';const c=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),lines=[];
+  for(let i=0;i<c;i++){const n=(prefs.roundNames[i]||'').trim();if(!n)continue;if(roundMode(i)==='reps')lines.push(roundRepsCount(i)+' '+n);else{const s=roundWorkDuration(i);lines.push(s>0?n+' '+s+'s':n)}}
   pasteTextarea.value=lines.join('\n');pasteListModal.classList.add('open');pasteListModal.setAttribute('aria-hidden','false');syncBodyOverflow();
 }
 function closePasteModal(){pasteListModal.classList.remove('open');pasteListModal.setAttribute('aria-hidden','true');syncBodyOverflow()}
@@ -1112,26 +894,24 @@ pasteListModal.addEventListener('click',e=>{if(e.target===pasteListModal)closePa
 pasteApplyBtn.addEventListener('click',()=>{
   const parsed=pasteTextarea.value.split(/\r?\n/).map(parseExerciseLine).filter(Boolean).slice(0,100);
   if(!parsed.length){pasteTextarea.focus();return}
-  parsed.forEach(p=>addToRoundNameHistory(p.name));
-  const hasT=parsed.some(p=>p.mode==='time');
+  parsed.forEach(p=>addToRoundNameHistory(p.name));const hasT=parsed.some(p=>p.mode==='time');
   if(pasteTarget==='builder'){
     const dr=Math.max(1,parseInt(builderWorkReps.value)||10),ds=getDuration(builderWorkMin,builderWorkSec)||40,fb=(builderWorkMode==='reps'&&!hasT)?'reps':'time';
-    builderItems=parsed.map(p=>({name:p.name,mode:p.mode||fb,reps:p.reps||dr,sec:p.sec||ds}));
+    builderItems=parsed.map(p=>({name:p.name,mode:p.mode||fb,reps:p.reps||dr,sec:p.sec||ds,video:''}));
     syncBuilderModeIndicator();builderError.textContent='';renderBuilderSelected();closePasteModal();return;
   }
   const dw=getDuration(workMin,workSec)||40,dRest=getDuration(restMin,restSec),dp=Math.max(1,parseInt(workRepsInput.value)||10),fb=(globalWorkMode==='reps'&&!hasT)?'reps':'time';
   roundsInput.value=String(parsed.length);
   prefs.roundNames=parsed.map(p=>p.name);prefs.roundModes=parsed.map(p=>p.mode||fb);prefs.roundReps=parsed.map(p=>p.reps||dp);
   prefs.roundWorkSec=parsed.map(p=>(p.mode||fb)==='reps'?0:(p.sec||dw));prefs.roundRestSec=Array(parsed.length).fill(dRest);
-  setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,parsed.length));
-  savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();closePasteModal();
-  const ml=globalWorkMode==='mixed'?' (scheda mista)':(globalWorkMode==='reps'?' (a reps)':' (a tempo)');
-  showStatus('Inseriti '+parsed.length+' esercizi'+ml+' nella sequenza.');
+  prefs.roundVideos=Array(parsed.length).fill('');
+  setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,parsed.length));savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();closePasteModal();
+  showStatus('Inseriti '+parsed.length+' esercizi'+(globalWorkMode==='mixed'?' (scheda mista)':(globalWorkMode==='reps'?' (a reps)':' (a tempo)'))+' nella sequenza.');
 });
 
 function toggleGymMode(){
-  const entering=!document.body.classList.contains('gym-mode');document.body.classList.toggle('gym-mode',entering);
-  if(entering){if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})}
+  const e=!document.body.classList.contains('gym-mode');document.body.classList.toggle('gym-mode',e);
+  if(e){if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})}
   else if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
 }
 fullscreenBtn.addEventListener('click',toggleGymMode);
@@ -1161,23 +941,14 @@ workModeSwitch.addEventListener('click',e=>{
   if(state!=='idle')return;const b=e.target.closest('.mode-switch-btn');if(!b)return;
   const mode=b.dataset.mode;setGlobalWorkModeUI(mode);
   if(mode==='mixed'){if(!roundNamesDetails.open)roundNamesDetails.open=true;updateTotalMeta();return}
-  const count=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),dw=getDuration(workMin,workSec)||40,dp=Math.max(1,parseInt(workRepsInput.value)||10);
-  for(let i=0;i<Math.max(count,prefs.roundModes.length);i++){
-    prefs.roundModes[i]=mode;
-    if(mode==='reps'){if(!prefs.roundReps[i])prefs.roundReps[i]=dp;prefs.roundWorkSec[i]=0}
-    else if(!prefs.roundWorkSec[i])prefs.roundWorkSec[i]=dw;
-  }
+  const c=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),dw=getDuration(workMin,workSec)||40,dp=Math.max(1,parseInt(workRepsInput.value)||10);
+  for(let i=0;i<Math.max(c,prefs.roundModes.length);i++){prefs.roundModes[i]=mode;if(mode==='reps'){if(!prefs.roundReps[i])prefs.roundReps[i]=dp;prefs.roundWorkSec[i]=0}else if(!prefs.roundWorkSec[i])prefs.roundWorkSec[i]=dw}
   if(mode==='time'&&getDuration(workMin,workSec)===0){workMin.value='0';workSec.value='40'}
   savePrefs();renderRoundNameInputs();autoSaveActivePreset();reset();
 });
 
 function updateCycleRestUI(){const c=Math.max(1,parseInt(cyclesInput.value)||1);cycleRestField.classList.toggle('dimmed',c<=1);cycleRestHint.textContent=c<=1?'(attiva con 2+ sessioni)':'(tra una sessione e l\'altra)'}
-function formatDurationHuman(sec){
-  sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
-  if(h>0)return h+' h '+String(m).padStart(2,'0')+' min';
-  if(m>0)return m+' min'+(s>0?' '+s+' sec':'');
-  return s+' sec';
-}
+function formatDurationHuman(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return h>0?h+' h '+String(m).padStart(2,'0')+' min':(m>0?m+' min'+(s>0?' '+s+' sec':''):s+' sec')}
 function computeTotalDuration(){
   const c=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),y=Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1));
   let cw=0,cr=0;for(let i=0;i<c;i++){cw+=roundWorkDuration(i);if(i<c-1)cr+=roundRestDuration(i)}
@@ -1199,18 +970,13 @@ function updateTotalMeta(){
   const count=state==='idle'?Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)):totalRounds;
   const reps=computeTotalReps(count,cyc),tot=computeTotalDuration();
   if(state==='idle'){
-    const px=cyc>1?cyc+' sessioni × '+count+' es. · ':'';
-    const est=prefs.kcalEnabled?estimateCaloriesFromSec(computePlannedPhaseSeconds()):null;
+    const px=cyc>1?cyc+' sessioni × '+count+' es. · ':'',est=prefs.kcalEnabled?estimateCaloriesFromSec(computePlannedPhaseSeconds()):null;
     const kn=(est&&est.active>0)?'<br>Stima: <strong>~'+est.active+' kcal attive</strong> (~'+est.total+' tot.)'+(reps>0?' + reps':''):'';
     if(reps>0&&computeTotalWorkDuration(count,cyc)===0)totalMeta.innerHTML=px+'Totale: <strong>'+reps+' reps</strong>'+(tot>0?' · Pause: <strong>'+formatDurationHuman(tot)+'</strong>':'')+kn;
     else if(reps>0)totalMeta.innerHTML=px+'Durata fissa: <strong>'+formatDurationHuman(tot)+' + '+reps+' reps</strong>'+kn;
     else totalMeta.innerHTML=px+'Durata totale: <strong>'+formatDurationHuman(tot)+'</strong>'+kn;
-  }else if(isCurrentRoundReps()){
-    const rt=computeRemainingTotal();
-    totalMeta.innerHTML='Tempo serie: <strong>'+fmt(elapsedWorkSec)+'</strong>'+(rt>0?' · Pause restanti: <strong>'+fmt(rt)+'</strong>':'');
-  }else{
-    totalMeta.innerHTML='Rimanente: <strong>'+fmt(computeRemainingTotal())+'</strong>'+(reps>0?' (+ reps)':'');
-  }
+  }else if(isCurrentRoundReps()){const rt=computeRemainingTotal();totalMeta.innerHTML='Tempo serie: <strong>'+fmt(elapsedWorkSec)+'</strong>'+(rt>0?' · Pause restanti: <strong>'+fmt(rt)+'</strong>':'')}
+  else totalMeta.innerHTML='Rimanente: <strong>'+fmt(computeRemainingTotal())+'</strong>'+(reps>0?' (+ reps)':'');
 }
 
 function buildRoundTimeMini(label,totalSec,onChange){
@@ -1221,8 +987,7 @@ function buildRoundTimeMini(label,totalSec,onChange){
   const mi=document.createElement('input');mi.type='number';mi.min='0';mi.max='99';mi.value=Math.floor(totalSec/60);mi.setAttribute('aria-label',label+' minuti');
   const sp=document.createElement('span');sp.className='sep';sp.textContent=':';
   const si=document.createElement('input');si.type='number';si.min='0';si.max='59';si.value=totalSec%60;si.setAttribute('aria-label',label+' secondi');
-  const commit=()=>onChange(clampMin(mi.value)*60+clampSec(si.value));
-  mi.addEventListener('input',commit);si.addEventListener('input',commit);
+  const cm=()=>onChange(clampMin(mi.value)*60+clampSec(si.value));mi.addEventListener('input',cm);si.addEventListener('input',cm);
   g.append(mi,sp,si);w.appendChild(g);return w;
 }
 function buildRoundRepsMini(val,onChange){
@@ -1230,23 +995,19 @@ function buildRoundRepsMini(val,onChange){
   const l=document.createElement('div');l.className='round-time-mini-label';l.textContent='Reps';w.appendChild(l);
   const g=document.createElement('div');g.className='round-time-mini-group';
   const inp=document.createElement('input');inp.type='number';inp.min='1';inp.max='999';inp.value=val||10;inp.setAttribute('aria-label','Ripetizioni');
-  inp.addEventListener('input',()=>onChange(Math.max(1,Math.min(999,parseInt(inp.value)||1))));
-  g.appendChild(inp);w.appendChild(g);return w;
+  inp.addEventListener('input',()=>onChange(Math.max(1,Math.min(999,parseInt(inp.value)||1))));g.appendChild(inp);w.appendChild(g);return w;
 }
-function swapRounds(a,b){
-  ['roundNames','roundWorkSec','roundRestSec','roundModes','roundReps'].forEach(k=>{[prefs[k][a],prefs[k][b]]=[prefs[k][b],prefs[k][a]]});
-  savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();
-}
+function swapRounds(a,b){ROUND_KEYS.forEach(k=>{[prefs[k][a],prefs[k][b]]=[prefs[k][b],prefs[k][a]]});savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset()}
 function duplicateRound(i){
   const c=Math.max(1,parseInt(roundsInput.value)||1);if(c>=100)return;
   prefs.roundNames.splice(i+1,0,prefs.roundNames[i]||'');prefs.roundWorkSec.splice(i+1,0,roundWorkDuration(i));
-  prefs.roundRestSec.splice(i+1,0,roundRestDuration(i));prefs.roundModes.splice(i+1,0,roundMode(i));prefs.roundReps.splice(i+1,0,roundRepsCount(i));
+  prefs.roundRestSec.splice(i+1,0,roundRestDuration(i));prefs.roundModes.splice(i+1,0,roundMode(i));
+  prefs.roundReps.splice(i+1,0,roundRepsCount(i));prefs.roundVideos.splice(i+1,0,prefs.roundVideos[i]||'');
   roundsInput.value=String(c+1);savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();
 }
 function deleteRound(i){
   const c=Math.max(1,parseInt(roundsInput.value)||1);if(c<=1)return;
-  ['roundNames','roundWorkSec','roundRestSec','roundModes','roundReps'].forEach(k=>prefs[k].splice(i,1));
-  roundsInput.value=String(c-1);setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,c-1));
+  ROUND_KEYS.forEach(k=>prefs[k].splice(i,1));roundsInput.value=String(c-1);setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,c-1));
   savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();
 }
 
@@ -1258,19 +1019,31 @@ function renderRoundNameInputs(){
   while(prefs.roundRestSec.length<count)prefs.roundRestSec.push(dr);
   while(prefs.roundModes.length<count)prefs.roundModes.push(fm);
   while(prefs.roundReps.length<count)prefs.roundReps.push(dp);
-  savePrefs();roundNamesCount.textContent='('+count+')';updateCycleRestUI();updateTotalMeta();
-  roundNamesList.innerHTML='';
+  while(prefs.roundVideos.length<count)prefs.roundVideos.push('');
+  savePrefs();roundNamesCount.textContent='('+count+')';updateCycleRestUI();updateTotalMeta();roundNamesList.innerHTML='';
   for(let i=0;i<count;i++){
     const row=document.createElement('div');row.className='round-name-row';
     const top=document.createElement('div');top.className='round-name-top';
     const idx=document.createElement('div');idx.className='round-name-index';idx.textContent=(i+1)+'.';
     const inp=document.createElement('input');inp.type='text';inp.placeholder='Nome esercizio '+(i+1)+' (opzionale)';inp.value=prefs.roundNames[i]||'';inp.maxLength=60;
     const pick=document.createElement('button');pick.type='button';pick.className='mini-icon-btn';pick.textContent='🔍';pick.title='Scegli esercizio dal catalogo';pick.addEventListener('click',()=>openExercisePicker(i));
+    const linkBtn=document.createElement('button');linkBtn.type='button';linkBtn.className='mini-icon-btn';linkBtn.textContent='🔗';linkBtn.title='Aggiungi o modifica URL video';
     const vlink=document.createElement('a');vlink.className='round-video-link';vlink.textContent='▶ Video';
-    const rv=()=>{const t=inp.value.trim(),u=getExerciseVideoUrl(t);vlink.href=u||'#';vlink.style.display=u?'inline-flex':'none';vlink.onclick=u?e=>{e.preventDefault();openExerciseVideo(t)}:null};
+    const urlRow=document.createElement('div');urlRow.className='round-video-url-row';
+    const urlInp=document.createElement('input');urlInp.type='url';urlInp.placeholder='Link video personalizzato (YouTube, .mp4, Instagram...)';urlInp.value=prefs.roundVideos[i]||'';
+    const urlClr=document.createElement('button');urlClr.type='button';urlClr.className='mini-icon-btn del';urlClr.textContent='✕';urlClr.title='Rimuovi link video';
+    const rv=()=>{
+      const t=inp.value.trim(),custom=normalizeVideoUrl(prefs.roundVideos[i]),u=custom||getExerciseVideoUrl(t);
+      linkBtn.classList.toggle('video-set',!!custom);vlink.href=u||'#';vlink.style.display=u?'inline-flex':'none';
+      vlink.onclick=u?e=>{e.preventDefault();openExerciseVideo(t,u)}:null;
+    };
+    linkBtn.addEventListener('click',()=>{urlRow.classList.toggle('open');if(urlRow.classList.contains('open'))urlInp.focus()});
+    urlInp.addEventListener('input',()=>{prefs.roundVideos[i]=urlInp.value.trim();savePrefs();rv();autoSaveActivePreset();if(state!=='idle')render()});
+    urlClr.addEventListener('click',()=>{urlInp.value='';prefs.roundVideos[i]='';savePrefs();rv();autoSaveActivePreset();if(state!=='idle')render()});
+    urlRow.append(urlInp,urlClr);
     inp.addEventListener('input',()=>{prefs.roundNames[i]=inp.value;savePrefs();rv();autoSaveActivePreset();if(state!=='idle')render()});
     inp.addEventListener('change',()=>addToRoundNameHistory(inp.value));rv();
-    top.append(idx,inp,pick,vlink);row.appendChild(top);
+    top.append(idx,inp,pick,linkBtn,vlink);row.append(top,urlRow);
     const bot=document.createElement('div');bot.className='round-name-bottom';
     const isReps=roundMode(i)==='reps';
     const mb=document.createElement('button');mb.type='button';mb.className='mini-icon-btn'+(isReps?' mode-reps':'');mb.textContent=isReps?'🔁':'⏱️';
@@ -1279,8 +1052,7 @@ function renderRoundNameInputs(){
       prefs.roundModes[i]=isReps?'time':'reps';
       if(prefs.roundModes[i]==='time'&&!prefs.roundWorkSec[i])prefs.roundWorkSec[i]=getDuration(workMin,workSec)||40;
       if(prefs.roundModes[i]==='reps'&&!prefs.roundReps[i])prefs.roundReps[i]=Math.max(1,parseInt(workRepsInput.value)||10);
-      setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,count));
-      savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();
+      setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,count));savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();
     });
     const times=document.createElement('div');times.className='round-name-times';
     if(isReps)times.appendChild(buildRoundRepsMini(roundRepsCount(i),v=>{prefs.roundReps[i]=v;savePrefs();autoSaveActivePreset();if(state==='idle')reset();else updateTotalMeta()}));
@@ -1295,12 +1067,10 @@ function renderRoundNameInputs(){
   }
 }
 
-const STARTER_SEED_KEY='rastatimer-starters-v1';
-let presets=[];
+const STARTER_SEED_KEY='rastatimer-starters-v1';let presets=[];
 try{const sp=localStorage.getItem('rastatimer-presets');presets=sp?JSON.parse(sp):[]}catch(e){}
 presets=presets.filter(p=>!String(p.id).startsWith('p_demo_'));
-let startersSeeded=false;
-try{startersSeeded=localStorage.getItem(STARTER_SEED_KEY)==='1'}catch(e){}
+let startersSeeded=false;try{startersSeeded=localStorage.getItem(STARTER_SEED_KEY)==='1'}catch(e){}
 if(!startersSeeded){
   STARTER_PRESETS.forEach(sp=>{if(!presets.some(p=>p.id===sp.id))presets.push(Object.assign({},sp,{roundNames:sp.roundNames.slice(),roundWorkSec:sp.roundWorkSec.slice(),roundRestSec:sp.roundRestSec.slice()}))});
   try{localStorage.setItem(STARTER_SEED_KEY,'1')}catch(e){}
@@ -1313,38 +1083,31 @@ function renderPresetsSelect(){
   presetSelect.value=presets.some(p=>p.id===cur)?cur:'';deletePresetBtn.disabled=!presetSelect.value;
 }
 function collectCurrentConfig(){
-  return {warmupMin:warmupMin.value,warmupSec:warmupSec.value,workMin:workMin.value,workSec:workSec.value,restMin:restMin.value,restSec:restSec.value,rounds:roundsInput.value,cycles:cyclesInput.value,cycleRestMin:cycleRestMin.value,cycleRestSec:cycleRestSec.value,cooldownMin:cooldownMin.value,cooldownSec:cooldownSec.value,roundNames:prefs.roundNames.slice(),roundModes:prefs.roundModes.slice(),roundReps:prefs.roundReps.slice(),roundWorkSec:prefs.roundWorkSec.slice(),roundRestSec:prefs.roundRestSec.slice()};
+  return {warmupMin:warmupMin.value,warmupSec:warmupSec.value,workMin:workMin.value,workSec:workSec.value,restMin:restMin.value,restSec:restSec.value,rounds:roundsInput.value,cycles:cyclesInput.value,cycleRestMin:cycleRestMin.value,cycleRestSec:cycleRestSec.value,cooldownMin:cooldownMin.value,cooldownSec:cooldownSec.value,roundNames:prefs.roundNames.slice(),roundModes:prefs.roundModes.slice(),roundReps:prefs.roundReps.slice(),roundWorkSec:prefs.roundWorkSec.slice(),roundRestSec:prefs.roundRestSec.slice(),roundVideos:prefs.roundVideos.slice()};
 }
 function getActiveWorkoutName(){const p=presets.find(x=>x.id===presetSelect.value);return presetNameInput.value.trim()||(p?p.name:'')||'Allenamento personalizzato'}
-function toSafeFilename(n){return (n||'').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').replace(/^\.+|\.+$/g,'').trim()||'Allenamento RastaPowerFlow'}
-function downloadWorkoutFile(name,cfg){
-  const blob=new Blob([JSON.stringify(Object.assign({name},cfg),null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=toSafeFilename(name)+'.json';a.click();URL.revokeObjectURL(a.href);
-}
+function toSafeFilename(n){return(n||'').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').replace(/^\.+|\.+$/g,'').trim()||'Allenamento RastaPowerFlow'}
+function downloadWorkoutFile(name,cfg){const b=new Blob([JSON.stringify(Object.assign({name},cfg),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=toSafeFilename(name)+'.json';a.click();URL.revokeObjectURL(a.href)}
 function applyConfig(cfg){
   warmupMin.value=cfg.warmupMin??'0';warmupSec.value=cfg.warmupSec??'0';workMin.value=cfg.workMin??'0';workSec.value=cfg.workSec??'40';
   restMin.value=cfg.restMin??'0';restSec.value=cfg.restSec??'20';roundsInput.value=cfg.rounds??'4';cyclesInput.value=cfg.cycles??'1';
   cycleRestMin.value=cfg.cycleRestMin??'0';cycleRestSec.value=cfg.cycleRestSec??'0';cooldownMin.value=cfg.cooldownMin??'0';cooldownSec.value=cfg.cooldownSec??'0';
-  ['roundNames','roundModes','roundReps','roundWorkSec','roundRestSec'].forEach(k=>{prefs[k]=Array.isArray(cfg[k])?cfg[k].slice():[]});
-  const count=Math.max(1,parseInt(roundsInput.value)||1);
-  setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,count));
-  const fr=prefs.roundModes.slice(0,count).indexOf('reps');
-  if(fr!==-1&&prefs.roundReps[fr])workRepsInput.value=String(prefs.roundReps[fr]);
+  ROUND_KEYS.forEach(k=>{prefs[k]=Array.isArray(cfg[k])?cfg[k].slice():[]});
+  const c=Math.max(1,parseInt(roundsInput.value)||1);setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,c));
+  const fr=prefs.roundModes.slice(0,c).indexOf('reps');if(fr!==-1&&prefs.roundReps[fr])workRepsInput.value=String(prefs.roundReps[fr]);
   savePrefs();renderRoundNameInputs();reset();
 }
 let toastTimer=null,autoSaveFeedbackTimer=null;
 function showStatus(msg){topStatus.textContent=msg;topStatus.classList.toggle('visible',!!msg);clearTimeout(toastTimer);if(msg)toastTimer=setTimeout(()=>{topStatus.textContent='';topStatus.classList.remove('visible')},4500)}
 function updateActiveCardUI(){
   const hs=!!presetSelect.value;saveTempPresetBtn.style.display=hs?'none':'inline-block';deletePresetBtn.disabled=!hs;
-  activeCardStatus.classList.toggle('temp',!hs);
-  activeCardStatus.textContent=hs?'✓ Salvataggio automatico attivo':'Scheda temporanea (dai un nome e premi Salva scheda per tenerla in elenco)';
+  activeCardStatus.classList.toggle('temp',!hs);activeCardStatus.textContent=hs?'✓ Salvataggio automatico attivo':'Scheda temporanea (dai un nome e premi Salva scheda per tenerla in elenco)';
 }
 function autoSaveActivePreset(){
   const id=presetSelect.value;if(!id){updateActiveCardUI();return}
   const idx=presets.findIndex(p=>p.id===id);if(idx===-1)return;
-  const name=presetNameInput.value.trim()||presets[idx].name;
-  presets[idx]=Object.assign({id,name},collectCurrentConfig());savePresets();
-  const opt=Array.from(presetSelect.options).find(o=>o.value===id);if(opt&&opt.textContent!==name)opt.textContent=name;
+  const name=presetNameInput.value.trim()||presets[idx].name;presets[idx]=Object.assign({id,name},collectCurrentConfig());savePresets();
+  const o=Array.from(presetSelect.options).find(x=>x.value===id);if(o&&o.textContent!==name)o.textContent=name;
   activeCardStatus.classList.remove('temp');activeCardStatus.textContent='✓ Modifiche salvate';
   clearTimeout(autoSaveFeedbackTimer);autoSaveFeedbackTimer=setTimeout(()=>{if(presetSelect.value===id)activeCardStatus.textContent='✓ Salvataggio automatico attivo'},1800);
 }
@@ -1357,23 +1120,22 @@ function selectPreset(id){
 presetSelect.addEventListener('change',()=>selectPreset(presetSelect.value));
 presetNameInput.addEventListener('input',autoSaveActivePreset);
 saveTempPresetBtn.addEventListener('click',()=>{
-  const name=presetNameInput.value.trim();if(!name){presetNameInput.focus();showStatus('Scrivi un nome per la scheda prima di salvarla.');return}
-  const id='p_'+Date.now();presets.push(Object.assign({id,name},collectCurrentConfig()));savePresets();renderPresetsSelect();selectPreset(id);
-  showStatus('Scheda "'+name+'" salvata! D\'ora in poi si aggiorna in automatico.');
+  const n=presetNameInput.value.trim();if(!n){presetNameInput.focus();showStatus('Scrivi un nome per la scheda prima di salvarla.');return}
+  const id='p_'+Date.now();presets.push(Object.assign({id,name:n},collectCurrentConfig()));savePresets();renderPresetsSelect();selectPreset(id);
+  showStatus('Scheda "'+n+'" salvata! D\'ora in poi si aggiorna in automatico.');
 });
+const EMPTY_CFG={warmupMin:'0',warmupSec:'0',workMin:'0',workSec:'40',restMin:'0',restSec:'20',rounds:'4',cycles:'1',cycleRestMin:'0',cycleRestSec:'0',cooldownMin:'0',cooldownSec:'0',roundNames:['','','',''],roundModes:['time','time','time','time'],roundReps:[10,10,10,10],roundWorkSec:[40,40,40,40],roundRestSec:[20,20,20,20],roundVideos:['','','','']};
 deletePresetBtn.addEventListener('click',()=>{
   const id=presetSelect.value;if(!id)return;presets=presets.filter(p=>p.id!==id);savePresets();prefs.lastPresetId='';savePrefs();
-  if(presets.length>0)selectPreset(presets[0].id);
-  else startFreshWorkout({warmupMin:'0',warmupSec:'0',workMin:'0',workSec:'40',restMin:'0',restSec:'20',rounds:'4',cycles:'1',cycleRestMin:'0',cycleRestSec:'0',cooldownMin:'0',cooldownSec:'0',roundNames:['','','',''],roundModes:['time','time','time','time'],roundReps:[10,10,10,10],roundWorkSec:[40,40,40,40],roundRestSec:[20,20,20,20]},'');
+  if(presets.length>0)selectPreset(presets[0].id);else startFreshWorkout(EMPTY_CFG,'');
   renderPresetsSelect();if(presetSelect.value)selectPreset(presetSelect.value);else updateActiveCardUI();showStatus('Scheda eliminata.');
 });
-function startFreshWorkout(cfg,suggestedName){presetSelect.value='';presetNameInput.value=suggestedName||'';prefs.lastPresetId='';applyConfig(cfg);updateActiveCardUI()}
+function startFreshWorkout(cfg,n){presetSelect.value='';presetNameInput.value=n||'';prefs.lastPresetId='';applyConfig(cfg);updateActiveCardUI()}
 
 exportPresetsBtn.addEventListener('click',()=>{const n=getActiveWorkoutName();downloadWorkoutFile(n,collectCurrentConfig());showStatus('File "'+toSafeFilename(n)+'.json" scaricato sul dispositivo.')});
 importPresetsBtn.addEventListener('click',()=>importFileInput.click());
 importFileInput.addEventListener('change',()=>{
-  const f=importFileInput.files&&importFileInput.files[0];if(!f)return;
-  const r=new FileReader();
+  const f=importFileInput.files&&importFileInput.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{
     try{
       const data=JSON.parse(r.result),list=Array.isArray(data)?data:[data];let added=0,lastId='';
@@ -1396,8 +1158,7 @@ function renderWorkoutHistory(){
     const item=document.createElement('div');item.className='history-item';
     const d=new Date(e.date),ds=isNaN(d.getTime())?'':d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
     const rs=(e.cycles&&e.cycles>1)?e.cycles+' sessioni × '+(e.exercises||Math.round(e.rounds/e.cycles))+' es.':e.rounds+' round';
-    const rx=e.reps?' · '+e.reps+' reps':'',kx=e.kcalActive?' · ~'+e.kcalActive+' kcal':'';
-    item.innerHTML='<div><div>'+escapeHtml(e.name)+'</div><div class="history-item-sub">'+ds+' &middot; '+rs+rx+kx+'</div></div><div>'+formatDurationHuman(e.durationSec)+'</div>';
+    item.innerHTML='<div><div>'+escapeHtml(e.name)+'</div><div class="history-item-sub">'+ds+' &middot; '+rs+(e.reps?' · '+e.reps+' reps':'')+(e.kcalActive?' · ~'+e.kcalActive+' kcal':'')+'</div></div><div>'+formatDurationHuman(e.durationSec)+'</div>';
     historyList.appendChild(item);
   });
 }
@@ -1409,15 +1170,12 @@ function recordCompletedWorkout(actualSec,kcalEst){
 renderPresetsSelect();renderWorkoutHistory();applyColor(prefs.color);applyLayout(prefs.layout);applySound(prefs.sound);applyVoice(prefs.voice);applyPrepSec(prefs.prepSec);applyKcalProfile();
 if(presets.length>0&&presets.some(p=>p.id===prefs.lastPresetId))selectPreset(prefs.lastPresetId);
 else if(presets.length>0)selectPreset(presets[0].id);
-else startFreshWorkout({warmupMin:'0',warmupSec:'0',workMin:'0',workSec:'40',restMin:'0',restSec:'20',rounds:'4',cycles:'1',cycleRestMin:'0',cycleRestSec:'0',cooldownMin:'0',cooldownSec:'0',roundNames:['','','',''],roundModes:['time','time','time','time'],roundReps:[10,10,10,10],roundWorkSec:[40,40,40,40],roundRestSec:[20,20,20,20]},'');
+else startFreshWorkout(EMPTY_CFG,'');
 
-let resetArmed=false,resetArmedTimeout=null;
-const factoryResetBtn=$('factoryResetBtn'),factoryResetDefaultText=factoryResetBtn.textContent;
+let resetArmed=false,resetArmedTimeout=null;const factoryResetBtn=$('factoryResetBtn'),factoryResetDefaultText=factoryResetBtn.textContent;
 factoryResetBtn.addEventListener('click',()=>{
   if(!resetArmed){resetArmed=true;factoryResetBtn.textContent='Sicuro? Tocca ancora';factoryResetBtn.classList.add('armed');clearTimeout(resetArmedTimeout);resetArmedTimeout=setTimeout(()=>{resetArmed=false;factoryResetBtn.textContent=factoryResetDefaultText;factoryResetBtn.classList.remove('armed')},4000);return}
-  clearTimeout(resetArmedTimeout);
-  ['rastatimer-presets','rastatimer-prefs','rastatimer-round-name-history','rastatimer-dismissed-defaults','rastatimer-migration-v2',STARTER_SEED_KEY,HISTORY_KEY].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
-  window.location.reload();
+  clearTimeout(resetArmedTimeout);['rastatimer-presets','rastatimer-prefs','rastatimer-round-name-history','rastatimer-dismissed-defaults','rastatimer-migration-v2',STARTER_SEED_KEY,HISTORY_KEY].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});window.location.reload();
 });
 settingsToggle.addEventListener('click',()=>{settingsToggle.classList.toggle('open',settingsPanel.classList.toggle('open'))});
 colorSwatches.addEventListener('click',e=>{const sw=e.target.closest('.swatch');if(!sw)return;prefs.color=sw.dataset.color;applyColor(prefs.color);savePrefs();updateColors()});
@@ -1466,8 +1224,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function escapeHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function renderExerciseName(n){const sn=escapeHtml(n);return getExerciseVideoUrl(n)?'<a class="round-name-video" href="#" data-name="'+sn.replace(/"/g,'&quot;')+'" title="Apri il video">'+sn+' ▶</a>':sn}
-roundDisplay.addEventListener('click',e=>{const l=e.target.closest('.round-name-video');if(!l)return;e.preventDefault();openExerciseVideo(l.dataset.name)});
+function renderExerciseName(n,ri){const sn=escapeHtml(n);return getRoundVideoUrl(ri,n)?'<a class="round-name-video" href="#" data-name="'+sn.replace(/"/g,'&quot;')+'" data-round="'+ri+'" title="Apri il video">'+sn+' ▶</a>':sn}
+roundDisplay.addEventListener('click',e=>{const l=e.target.closest('.round-name-video');if(!l)return;e.preventDefault();const ri=parseInt(l.dataset.round,10);openExerciseVideo(l.dataset.name,getRoundVideoUrl(isNaN(ri)?-1:ri,l.dataset.name))});
 function currentPhaseColor(){if(phase==='rest'||phase==='cycleRest')return'#ffffff';if(phase==='warmup'||phase==='cooldown'||phase==='prep')return'#4a93ea';return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()}
 function updateColors(){const c=currentPhaseColor(),bc=(phase==='rest'||phase==='cycleRest')?'#666666':c;progressBar.style.background=bc;ringProgress.style.stroke=bc;timeDisplay.style.color=c}
 function formatExerciseLabelForNext(i){const n=prefs.roundNames[i],b=n?escapeHtml(n):('Esercizio '+(i+1));return roundMode(i)==='reps'?roundRepsCount(i)+' '+b:b}
@@ -1485,16 +1243,16 @@ function render(){
   const ir=isCurrentRoundReps();timeDisplay.classList.toggle('reps-mode',ir);
   timeDisplay.textContent=ir?roundRepsCount(currentRound-1)+' REPS':fmt(Math.max(0,timeLeft));
   const cp=totalCycles>1?'Sessione '+currentCycle+'/'+totalCycles+' &middot; ':'',ul=totalCycles>1?'Es. ':'Round ';
-  if(phase==='work'){const n=prefs.roundNames[currentRound-1];roundDisplay.innerHTML=cp+ul+currentRound+' / '+totalRounds+(n?' <span class="round-name">&middot; '+renderExerciseName(n)+'</span>':'')}
+  if(phase==='work'){const n=prefs.roundNames[currentRound-1];roundDisplay.innerHTML=cp+ul+currentRound+' / '+totalRounds+(n?' <span class="round-name">&middot; '+renderExerciseName(n,currentRound-1)+'</span>':'')}
   else if(phase==='rest'){
     const nc=currentRound>=totalRounds&&currentCycle<totalCycles,c2=nc?currentCycle+1:currentCycle,r2=nc?1:currentRound+1,n2=prefs.roundNames[r2-1];
-    roundDisplay.innerHTML='Prossimo: '+(totalCycles>1?'Sessione '+c2+'/'+totalCycles+' &middot; ':'')+ul+r2+' / '+totalRounds+' &middot; '+(roundMode(r2-1)==='reps'?roundRepsCount(r2-1)+' reps &middot; ':'')+(n2?'<span class="round-name">'+renderExerciseName(n2)+'</span>':'');
+    roundDisplay.innerHTML='Prossimo: '+(totalCycles>1?'Sessione '+c2+'/'+totalCycles+' &middot; ':'')+ul+r2+' / '+totalRounds+' &middot; '+(roundMode(r2-1)==='reps'?roundRepsCount(r2-1)+' reps &middot; ':'')+(n2?'<span class="round-name">'+renderExerciseName(n2,r2-1)+'</span>':'');
   }else if(phase==='cycleRest'){
     const n0=prefs.roundNames[0];
-    roundDisplay.innerHTML='Fine Sessione '+currentCycle+'/'+totalCycles+' &middot; Prossimo: '+(roundMode(0)==='reps'?roundRepsCount(0)+' reps &middot; ':'')+(n0?'<span class="round-name">'+renderExerciseName(n0)+'</span>':'Sessione '+(currentCycle+1));
+    roundDisplay.innerHTML='Fine Sessione '+currentCycle+'/'+totalCycles+' &middot; Prossimo: '+(roundMode(0)==='reps'?roundRepsCount(0)+' reps &middot; ':'')+(n0?'<span class="round-name">'+renderExerciseName(n0,0)+'</span>':'Sessione '+(currentCycle+1));
   }else if(phase==='prep'){
     const n0=prefs.roundNames[0];
-    roundDisplay.innerHTML='Preparati &middot; '+cp+ul+'1 / '+totalRounds+' &middot; '+(roundMode(0)==='reps'?roundRepsCount(0)+' reps &middot; ':'')+(n0?'<span class="round-name">'+renderExerciseName(n0)+'</span>':'');
+    roundDisplay.innerHTML='Preparati &middot; '+cp+ul+'1 / '+totalRounds+' &middot; '+(roundMode(0)==='reps'?roundRepsCount(0)+' reps &middot; ':'')+(n0?'<span class="round-name">'+renderExerciseName(n0,0)+'</span>':'');
   }else roundDisplay.textContent=phaseLabel[phase];
   if(state==='idle'){phaseBadge.textContent='';phaseBadge.classList.remove('visible');startBtn.textContent='Avvia'}
   else{phaseBadge.textContent=state==='paused'?'In pausa':(ir?'Ripetizioni':phaseLabel[phase]);phaseBadge.classList.add('visible');startBtn.textContent=state==='running'?(ir?'✓ Fatto':'Pausa'):'Riprendi'}
@@ -1517,8 +1275,7 @@ function enterRest(){
 }
 function enterCycleRest(){
   phase='cycleRest';phaseDuration=getCycleRestDuration();timeLeft=phaseDuration;playPhaseSignal('cycleRest');
-  const fn=cleanVoiceName(prefs.roundNames[0]);
-  speak('Fine sessione '+currentCycle+'. Pausa. Prossimo: '+(roundMode(0)==='reps'?roundRepsCount(0)+' ':'')+(fn||'Esercizio 1'));
+  const fn=cleanVoiceName(prefs.roundNames[0]);speak('Fine sessione '+currentCycle+'. Pausa. Prossimo: '+(roundMode(0)==='reps'?roundRepsCount(0)+' ':'')+(fn||'Esercizio 1'));
 }
 function enterCooldown(){phase='cooldown';phaseDuration=getDuration(cooldownMin,cooldownSec);timeLeft=phaseDuration;playPhaseSignal('cooldown');speak('Defaticamento')}
 function advancePhase(){
@@ -1541,8 +1298,7 @@ function syncTimer(){
   if(isCurrentRoundReps()){const ne=Math.max(0,Math.floor((Date.now()-phaseStartTime)/1000));if(ne!==elapsedWorkSec){elapsedWorkSec=ne;updateTotalMeta()}return}
   const rem=phaseEndTime-Date.now();
   if(rem<=0){flushCurrentPhaseMs();if(!advancePhase())return;phaseEndTime=Date.now()+phaseDuration*1000;phaseStartTime=Date.now();render();return}
-  const nl=Math.ceil(rem/1000);
-  if(nl!==timeLeft){timeLeft=nl;if(timeLeft<=3&&timeLeft>=1){playTickWarn();speak(COUNTDOWN_WORDS[timeLeft],1.15)}render()}
+  const nl=Math.ceil(rem/1000);if(nl!==timeLeft){timeLeft=nl;if(timeLeft<=3&&timeLeft>=1){playTickWarn();speak(COUNTDOWN_WORDS[timeLeft],1.15)}render()}
 }
 function clearFinishVideoTimers(){clearTimeout(finishVideoTimeout);clearTimeout(finishFallbackTimeout);finishVideoTimeout=null;finishFallbackTimeout=null}
 function finish(){
@@ -1563,7 +1319,7 @@ function finish(){
   if(catalogModal.classList.contains('open'))renderCatalogList(catalogSearch.value);
   if(FINISH_VIDEO_SRC){
     let sc=false;const sv=d=>{if(sc)return;sc=true;clearTimeout(finishFallbackTimeout);finishVideoTimeout=setTimeout(()=>{if(state==='idle')openFinishVideo()},d)};
-    finishFallbackTimeout=setTimeout(()=>sv(0),3800);speak('Allenamento completato!',null,sp=>sv(sp?1500:2200));
+    finishFallbackTimeout=setTimeout(()=>sv(0),3800);speak('Allenamento completato!',null,s=>sv(s?1500:2200));
   }else speak('Allenamento completato!');
 }
 function start(){
@@ -1629,10 +1385,8 @@ document.addEventListener('keydown',e=>{
   if([roundVideoModal,builderModal,catalogModal,exercisePickerModal,pasteListModal].some(m=>m.classList.contains('open')))return;
   if(e.target.matches('input,select,textarea'))return;
   if(e.code==='Space'){e.preventDefault();if(state==='running'){if(isCurrentRoundReps())nextStep();else pause()}else start()}
-  else if(e.key==='ArrowRight')nextStep();
-  else if(e.key==='ArrowLeft')prevStep();
-  else if(e.key==='r'||e.key==='R')reset();
-  else if(e.key==='f'||e.key==='F')toggleGymMode();
+  else if(e.key==='ArrowRight')nextStep();else if(e.key==='ArrowLeft')prevStep();
+  else if(e.key==='r'||e.key==='R')reset();else if(e.key==='f'||e.key==='F')toggleGymMode();
 });
 
 function syncAllRoundWork(){const v=getDuration(workMin,workSec);for(let i=0;i<prefs.roundWorkSec.length;i++)if(roundMode(i)==='time')prefs.roundWorkSec[i]=v;savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset()}
