@@ -149,16 +149,15 @@ details[open]>summary{margin-bottom:14px}
 .round-name-row input[type="text"]{flex:1;min-width:0;background:#161616;border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13.5px;font-weight:700;padding:8px 10px}
 .round-name-row input[type="text"]:focus{outline:none;border-color:var(--accent)}
 .round-name-row input[type="text"]::placeholder{color:#666}
-.round-video-url-row{display:none;align-items:center;gap:6px;width:100%;flex-basis:100%;padding-top:2px}
+.round-video-url-row{display:none;align-items:center;gap:5px;width:100%;flex-basis:100%;padding-top:2px}
 .round-video-url-row.open{display:flex}
-.round-video-url-row input{flex:1;min-width:0;background:#161616;border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px;font-weight:600;padding:6px 9px}
-.round-video-url-row input:focus{outline:none;border-color:var(--accent)}
-.round-video-url-row input::placeholder{color:#666}
+.round-video-url-row input[type="url"]{flex:1;min-width:0;background:#161616;border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px;font-weight:600;padding:6px 8px}
+.round-video-url-row input[type="url"]:focus{outline:none;border-color:var(--accent)}
+.round-video-url-row input[type="url"]::placeholder{color:#666}
 .mini-icon-btn{flex:0 0 auto;padding:7px 8px;border:1px solid var(--border);border-radius:6px;background:#161616;color:var(--text-secondary);font-size:12px;font-weight:800;text-transform:none;letter-spacing:normal;line-height:1}
 .mini-icon-btn:hover:not(:disabled){color:var(--text);border-color:var(--accent);background:#222}
 .mini-icon-btn.del:hover:not(:disabled){color:#ff5b62;border-color:#e2141f}
-.mini-icon-btn.mode-reps{border-color:rgba(226,20,31,.55);color:#fff;background:rgba(226,20,31,.14)}
-.mini-icon-btn.video-set{border-color:rgba(226,20,31,.6);color:#ff8a8f;background:rgba(226,20,31,.14)}
+.mini-icon-btn.mode-reps,.mini-icon-btn.video-set{border-color:rgba(226,20,31,.6);color:#ff8a8f;background:rgba(226,20,31,.14)}
 .round-video-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:7px 8px;border:1px solid var(--border);border-radius:6px;background:#161616;color:var(--accent);text-decoration:none;font-size:11.5px;font-weight:800;white-space:nowrap}
 .round-video-link:hover{background:#222;border-color:var(--accent)}
 .round-name-bottom{display:flex;align-items:flex-end;gap:8px;padding-left:29px;flex-wrap:wrap}
@@ -192,21 +191,24 @@ body.gym-mode .time{font-size:clamp(76px,24vw,196px)}
 body.gym-mode .time.reps-mode{font-size:clamp(54px,16vw,130px)}
 body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 .modal-backdrop{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.84);backdrop-filter:blur(4px)}
-#pasteListModal{z-index:9999}
-#roundVideoModal{z-index:10000}
+#pasteListModal{z-index:9999}#roundVideoModal{z-index:10000}
 .modal-backdrop.open{display:flex}
 .modal-dialog{width:min(920px,96vw);background:#111;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;max-height:92vh}
 .modal-dialog.vertical-video{width:min(390px,92vw)}
+.modal-dialog.ig-video{width:min(420px,94vw)}
 .modal-dialog.picker-dialog{width:min(480px,96vw)}
 .modal-dialog.catalog-dialog{width:min(640px,96vw)}
 .modal-dialog.builder-dialog{width:min(940px,96vw)}
 .modal-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border)}
 .modal-title{min-width:0;flex:1;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.modal-header-actions{display:flex;align-items:center;gap:8px}
+.modal-header-actions{display:flex;align-items:center;gap:6px}
 .modal-resume-btn{padding:7px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;text-transform:uppercase;display:none}
+.modal-ext-btn{width:34px;height:34px;border-radius:6px;border:1px solid var(--border);background:#1b1b1b;color:var(--text-secondary);text-decoration:none;font-size:15px;font-weight:800;display:none;align-items:center;justify-content:center}
+.modal-ext-btn:hover{color:#fff;border-color:var(--accent)}
 .modal-close{width:34px;height:34px;padding:0;border-radius:6px;background:#1b1b1b;font-size:20px;line-height:1}
 .round-video-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 .round-video-frame-wrap.vertical{aspect-ratio:9/16;max-height:76vh}
+.round-video-frame-wrap.instagram{aspect-ratio:9/14;max-height:76vh;background:#fff}
 .round-video-frame-wrap iframe,.round-video-frame-wrap video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .round-video-frame-wrap video{object-fit:contain;background:#000}
 .video-play-overlay{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;padding:13px 18px;border-radius:999px;border:2px solid #fff;background:rgba(226,20,31,.92);color:#fff;font-size:13px;font-weight:800;display:none;align-items:center;justify-content:center;z-index:2}
@@ -336,7 +338,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
     <div>
       <div class="settings-block-title">Azzera dati su questo dispositivo</div>
       <button class="preset-btn" id="factoryResetBtn" style="width:100%;border-color:#e2141f;color:#ff8a8f">Ripristina tutto</button>
-      <div class="settings-hint">Cancella allenamenti salvati, preferenze e cronologia da questo browser.</div>
+      <div class="settings-hint">Cancella allenamenti salvati, preferenze, video locali e cronologia da questo browser.</div>
     </div>
   </div>
 </section>
@@ -366,7 +368,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
       <div class="panel-card">
         <h2 class="panel-heading has-switch">
           <span>Tempi dell'allenamento</span>
-          <div class="mode-switch" id="workModeSwitch" title="Scegli tra tutto a Tempo, Misto (alcuni a Tempo e altri a Reps) oppure tutto a Reps">
+          <div class="mode-switch" id="workModeSwitch" title="Scegli tra tutto a Tempo, Misto oppure tutto a Reps">
             <button type="button" class="mode-switch-btn active" data-mode="time">⏱️ Tempo</button>
             <button type="button" class="mode-switch-btn" data-mode="mixed">🔀 Misto</button>
             <button type="button" class="mode-switch-btn" data-mode="reps">🔁 Reps</button>
@@ -397,7 +399,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
   <details class="round-names-details" id="roundNamesDetails">
     <summary>Sequenza esercizi &amp; tempi/reps nella sessione <span class="summary-count" id="roundNamesCount">(0)</span></summary>
     <div class="round-toolbar">
-      <span class="round-toolbar-hint">Tocca <strong>🔗</strong> per aggiungere un URL video personalizzato e <strong>⏱️ / 🔁</strong> per creare schede miste.</span>
+      <span class="round-toolbar-hint">Tocca <strong>🔗</strong> per incollare un link (YouTube, Instagram, .mp4) o caricare un file video con <strong>📁</strong>; tocca <strong>⏱️ / 🔁</strong> per schede miste.</span>
       <div class="round-toolbar-actions">
         <button type="button" class="preset-btn" id="openCatalogFromListBtn" style="flex:0 0 auto">📚 Dal catalogo</button>
         <button type="button" class="preset-btn" id="pasteListBtn" style="flex:0 0 auto">📋 Incolla lista</button>
@@ -453,7 +455,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
         </details>
       </div>
       <div class="builder-step">
-        <div class="builder-step-title"><div class="builder-step-title-left"><span class="step-num">3</span> Scegli o scrivi gli esercizi (🔗 URL video · ⏱️/🔁 misto)</div></div>
+        <div class="builder-step-title"><div class="builder-step-title-left"><span class="step-num">3</span> Scegli o scrivi gli esercizi (🔗 URL o 📁 file · ⏱️/🔁 misto)</div></div>
         <div class="builder-split">
           <div class="builder-pane">
             <div class="builder-pane-head"><span>La tua sequenza <strong id="builderSelectedCount">(0)</strong></span><button type="button" class="mini-icon-btn" id="builderPasteBtn">📋 Incolla lista</button></div>
@@ -492,7 +494,14 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 
 <div id="roundVideoModal" class="modal-backdrop" aria-hidden="true">
   <div id="roundVideoDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="roundVideoTitle">
-    <div class="modal-header"><div id="roundVideoTitle" class="modal-title">Video esercizio</div><div class="modal-header-actions"><button id="roundVideoResume" class="modal-resume-btn" type="button">▶ Riprendi timer</button><button id="roundVideoClose" class="modal-close" type="button" aria-label="Chiudi video">×</button></div></div>
+    <div class="modal-header">
+      <div id="roundVideoTitle" class="modal-title">Video esercizio</div>
+      <div class="modal-header-actions">
+        <button id="roundVideoResume" class="modal-resume-btn" type="button">▶ Riprendi timer</button>
+        <a id="roundVideoExternal" class="modal-ext-btn" href="#" target="_blank" rel="noopener noreferrer" title="Apri nell'app/browser">↗</a>
+        <button id="roundVideoClose" class="modal-close" type="button" aria-label="Chiudi video">×</button>
+      </div>
+    </div>
     <div id="roundVideoWrap" class="round-video-frame-wrap">
       <iframe id="roundVideoFrame" title="Video esercizio RastaPower" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       <video id="roundVideoPlayer" playsinline controls preload="metadata" style="display:none"></video>
@@ -512,7 +521,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
   <div class="modal-dialog picker-dialog" role="dialog" aria-modal="true" aria-labelledby="pasteTitle">
     <div class="modal-header"><div id="pasteTitle" class="modal-title">Incolla lista esercizi</div><button id="pasteClose" class="modal-close" type="button" aria-label="Chiudi">×</button></div>
     <div class="picker-body">
-      <div class="paste-hint">Un esercizio per riga. Puoi anche mescolare <strong>tempo</strong> e <strong>reps</strong> nella stessa scheda (es. <em>Rastapower Samurai 40s</em>, <em>Plank 1:00</em>, <em>5 Pull up</em>, <em>Push up x12</em>).</div>
+      <div class="paste-hint">Un esercizio per riga. Puoi mescolare <strong>tempo</strong> e <strong>reps</strong> nella stessa scheda (es. <em>Rastapower Samurai 40s</em>, <em>Plank 1:00</em>, <em>5 Pull up</em>, <em>Push up x12</em>).</div>
       <textarea id="pasteTextarea" class="paste-textarea" placeholder="Esempio misto:&#10;Rastapower Samurai 40s&#10;5 Pull up&#10;Rastapower Clock 1:00&#10;Push up x10"></textarea>
       <button type="button" class="preset-btn primary-action" id="pasteApplyBtn">Applica questi esercizi</button>
     </div>
@@ -555,12 +564,11 @@ const ROUND_KEYS=['roundNames','roundWorkSec','roundRestSec','roundModes','round
 let state='idle',phase='work',globalWorkMode='time',currentRound=1,totalRounds=8,currentCycle=1,totalCycles=1,
   timeLeft=40,phaseDuration=40,phaseEndTime=0,phaseStartTime=0,elapsedWorkSec=0,workoutElapsedMs=0,
   runSegmentStartMs=0,actualPhaseMs={warmup:0,work:0,rest:0,cooldown:0},intervalId=null,wakeLock=null,
-  pausedByVideo=false,activePickerRound=-1,pasteTarget='main',finishVideoTimeout=null,finishFallbackTimeout=null;
+  pausedByVideo=false,activePickerRound=-1,pasteTarget='main',finishVideoTimeout=null,finishFallbackTimeout=null,
+  activeVideoObjectUrl='';
 
 const phaseLabel={prep:'Preparati',warmup:'Riscaldamento',work:'Lavoro',rest:'Recupero',cycleRest:'Pausa sessione',cooldown:'Defaticamento'};
-
 const CATALOG_EXERCISES=['Rastapower - Six Twelve','Rastapower - Ugly Rope','Rastapower - Powerslave','Rastapower - Berserker','Rastapower - Uppercut','Rastapower - 45','Rastapower Stamford Bridge Cocktail','Rastapower Knight Cocktail','Rastapower Swing and Rastaelasta','Plank and Rastapower','Rastapower Cocktail Fly Away','Rastapower - Nunchaku','Rastapower - Hammer Throw','Rastapower Elastic Trunk','Rasta Wildbag Conditioning','Rastapower - Lion','Rastapower Alan','Rastapower - Cross','Rastapower Wildbag','Rastapower Wildbag (Handle)','Rastapower Shin Conditioning','Rastapower Samurai Surprise','Rastapower Sakara','Rastapower Clock','Rastapower Jungle','Rastapower Silver Back','Rastapower Wildbag with Elasta','Rastapower Samurai Inverted','Rastapower Samurai','Rastapower Cocktail n°1','Rastapower Victory','Rastapower Hells Bells','Rastapower - Double Bells','Rasta Elasta Strengthening','Rastapower Judo Throwing','Rastapower - Triswitch','Rastapower - Conan','Rastapower - Thor','Rastapower - Fisherman','Rastapower - Baby','Rastapower - Baseball Fury','Rastapower - Wildbag Rocket','Rastapower - Swing','Rastapower - Eagle','Rastapower Around - Plus','Rastapower - Around','Rastapower - Tormentor','Rastapower - Dead Man Walking','Rastapower One Two','Rastapower Halo','Rastapower Tornado','Rastapower Bridge','Rastapower Launch','Rastapower Lumberjack','Rasta Attack','Rastapower Combo Centurion','Rasta Power Smash','Rasta Bell','Rastapower Rastapower'];
-
 const STARTER_PRESETS=[
   {id:'p_starter_base',name:'RastaPower Base (8 es.)',warmupMin:'1',warmupSec:'0',workMin:'0',workSec:'40',restMin:'0',restSec:'20',rounds:'8',cycles:'1',cycleRestMin:'0',cycleRestSec:'0',cooldownMin:'1',cooldownSec:'0',roundNames:['Rastapower Rastapower','Rastapower Sakara','Rastapower Clock','Rastapower Samurai','Rastapower Halo','Rastapower Tornado','Rastapower Bridge','Rastapower Lumberjack'],roundWorkSec:[40,40,40,40,40,40,40,40],roundRestSec:[20,20,20,20,20,20,20,20]},
   {id:'p_starter_circuito4',name:'Circuito Completo (4 sessioni)',warmupMin:'5',warmupSec:'0',workMin:'0',workSec:'40',restMin:'0',restSec:'20',rounds:'8',cycles:'4',cycleRestMin:'2',cycleRestSec:'0',cooldownMin:'5',cooldownSec:'0',roundNames:['Rastapower Rastapower','Rastapower Wildbag','Rastapower - Fisherman','Rastapower - Baseball Fury','Rastapower Tornado','Rastapower - Double Bells','Rastapower - Triswitch','Rastapower - Dead Man Walking'],roundWorkSec:[40,40,40,40,40,40,40,40],roundRestSec:[20,20,20,20,20,20,20,20]}
@@ -594,10 +602,7 @@ function applyKcalProfile(){
   kcalIntensityOptions.querySelectorAll('.option-btn').forEach(b=>b.classList.toggle('selected',parseFloat(b.dataset.intensity)===prefs.kcalIntensity));
 }
 
-function computeBmrPerMin(){
-  const w=Math.max(35,Math.min(200,prefs.kcalWeight||62)),h=Math.max(120,Math.min(230,prefs.kcalHeight||165)),a=Math.max(14,Math.min(99,prefs.kcalAge||38));
-  return Math.max(.6,(prefs.kcalSex==='m'?(10*w+6.25*h-5*a+5):(10*w+6.25*h-5*a-161))/1440);
-}
+function computeBmrPerMin(){const w=Math.max(35,Math.min(200,prefs.kcalWeight||62)),h=Math.max(120,Math.min(230,prefs.kcalHeight||165)),a=Math.max(14,Math.min(99,prefs.kcalAge||38));return Math.max(.6,(prefs.kcalSex==='m'?(10*w+6.25*h-5*a+5):(10*w+6.25*h-5*a-161))/1440)}
 function computePlannedPhaseSeconds(){
   const c=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),y=Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1));
   let ws=0,rs=0;for(let i=0;i<c;i++){ws+=roundWorkDuration(i);if(i<c-1)rs+=roundRestDuration(i)}
@@ -614,18 +619,77 @@ function flushCurrentPhaseMs(){
   else if(phase==='warmup'||phase==='prep')actualPhaseMs.warmup+=d;else if(phase==='cooldown')actualPhaseMs.cooldown+=d;
 }
 
+/* ---------- Local Video Storage (IndexedDB with in-memory fallback) ---------- */
+const VIDEO_DB_NAME='rastatimer-videos',VIDEO_STORE='videos',memVideos=new Map();
+const isLocalVideoRef=v=>/^(idb|local-mem):/.test((v||'').trim());
+function openVideoDB(){
+  return new Promise((res,rej)=>{
+    if(!('indexedDB' in window)){rej(new Error('no-idb'));return}
+    const rq=indexedDB.open(VIDEO_DB_NAME,1);
+    rq.onupgradeneeded=()=>{if(!rq.result.objectStoreNames.contains(VIDEO_STORE))rq.result.createObjectStore(VIDEO_STORE)};
+    rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);
+  });
+}
+async function saveLocalVideoFile(file){
+  const key='vid_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+  try{
+    const db=await openVideoDB();
+    await new Promise((res,rej)=>{const tx=db.transaction(VIDEO_STORE,'readwrite');tx.objectStore(VIDEO_STORE).put({blob:file,name:file.name||'video'},key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+    db.close();return 'idb:'+key;
+  }catch(e){
+    memVideos.set(key,file);showStatus('Spazio browser non disponibile o pieno: il video resta attivo solo per questa sessione.');
+    return 'local-mem:'+key;
+  }
+}
+async function loadLocalVideoBlob(ref){
+  const key=(ref||'').replace(/^(idb|local-mem):/,'');
+  if(ref.startsWith('local-mem:'))return memVideos.get(key)||null;
+  try{
+    const db=await openVideoDB();
+    const rec=await new Promise((res,rej)=>{const tx=db.transaction(VIDEO_STORE,'readonly');const rq=tx.objectStore(VIDEO_STORE).get(key);rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error)});
+    db.close();return rec&&rec.blob?rec.blob:null;
+  }catch(e){return null}
+}
+async function deleteLocalVideoIfUnused(ref){
+  if(!isLocalVideoRef(ref))return;
+  if(prefs.roundVideos.includes(ref)||presets.some(p=>Array.isArray(p.roundVideos)&&p.roundVideos.includes(ref))||builderItems.some(it=>it.video===ref))return;
+  const key=ref.replace(/^(idb|local-mem):/,'');memVideos.delete(key);
+  if(ref.startsWith('idb:'))try{const db=await openVideoDB();const tx=db.transaction(VIDEO_STORE,'readwrite');tx.objectStore(VIDEO_STORE).delete(key);tx.oncomplete=()=>db.close()}catch(e){}
+}
+function revokeActiveVideoUrl(){if(activeVideoObjectUrl){URL.revokeObjectURL(activeVideoObjectUrl);activeVideoObjectUrl=''}}
+
 const EXERCISE_VIDEO_URLS={'Rastapower - Six Twelve':'mthyHGG10Bc','Rastapower - Ugly Rope':'jf2kdWUoKNI','Rastapower - Powerslave':'Ox4ydoxw6ZQ','Rastapower - Berserker':'mqTNqhkPzhY','Rastapower - Uppercut':'4JHMm_neL-E','Rastapower - 45':'kKBsIkSMseY','Rastapower - Forty Five':'kKBsIkSMseY','Rastapower Stamford Bridge Cocktail':'wDwa9OtjTd4','Rastapower Knight Cocktail':'kbPtfCq50_s','Rastapower Swing and Rastaelasta':'3LI5GkUPYiY','Plank and Rastapower':'Zv7PZWkyxPI','Rastapower Cocktail Fly Away':'XIbJvrPQXoM','Rastapower - Nunchaku':'hLjr5TOeqAE','Rastapower - Hammer Throw':'V5TEyCZln4A','Rastapower Elastic Trunk':'7zoiTSWZMl0','Rasta Wildbag Conditioning':'Xu4r9YEl_yI','Rastapower - Lion':'9RHTFJaPFkk','Rastapower Alan':'tk6VoRHaxuU','Rastapower - Cross':'YCDF9j44Q-E','Rastapower Wildbag':'ZKM4fFJA-eo','Rastapower Wildbag (Handle)':'VnmLzxqNDWo','Rastapower Shin Conditioning':'fm8Af99eWEM','Rastapower Samurai Surprise':'RwVZV4gbumY','Rastapower Sakara':'OVv35IPXEKc','Sakara Rasta Power':'ZKM4fFJA-eo','Rastapower Clock':'aWcIP_dvwu4','Rastapower Jungle':'Bm_fZvQ3Mj8','Rastapower Silver Back':'d0IB-Glweww','Rastapower Wildbag with Elasta':'WjDEdRmjzFI','Rastapower Wildbag training with Elasta':'AZ_S7nNkIfA','Rastapower WildBag + Rasta Elastic':'6HpaD4senV0','Rastapower Samurai Inverted':'mELHd0BegXM','Rastapower Samurai':'KugabVIPkK4','Rastapower Cocktail n°1':'QuZlSgGyAX4','Rastapower Victory':'-rTbYJPQnzI','Rastapower Hells Bells':'bOYyn1CjJxI','Rastapower - Double Bells':'ZPzfGjBFZAs','Rasta Elasta Strengthening':'8hSApsIojcw','Rastapower Judo Throwing':'_2kR58lrj-k','Judo training with Rastapower':'XkIJYlChjcE','Rastapower - Triswitch':'_X0rqIKFarU','Rastapower - Conan':'Bt2xXyv9Tb0','Rastapower - Thor':'abvh7t0VtH0','Rastapower - Fisherman':'bubEOm9KONE','Rastapower - Baby':'Lk5iz9sEL7k','Rastapower - Baseball Fury':'DwpPrXUiXxE','Rastapower - Wildbag Rocket':'s4Fwpdn736I','Rastapower - Swing':'zc2x9NQSfV8','Rastapower - Twist':'zc2x9NQSfV8','Rastapower - Eagle':'b91bp6TRpPI','Rastapower Around - Plus':'CBhz3Q_asdA','Rastapower - Around':'az-tmjA8Zdk','Rastapower - Tormentor':'fp0pcpKwVZU','Rastapower - Dead Man Walking':'ajeEnTIIQNo','Rastapower One Two':'4tViHqOq0TM','Rastapower Halo':'BBxoEmb1eZY','Rastapower Tornado':'hMwJAtzd-Cg','Rasta Tornado':'-hwJYnTxllU','Rastapower Bridge':'V5ZaedRAFv0','Rastapower Launch':'HbF-Pm6oMJg','Rastapower Lumberjack':'STmp4w17fyo','Rasta Attack':'dHqQgrG26Yg','Rastapower Combo Centurion':'7R0ql2Z4Kq4','Rasta Power Smash':'slFkTaTN3pw','Rasta Bell':'78YpHU6KQvk','Rastapower Rastapower':'cm31naYADhY','Rastapower Basic Exercise 1':'cm31naYADhY'};
 const VIDEO_URL_BY_LOWER={};
 Object.keys(EXERCISE_VIDEO_URLS).forEach(k=>{VIDEO_URL_BY_LOWER[k.toLowerCase()]='https://www.youtube.com/watch?v='+EXERCISE_VIDEO_URLS[k]});
 const getExerciseVideoUrl=n=>VIDEO_URL_BY_LOWER[(n||'').trim().toLowerCase()]||'';
 
 function normalizeVideoUrl(raw){
-  const s=(raw||'').trim();if(!s)return '';
+  const s=(raw||'').trim();if(!s||isLocalVideoRef(s))return '';
   if(/^[a-z][a-z0-9+.-]*:/i.test(s)&&!/^https?:/i.test(s))return '';
   try{const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s);return(u.protocol==='http:'||u.protocol==='https:')?u.href:''}catch(e){return ''}
 }
+function getValidVideoRef(raw){const s=(raw||'').trim();return isLocalVideoRef(s)?s:normalizeVideoUrl(s)}
 const isDirectVideoUrl=u=>/\.(mp4|webm|mov|m4v|ogg)(\?|#|$)/i.test(u||'');
-function getRoundVideoUrl(i,name){const c=(i>=0&&prefs.roundVideos&&prefs.roundVideos[i])?normalizeVideoUrl(prefs.roundVideos[i]):'';return c||getExerciseVideoUrl(name)}
+function getRoundVideoUrl(i,name){const c=(i>=0&&prefs.roundVideos&&prefs.roundVideos[i])?getValidVideoRef(prefs.roundVideos[i]):'';return c||getExerciseVideoUrl(name)}
+
+function youtubeEmbedUrl(url){
+  try{
+    const u=new URL(url),host=u.hostname.replace(/^(www\.|m\.)/,'');let id='';
+    if(host==='youtu.be')id=u.pathname.replace(/^\//,'').split('/')[0]||'';
+    else if(host.endsWith('youtube.com')||host.endsWith('youtube-nocookie.com')){id=u.searchParams.get('v')||'';if(!id&&/^\/(shorts|embed|live)\//.test(u.pathname))id=u.pathname.split('/')[2]||''}
+    return id?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1':'';
+  }catch(e){return ''}
+}
+function instagramEmbedUrl(url){
+  try{
+    const u=new URL(url),host=u.hostname.replace(/^(www\.|m\.)/,'');
+    if(host!=='instagram.com'&&host!=='instagr.am')return '';
+    if(/^\/share\//i.test(u.pathname))return '';
+    const m=u.pathname.match(/\/(reels?|p|tv)\/([A-Za-z0-9_-]+)/i);if(!m)return '';
+    const kind=m[1].toLowerCase()==='reels'?'reel':m[1].toLowerCase();
+    return 'https://www.instagram.com/'+kind+'/'+encodeURIComponent(m[2])+'/embed/';
+  }catch(e){return ''}
+}
 
 const builderModal=$('builderModal'),builderClose=$('builderClose'),builderName=$('builderName'),builderModeSwitch=$('builderModeSwitch'),
   builderWorkTimeField=$('builderWorkTimeField'),builderWorkRepsField=$('builderWorkRepsField'),builderWorkReps=$('builderWorkReps'),
@@ -640,34 +704,42 @@ const builderModal=$('builderModal'),builderClose=$('builderClose'),builderName=
   catalogClose=$('catalogClose'),roundVideoModal=$('roundVideoModal'),roundVideoDialog=$('roundVideoDialog'),
   roundVideoWrap=$('roundVideoWrap'),roundVideoFrame=$('roundVideoFrame'),roundVideoPlayer=$('roundVideoPlayer'),
   roundVideoPlayOverlay=$('roundVideoPlayOverlay'),roundVideoTitle=$('roundVideoTitle'),roundVideoClose=$('roundVideoClose'),
-  roundVideoResume=$('roundVideoResume'),exercisePickerModal=$('exercisePickerModal'),pickerSearch=$('pickerSearch'),
-  pickerList=$('pickerList'),pickerClose=$('pickerClose'),pasteListModal=$('pasteListModal'),pasteTextarea=$('pasteTextarea'),
-  pasteApplyBtn=$('pasteApplyBtn'),pasteClose=$('pasteClose');
+  roundVideoResume=$('roundVideoResume'),roundVideoExternal=$('roundVideoExternal'),exercisePickerModal=$('exercisePickerModal'),
+  pickerSearch=$('pickerSearch'),pickerList=$('pickerList'),pickerClose=$('pickerClose'),pasteListModal=$('pasteListModal'),
+  pasteTextarea=$('pasteTextarea'),pasteApplyBtn=$('pasteApplyBtn'),pasteClose=$('pasteClose');
 
 function syncBodyOverflow(){document.body.style.overflow=[roundVideoModal,builderModal,catalogModal,exercisePickerModal,pasteListModal].some(m=>m.classList.contains('open'))?'hidden':''}
-function youtubeEmbedUrl(url){
-  try{
-    const u=new URL(url),host=u.hostname.replace(/^www\./,'');let id='';
-    if(host==='youtu.be')id=u.pathname.replace(/^\//,'').split('/')[0]||'';
-    else if(host.endsWith('youtube.com')||host.endsWith('youtube-nocookie.com')){id=u.searchParams.get('v')||'';if(!id&&/^\/(shorts|embed|live)\//.test(u.pathname))id=u.pathname.split('/')[2]||''}
-    return id?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1':'';
-  }catch(e){return ''}
-}
-function openExerciseVideo(name,explicitUrl){
-  const rawUrl=normalizeVideoUrl(explicitUrl)||getExerciseVideoUrl(name);if(!rawUrl)return;
-  const embed=youtubeEmbedUrl(rawUrl),direct=isDirectVideoUrl(rawUrl);
-  if(!embed&&!direct){if(state==='running')pause();window.open(rawUrl,'_blank','noopener,noreferrer');return}
+async function openExerciseVideo(name,explicitRef){
+  const ref=getValidVideoRef(explicitRef)||getExerciseVideoUrl(name);if(!ref)return;
+  const isLocal=isLocalVideoRef(ref);
+  let playSrc=ref,yt='',ig='',direct=false;
+  if(isLocal){
+    const blob=await loadLocalVideoBlob(ref);
+    if(!blob){showStatus('Video locale non trovato su questo dispositivo: ricaricalo con 📁.');return}
+    revokeActiveVideoUrl();activeVideoObjectUrl=URL.createObjectURL(blob);playSrc=activeVideoObjectUrl;direct=true;
+  }else{
+    yt=youtubeEmbedUrl(ref);ig=yt?'':instagramEmbedUrl(ref);direct=!yt&&!ig&&isDirectVideoUrl(ref);
+    if(!yt&&!ig&&!direct){if(state==='running')pause();window.open(ref,'_blank','noopener,noreferrer');return}
+  }
   if(state==='running'){pause();pausedByVideo=true}else pausedByVideo=false;
-  roundVideoDialog.classList.remove('vertical-video');roundVideoWrap.classList.remove('vertical');
+  roundVideoDialog.classList.remove('vertical-video','ig-video');roundVideoWrap.classList.remove('vertical','instagram');
   roundVideoPlayOverlay.style.display='none';roundVideoResume.style.display=pausedByVideo?'inline-block':'none';
   roundVideoTitle.textContent=name||'Video esercizio';
-  if(embed){roundVideoPlayer.pause();roundVideoPlayer.removeAttribute('src');roundVideoPlayer.style.display='none';roundVideoFrame.style.display='block';roundVideoFrame.src=embed}
-  else{roundVideoFrame.src='';roundVideoFrame.style.display='none';roundVideoPlayer.style.display='block';roundVideoPlayer.src=rawUrl;roundVideoPlayer.currentTime=0;const p=roundVideoPlayer.play();if(p&&typeof p.catch==='function')p.catch(()=>{roundVideoPlayOverlay.style.display='flex'})}
+  roundVideoExternal.style.display=ig?'inline-flex':'none';roundVideoExternal.href=ig?ref:'#';
+  if(yt||ig){
+    if(ig){roundVideoDialog.classList.add('ig-video');roundVideoWrap.classList.add('instagram')}
+    roundVideoPlayer.pause();roundVideoPlayer.removeAttribute('src');roundVideoPlayer.style.display='none';
+    roundVideoFrame.style.display='block';roundVideoFrame.src=yt||ig;
+  }else{
+    roundVideoFrame.src='';roundVideoFrame.style.display='none';roundVideoPlayer.style.display='block';
+    roundVideoPlayer.src=playSrc;roundVideoPlayer.currentTime=0;
+    const p=roundVideoPlayer.play();if(p&&typeof p.catch==='function')p.catch(()=>{roundVideoPlayOverlay.style.display='flex'});
+  }
   roundVideoModal.classList.add('open');roundVideoModal.setAttribute('aria-hidden','false');syncBodyOverflow();
 }
 function openFinishVideo(){
-  if(!FINISH_VIDEO_SRC)return;
-  pausedByVideo=false;roundVideoResume.style.display='none';roundVideoTitle.textContent='RastaPower — Freedom of Power';
+  if(!FINISH_VIDEO_SRC)return;pausedByVideo=false;roundVideoResume.style.display='none';roundVideoExternal.style.display='none';
+  roundVideoTitle.textContent='RastaPower — Freedom of Power';roundVideoDialog.classList.remove('ig-video');roundVideoWrap.classList.remove('instagram');
   roundVideoDialog.classList.add('vertical-video');roundVideoWrap.classList.add('vertical');roundVideoPlayOverlay.style.display='none';
   const yt=youtubeEmbedUrl(FINISH_VIDEO_SRC);
   if(yt){roundVideoPlayer.pause();roundVideoPlayer.removeAttribute('src');roundVideoPlayer.style.display='none';roundVideoFrame.style.display='block';roundVideoFrame.src=yt}
@@ -678,20 +750,16 @@ roundVideoPlayOverlay.addEventListener('click',()=>{roundVideoPlayOverlay.style.
 roundVideoPlayer.addEventListener('play',()=>{roundVideoPlayOverlay.style.display='none'});
 function closeExerciseVideo(resume){
   roundVideoModal.classList.remove('open');roundVideoModal.setAttribute('aria-hidden','true');
-  roundVideoFrame.src='';roundVideoPlayer.pause();roundVideoPlayer.removeAttribute('src');roundVideoPlayer.load();
+  roundVideoFrame.src='';roundVideoPlayer.pause();roundVideoPlayer.removeAttribute('src');roundVideoPlayer.load();revokeActiveVideoUrl();
   roundVideoPlayer.style.display='none';roundVideoPlayOverlay.style.display='none';roundVideoFrame.style.display='block';
-  roundVideoDialog.classList.remove('vertical-video');roundVideoWrap.classList.remove('vertical');syncBodyOverflow();
+  roundVideoExternal.style.display='none';roundVideoDialog.classList.remove('vertical-video','ig-video');roundVideoWrap.classList.remove('vertical','instagram');syncBodyOverflow();
   const sr=resume&&pausedByVideo&&state==='paused';pausedByVideo=false;roundVideoResume.style.display='none';if(sr)start();
 }
 roundVideoClose.addEventListener('click',()=>closeExerciseVideo(false));
 roundVideoResume.addEventListener('click',()=>closeExerciseVideo(true));
 roundVideoModal.addEventListener('click',e=>{if(e.target===roundVideoModal)closeExerciseVideo(false)});
 
-function detectModeFromModes(modes,count){
-  if(!count||count<=0)return 'time';let t=false,r=false;
-  for(let i=0;i<count;i++){if(modes[i]==='reps')r=true;else t=true;if(t&&r)return 'mixed'}
-  return r?'reps':'time';
-}
+function detectModeFromModes(modes,count){if(!count||count<=0)return 'time';let t=false,r=false;for(let i=0;i<count;i++){if(modes[i]==='reps')r=true;else t=true;if(t&&r)return 'mixed'}return r?'reps':'time'}
 function parseExerciseLine(raw){
   const c=(raw||'').replace(/^\s*(?:\d+[.)]\s*|[-•*]\s+)/,'').trim();if(!c)return null;
   let m=c.match(/^(.+?)\s+(?:(\d+)\s*:\s*([0-5]\d)|(\d+)\s*(?:s|sec|secondi))$/i);
@@ -709,16 +777,13 @@ let builderItems=[],builderWorkMode='time';
 function setBuilderWorkMode(mode){
   builderWorkMode=(mode==='reps'||mode==='mixed')?mode:'time';
   builderModeSwitch.querySelectorAll('.mode-switch-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===builderWorkMode));
-  builderWorkTimeField.style.display=builderWorkMode!=='reps'?'block':'none';
-  builderWorkRepsField.style.display=builderWorkMode!=='time'?'block':'none';
+  builderWorkTimeField.style.display=builderWorkMode!=='reps'?'block':'none';builderWorkRepsField.style.display=builderWorkMode!=='time'?'block':'none';
 }
 function syncBuilderModeIndicator(){if(builderItems.length>0)setBuilderWorkMode(detectModeFromModes(builderItems.map(it=>it.mode),builderItems.length))}
 builderModeSwitch.addEventListener('click',e=>{
-  const b=e.target.closest('.mode-switch-btn');if(!b)return;const nm=b.dataset.mode;setBuilderWorkMode(nm);
-  if(nm==='mixed'){renderBuilderSelected();return}
+  const b=e.target.closest('.mode-switch-btn');if(!b)return;const nm=b.dataset.mode;setBuilderWorkMode(nm);if(nm==='mixed'){renderBuilderSelected();return}
   const dr=Math.max(1,Math.min(999,parseInt(builderWorkReps.value)||10)),ds=getDuration(builderWorkMin,builderWorkSec)||40;
-  builderItems.forEach(it=>{it.mode=nm;if(nm==='reps'&&!it.reps)it.reps=dr;if(nm==='time'&&!it.sec)it.sec=ds});
-  renderBuilderSelected();
+  builderItems.forEach(it=>{it.mode=nm;if(nm==='reps'&&!it.reps)it.reps=dr;if(nm==='time'&&!it.sec)it.sec=ds});renderBuilderSelected();
 });
 [builderWorkMin,builderWorkSec].forEach(el=>el.addEventListener('input',()=>{const s=getDuration(builderWorkMin,builderWorkSec);builderItems.forEach(it=>{if(it.mode==='time')it.sec=s});renderBuilderSelected()}));
 builderWorkReps.addEventListener('input',()=>{const r=Math.max(1,Math.min(999,parseInt(builderWorkReps.value)||1));builderItems.forEach(it=>{if(it.mode==='reps')it.reps=r});renderBuilderSelected()});
@@ -736,13 +801,27 @@ function renderBuilderSelected(){
     main.append(idx,title);
     const ctrls=document.createElement('div');ctrls.className='builder-selected-controls';
     const bUrlRow=document.createElement('div');bUrlRow.className='round-video-url-row'+(item._urlOpen?' open':'');
-    const bUrlInp=document.createElement('input');bUrlInp.type='url';bUrlInp.placeholder='Link video personalizzato (YouTube, .mp4, Instagram...)';bUrlInp.value=item.video||'';
-    const bUrlClr=document.createElement('button');bUrlClr.type='button';bUrlClr.className='mini-icon-btn del';bUrlClr.textContent='✕';bUrlClr.title='Rimuovi link';
-    const bLink=document.createElement('button');bLink.type='button';bLink.className='mini-icon-btn'+(normalizeVideoUrl(item.video)?' video-set':'');bLink.textContent='🔗';bLink.title='URL video personalizzato';
+    const bUrlInp=document.createElement('input');bUrlInp.type='url';
+    const bFileInp=document.createElement('input');bFileInp.type='file';bFileInp.accept='video/*';bFileInp.hidden=true;
+    const bFileBtn=document.createElement('button');bFileBtn.type='button';bFileBtn.className='mini-icon-btn';bFileBtn.textContent='📁';bFileBtn.title='Carica video dal dispositivo';
+    const bUrlClr=document.createElement('button');bUrlClr.type='button';bUrlClr.className='mini-icon-btn del';bUrlClr.textContent='✕';bUrlClr.title='Rimuovi video';
+    const bLink=document.createElement('button');bLink.type='button';bLink.className='mini-icon-btn';bLink.textContent='🔗';bLink.title='URL o file video';
+    const refreshB=()=>{
+      const hasL=isLocalVideoRef(item.video),valid=getValidVideoRef(item.video);
+      bLink.classList.toggle('video-set',!!valid);bFileBtn.classList.toggle('video-set',hasL);
+      bUrlInp.placeholder=hasL?('📁 '+(item._fileName||'Video salvato sul dispositivo')):'URL YouTube, Instagram, .mp4...';
+    };
+    bUrlInp.value=isLocalVideoRef(item.video)?'':(item.video||'');refreshB();
     bLink.addEventListener('click',()=>{item._urlOpen=!item._urlOpen;bUrlRow.classList.toggle('open',item._urlOpen);if(item._urlOpen)bUrlInp.focus()});
-    bUrlInp.addEventListener('input',()=>{item.video=bUrlInp.value.trim();bLink.classList.toggle('video-set',!!normalizeVideoUrl(item.video))});
-    bUrlClr.addEventListener('click',()=>{bUrlInp.value='';item.video='';bLink.classList.remove('video-set')});
-    bUrlRow.append(bUrlInp,bUrlClr);
+    bUrlInp.addEventListener('input',()=>{const old=item.video;item.video=bUrlInp.value.trim();item._fileName='';refreshB();if(isLocalVideoRef(old))deleteLocalVideoIfUnused(old)});
+    bFileBtn.addEventListener('click',()=>bFileInp.click());
+    bFileInp.addEventListener('change',async()=>{
+      const f=bFileInp.files&&bFileInp.files[0];if(!f)return;const old=item.video;
+      item.video=await saveLocalVideoFile(f);item._fileName=f.name;bUrlInp.value='';refreshB();if(isLocalVideoRef(old))deleteLocalVideoIfUnused(old);
+      bFileInp.value='';showStatus('Video "'+f.name+'" collegato!');
+    });
+    bUrlClr.addEventListener('click',()=>{const old=item.video;item.video='';item._fileName='';bUrlInp.value='';refreshB();if(isLocalVideoRef(old))deleteLocalVideoIfUnused(old)});
+    bUrlRow.append(bUrlInp,bFileBtn,bFileInp,bUrlClr);
     const isReps=item.mode==='reps';
     const mb=document.createElement('button');mb.type='button';mb.className='mini-icon-btn'+(isReps?' mode-reps':'');mb.textContent=isReps?'🔁':'⏱️';
     mb.title=isReps?'Modalità Reps (tocca per cambiare a Tempo)':'Modalità Tempo (tocca per cambiare a Reps)';
@@ -754,45 +833,36 @@ function renderBuilderSelected(){
     const unit=document.createElement('span');unit.className='builder-val-unit';unit.textContent=isReps?'reps':'sec';
     const up=document.createElement('button');up.type='button';up.className='mini-icon-btn';up.textContent='↑';up.disabled=i===0;up.addEventListener('click',()=>{[builderItems[i],builderItems[i-1]]=[builderItems[i-1],builderItems[i]];renderBuilderSelected()});
     const dn=document.createElement('button');dn.type='button';dn.className='mini-icon-btn';dn.textContent='↓';dn.disabled=i===builderItems.length-1;dn.addEventListener('click',()=>{[builderItems[i],builderItems[i+1]]=[builderItems[i+1],builderItems[i]];renderBuilderSelected()});
-    const dl=document.createElement('button');dl.type='button';dl.className='mini-icon-btn del';dl.textContent='✕';dl.addEventListener('click',()=>{builderItems.splice(i,1);syncBuilderModeIndicator();renderBuilderSelected()});
+    const dl=document.createElement('button');dl.type='button';dl.className='mini-icon-btn del';dl.textContent='✕';dl.addEventListener('click',()=>{const old=item.video;builderItems.splice(i,1);if(isLocalVideoRef(old))deleteLocalVideoIfUnused(old);syncBuilderModeIndicator();renderBuilderSelected()});
     ctrls.append(vi,unit,up,dn,dl);row.append(main,ctrls,bUrlRow);builderSelectedList.appendChild(row);
   });
 }
 
 function renderBuilderCatalog(filter){
   const q=(filter||'').trim().toLowerCase(),list=q?CATALOG_EXERCISES.filter(n=>n.toLowerCase().includes(q)):CATALOG_EXERCISES;
-  builderCatalogList.innerHTML='';
-  if(!list.length){builderCatalogList.innerHTML='<div class="history-empty">Nessun risultato.</div>';return}
+  builderCatalogList.innerHTML='';if(!list.length){builderCatalogList.innerHTML='<div class="history-empty">Nessun risultato.</div>';return}
   list.forEach(name=>{
     const row=document.createElement('div');row.className='catalog-item';
     const title=document.createElement('div');title.className='catalog-item-name';title.textContent=name;
     const actions=document.createElement('div');actions.className='catalog-item-actions';
     if(getExerciseVideoUrl(name)){const v=document.createElement('button');v.type='button';v.className='round-video-link';v.textContent='▶ Video';v.addEventListener('click',()=>openExerciseVideo(name));actions.appendChild(v)}
     const add=document.createElement('button');add.type='button';add.className='catalog-add-btn';add.textContent='+';add.title='Aggiungi alla scheda';
-    add.addEventListener('click',()=>{
-      if(builderItems.length>=100)return;
-      builderItems.push({name,mode:builderWorkMode==='reps'?'reps':'time',reps:Math.max(1,Math.min(999,parseInt(builderWorkReps.value)||10)),sec:getDuration(builderWorkMin,builderWorkSec)||40,video:''});
-      builderError.textContent='';renderBuilderSelected();add.textContent='✓';add.classList.add('added');setTimeout(()=>{add.textContent='+';add.classList.remove('added')},700);
-    });
+    add.addEventListener('click',()=>{if(builderItems.length>=100)return;builderItems.push({name,mode:builderWorkMode==='reps'?'reps':'time',reps:Math.max(1,Math.min(999,parseInt(builderWorkReps.value)||10)),sec:getDuration(builderWorkMin,builderWorkSec)||40,video:''});builderError.textContent='';renderBuilderSelected();add.textContent='✓';add.classList.add('added');setTimeout(()=>{add.textContent='+';add.classList.remove('added')},700)});
     actions.appendChild(add);row.append(title,actions);builderCatalogList.appendChild(row);
   });
 }
-
 function openBuilderModal(){
   builderName.value='';setBuilderWorkMode('time');builderWorkMin.value='0';builderWorkSec.value='40';builderWorkReps.value='10';
   builderRestMin.value='0';builderRestSec.value='20';builderCycles.value='1';builderCycleRestMin.value='2';builderCycleRestSec.value='0';
   builderWarmupMin.value='0';builderWarmupSec.value='0';builderCooldownMin.value='0';builderCooldownSec.value='0';
   builderCustomInput.value='';builderSearch.value='';builderError.textContent='';builderDownloadCopy.checked=false;builderItems=[];
   updateBuilderCycleRestUI();renderBuilderSelected();renderBuilderCatalog('');
-  builderModal.classList.add('open');builderModal.setAttribute('aria-hidden','false');syncBodyOverflow();
-  if(window.innerWidth>768)builderName.focus();
+  builderModal.classList.add('open');builderModal.setAttribute('aria-hidden','false');syncBodyOverflow();if(window.innerWidth>768)builderName.focus();
 }
 function closeBuilderModal(){builderModal.classList.remove('open');builderModal.setAttribute('aria-hidden','true');syncBodyOverflow()}
-newBuilderBtn.addEventListener('click',openBuilderModal);
-builderClose.addEventListener('click',closeBuilderModal);
+newBuilderBtn.addEventListener('click',openBuilderModal);builderClose.addEventListener('click',closeBuilderModal);
 builderModal.addEventListener('click',e=>{if(e.target===builderModal)closeBuilderModal()});
-builderCycles.addEventListener('input',updateBuilderCycleRestUI);
-builderSearch.addEventListener('input',()=>renderBuilderCatalog(builderSearch.value));
+builderCycles.addEventListener('input',updateBuilderCycleRestUI);builderSearch.addEventListener('input',()=>renderBuilderCatalog(builderSearch.value));
 
 function addCustomExerciseInBuilder(){
   const p=parseExerciseLine(builderCustomInput.value);if(!p||builderItems.length>=100)return;
@@ -802,35 +872,28 @@ function addCustomExerciseInBuilder(){
 }
 builderAddCustomBtn.addEventListener('click',addCustomExerciseInBuilder);
 builderCustomInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomExerciseInBuilder()}});
-builderPasteBtn.addEventListener('click',()=>{
-  pasteTarget='builder';pasteTextarea.value=builderItems.map(it=>it.mode==='reps'?(it.reps||10)+' '+it.name:(it.sec?it.name+' '+it.sec+'s':it.name)).join('\n');
-  pasteListModal.classList.add('open');pasteListModal.setAttribute('aria-hidden','false');syncBodyOverflow();
-});
+builderPasteBtn.addEventListener('click',()=>{pasteTarget='builder';pasteTextarea.value=builderItems.map(it=>it.mode==='reps'?(it.reps||10)+' '+it.name:(it.sec?it.name+' '+it.sec+'s':it.name)).join('\n');pasteListModal.classList.add('open');pasteListModal.setAttribute('aria-hidden','false');syncBodyOverflow()});
 builderSaveBtn.addEventListener('click',()=>{
   const name=builderName.value.trim();if(!name){builderError.textContent='Scrivi un nome per la tua scheda.';builderName.focus();return}
   if(!builderItems.length){builderError.textContent='Aggiungi almeno un esercizio dalla lista o scrivine uno.';return}
-  const hasAnyReps=builderItems.some(it=>it.mode==='reps'),workTotal=getDuration(builderWorkMin,builderWorkSec);
-  const totTimed=builderItems.reduce((s,it)=>s+(it.mode==='reps'?0:Math.max(0,it.sec||workTotal)),0);
-  if(!hasAnyReps&&totTimed<=0&&getDuration(builderWarmupMin,builderWarmupSec)<=0&&getDuration(builderCooldownMin,builderCooldownSec)<=0){
-    builderError.textContent='Imposta un tempo di lavoro maggiore di 0:00.';builderWorkSec.focus();return;
-  }
-  const restTotal=getDuration(builderRestMin,builderRestSec),cyc=Math.max(1,Math.min(20,parseInt(builderCycles.value)||1)),id='p_'+Date.now();
-  const np={id,name,warmupMin:String(clampMin(builderWarmupMin.value)),warmupSec:String(clampSec(builderWarmupSec.value)),workMin:String(clampMin(builderWorkMin.value)),workSec:String(clampSec(builderWorkSec.value)),restMin:String(clampMin(builderRestMin.value)),restSec:String(clampSec(builderRestSec.value)),rounds:String(builderItems.length),cycles:String(cyc),cycleRestMin:cyc>1?String(clampMin(builderCycleRestMin.value)):'0',cycleRestSec:cyc>1?String(clampSec(builderCycleRestSec.value)):'0',cooldownMin:String(clampMin(builderCooldownMin.value)),cooldownSec:String(clampSec(builderCooldownSec.value)),roundNames:builderItems.map(it=>it.name),roundModes:builderItems.map(it=>it.mode==='reps'?'reps':'time'),roundReps:builderItems.map(it=>Math.max(1,parseInt(it.reps)||10)),roundWorkSec:builderItems.map(it=>it.mode==='reps'?0:Math.max(1,parseInt(it.sec)||workTotal||40)),roundRestSec:Array(builderItems.length).fill(restTotal),roundVideos:builderItems.map(it=>normalizeVideoUrl(it.video))};
+  const hasAnyReps=builderItems.some(it=>it.mode==='reps'),wt=getDuration(builderWorkMin,builderWorkSec);
+  const tt=builderItems.reduce((s,it)=>s+(it.mode==='reps'?0:Math.max(0,it.sec||wt)),0);
+  if(!hasAnyReps&&tt<=0&&getDuration(builderWarmupMin,builderWarmupSec)<=0&&getDuration(builderCooldownMin,builderCooldownSec)<=0){builderError.textContent='Imposta un tempo di lavoro maggiore di 0:00.';builderWorkSec.focus();return}
+  const rt=getDuration(builderRestMin,builderRestSec),cyc=Math.max(1,Math.min(20,parseInt(builderCycles.value)||1)),id='p_'+Date.now();
+  const np={id,name,warmupMin:String(clampMin(builderWarmupMin.value)),warmupSec:String(clampSec(builderWarmupSec.value)),workMin:String(clampMin(builderWorkMin.value)),workSec:String(clampSec(builderWorkSec.value)),restMin:String(clampMin(builderRestMin.value)),restSec:String(clampSec(builderRestSec.value)),rounds:String(builderItems.length),cycles:String(cyc),cycleRestMin:cyc>1?String(clampMin(builderCycleRestMin.value)):'0',cycleRestSec:cyc>1?String(clampSec(builderCycleRestSec.value)):'0',cooldownMin:String(clampMin(builderCooldownMin.value)),cooldownSec:String(clampSec(builderCooldownSec.value)),roundNames:builderItems.map(it=>it.name),roundModes:builderItems.map(it=>it.mode==='reps'?'reps':'time'),roundReps:builderItems.map(it=>Math.max(1,parseInt(it.reps)||10)),roundWorkSec:builderItems.map(it=>it.mode==='reps'?0:Math.max(1,parseInt(it.sec)||wt||40)),roundRestSec:Array(builderItems.length).fill(rt),roundVideos:builderItems.map(it=>getValidVideoRef(it.video))};
   builderItems.forEach(it=>addToRoundNameHistory(it.name));presets.push(np);savePresets();renderPresetsSelect();selectPreset(id);
   const dl=builderDownloadCopy.checked;closeBuilderModal();
-  if(dl){downloadWorkoutFile(name,np);showStatus('Nuova scheda "'+name+'" creata, salvata e scaricata sul dispositivo!')}
-  else showStatus('Nuova scheda "'+name+'" creata e pronta!');
+  if(dl){downloadWorkoutFile(name,np);showStatus('Nuova scheda "'+name+'" creata, salvata e scaricata!')}else showStatus('Nuova scheda "'+name+'" creata e pronta!');
 });
 
 function addExerciseFromCatalog(name){
   if(state!=='idle')return false;
   const count=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),empty=prefs.roundNames.slice(0,count).findIndex(n=>!n||!n.trim());
-  if(empty!==-1){prefs.roundNames[empty]=name;prefs.roundVideos[empty]=''}
+  if(empty!==-1){const old=prefs.roundVideos[empty];prefs.roundNames[empty]=name;prefs.roundVideos[empty]='';if(isLocalVideoRef(old))deleteLocalVideoIfUnused(old)}
   else{
     if(count>=100){showStatus('Raggiunto il limite massimo di 100 esercizi per sessione.');return false}
     const dw=getDuration(workMin,workSec)||40,dr=getDuration(restMin,restSec),dp=Math.max(1,parseInt(workRepsInput.value)||10),m=globalWorkMode==='reps'?'reps':'time';
-    prefs.roundNames[count]=name;prefs.roundModes[count]=m;prefs.roundReps[count]=dp;prefs.roundWorkSec[count]=m==='reps'?0:dw;prefs.roundRestSec[count]=dr;prefs.roundVideos[count]='';
-    roundsInput.value=String(count+1);
+    prefs.roundNames[count]=name;prefs.roundModes[count]=m;prefs.roundReps[count]=dp;prefs.roundWorkSec[count]=m==='reps'?0:dw;prefs.roundRestSec[count]=dr;prefs.roundVideos[count]='';roundsInput.value=String(count+1);
   }
   addToRoundNameHistory(name);savePrefs();renderRoundNameInputs();autoSaveActivePreset();reset();return true;
 }
@@ -840,8 +903,7 @@ function updateCatalogStatus(){
 }
 function renderCatalogList(filter){
   const q=(filter||'').trim().toLowerCase(),list=q?CATALOG_EXERCISES.filter(n=>n.toLowerCase().includes(q)):CATALOG_EXERCISES;
-  updateCatalogStatus();catalogList.innerHTML='';
-  if(!list.length){catalogList.innerHTML='<div class="history-empty">Nessun esercizio trovato con "'+escapeHtml(filter)+'".</div>';return}
+  updateCatalogStatus();catalogList.innerHTML='';if(!list.length){catalogList.innerHTML='<div class="history-empty">Nessun esercizio trovato con "'+escapeHtml(filter)+'".</div>';return}
   list.forEach(name=>{
     const row=document.createElement('div');row.className='catalog-item';
     const title=document.createElement('div');title.className='catalog-item-name';title.textContent=name;
@@ -855,31 +917,21 @@ function renderCatalogList(filter){
 }
 function openCatalogModal(){catalogSearch.value='';renderCatalogList('');catalogModal.classList.add('open');catalogModal.setAttribute('aria-hidden','false');syncBodyOverflow()}
 function closeCatalogModal(){catalogModal.classList.remove('open');catalogModal.setAttribute('aria-hidden','true');syncBodyOverflow()}
-catalogBtn.addEventListener('click',openCatalogModal);
-openCatalogFromListBtn.addEventListener('click',openCatalogModal);
-catalogClose.addEventListener('click',closeCatalogModal);
-catalogSearch.addEventListener('input',()=>renderCatalogList(catalogSearch.value));
+catalogBtn.addEventListener('click',openCatalogModal);openCatalogFromListBtn.addEventListener('click',openCatalogModal);
+catalogClose.addEventListener('click',closeCatalogModal);catalogSearch.addEventListener('input',()=>renderCatalogList(catalogSearch.value));
 catalogModal.addEventListener('click',e=>{if(e.target===catalogModal)closeCatalogModal()});
 
-const CATALOG_NAMES=Array.from(new Set([...CATALOG_EXERCISES,...Object.keys(EXERCISE_VIDEO_URLS)]));
-let roundNameHistory=[];
+const CATALOG_NAMES=Array.from(new Set([...CATALOG_EXERCISES,...Object.keys(EXERCISE_VIDEO_URLS)]));let roundNameHistory=[];
 try{const sh=localStorage.getItem('rastatimer-round-name-history');if(sh)roundNameHistory=JSON.parse(sh)}catch(e){}
 function saveRoundNameHistory(){try{localStorage.setItem('rastatimer-round-name-history',JSON.stringify(roundNameHistory))}catch(e){}}
 function addToRoundNameHistory(n){n=(n||'').trim();if(!n)return;roundNameHistory=[n,...roundNameHistory.filter(x=>x!==n)].slice(0,30);saveRoundNameHistory()}
 function renderPickerList(filter){
-  const q=(filter||'').trim().toLowerCase(),all=Array.from(new Set([...CATALOG_NAMES,...roundNameHistory])),list=q?all.filter(n=>n.toLowerCase().includes(q)):all;
-  pickerList.innerHTML='';
-  list.forEach(name=>{
-    const b=document.createElement('button');b.type='button';b.className='picker-item';
-    b.innerHTML='<span>'+escapeHtml(name)+'</span>'+(getExerciseVideoUrl(name)?'<span class="picker-badge">▶ Video</span>':'');
-    b.addEventListener('click',()=>{if(activePickerRound>=0){prefs.roundNames[activePickerRound]=name;addToRoundNameHistory(name);savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state!=='idle')render()}closeExercisePicker()});
-    pickerList.appendChild(b);
-  });
+  const q=(filter||'').trim().toLowerCase(),all=Array.from(new Set([...CATALOG_NAMES,...roundNameHistory])),list=q?all.filter(n=>n.toLowerCase().includes(q)):all;pickerList.innerHTML='';
+  list.forEach(name=>{const b=document.createElement('button');b.type='button';b.className='picker-item';b.innerHTML='<span>'+escapeHtml(name)+'</span>'+(getExerciseVideoUrl(name)?'<span class="picker-badge">▶ Video</span>':'');b.addEventListener('click',()=>{if(activePickerRound>=0){prefs.roundNames[activePickerRound]=name;addToRoundNameHistory(name);savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state!=='idle')render()}closeExercisePicker()});pickerList.appendChild(b)});
 }
 function openExercisePicker(i){activePickerRound=i;pickerSearch.value='';renderPickerList('');exercisePickerModal.classList.add('open');exercisePickerModal.setAttribute('aria-hidden','false');syncBodyOverflow()}
 function closeExercisePicker(){exercisePickerModal.classList.remove('open');exercisePickerModal.setAttribute('aria-hidden','true');syncBodyOverflow();activePickerRound=-1}
-pickerSearch.addEventListener('input',()=>renderPickerList(pickerSearch.value));
-pickerClose.addEventListener('click',closeExercisePicker);
+pickerSearch.addEventListener('input',()=>renderPickerList(pickerSearch.value));pickerClose.addEventListener('click',closeExercisePicker);
 exercisePickerModal.addEventListener('click',e=>{if(e.target===exercisePickerModal)closeExercisePicker()});
 
 function openPasteModal(){
@@ -888,12 +940,10 @@ function openPasteModal(){
   pasteTextarea.value=lines.join('\n');pasteListModal.classList.add('open');pasteListModal.setAttribute('aria-hidden','false');syncBodyOverflow();
 }
 function closePasteModal(){pasteListModal.classList.remove('open');pasteListModal.setAttribute('aria-hidden','true');syncBodyOverflow()}
-pasteListBtn.addEventListener('click',openPasteModal);
-pasteClose.addEventListener('click',closePasteModal);
+pasteListBtn.addEventListener('click',openPasteModal);pasteClose.addEventListener('click',closePasteModal);
 pasteListModal.addEventListener('click',e=>{if(e.target===pasteListModal)closePasteModal()});
 pasteApplyBtn.addEventListener('click',()=>{
-  const parsed=pasteTextarea.value.split(/\r?\n/).map(parseExerciseLine).filter(Boolean).slice(0,100);
-  if(!parsed.length){pasteTextarea.focus();return}
+  const parsed=pasteTextarea.value.split(/\r?\n/).map(parseExerciseLine).filter(Boolean).slice(0,100);if(!parsed.length){pasteTextarea.focus();return}
   parsed.forEach(p=>addToRoundNameHistory(p.name));const hasT=parsed.some(p=>p.mode==='time');
   if(pasteTarget==='builder'){
     const dr=Math.max(1,parseInt(builderWorkReps.value)||10),ds=getDuration(builderWorkMin,builderWorkSec)||40,fb=(builderWorkMode==='reps'&&!hasT)?'reps':'time';
@@ -901,11 +951,13 @@ pasteApplyBtn.addEventListener('click',()=>{
     syncBuilderModeIndicator();builderError.textContent='';renderBuilderSelected();closePasteModal();return;
   }
   const dw=getDuration(workMin,workSec)||40,dRest=getDuration(restMin,restSec),dp=Math.max(1,parseInt(workRepsInput.value)||10),fb=(globalWorkMode==='reps'&&!hasT)?'reps':'time';
-  roundsInput.value=String(parsed.length);
-  prefs.roundNames=parsed.map(p=>p.name);prefs.roundModes=parsed.map(p=>p.mode||fb);prefs.roundReps=parsed.map(p=>p.reps||dp);
-  prefs.roundWorkSec=parsed.map(p=>(p.mode||fb)==='reps'?0:(p.sec||dw));prefs.roundRestSec=Array(parsed.length).fill(dRest);
-  prefs.roundVideos=Array(parsed.length).fill('');
-  setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,parsed.length));savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();closePasteModal();
+  const oldVideos=prefs.roundVideos.slice();
+  roundsInput.value=String(parsed.length);prefs.roundNames=parsed.map(p=>p.name);prefs.roundModes=parsed.map(p=>p.mode||fb);
+  prefs.roundReps=parsed.map(p=>p.reps||dp);prefs.roundWorkSec=parsed.map(p=>(p.mode||fb)==='reps'?0:(p.sec||dw));
+  prefs.roundRestSec=Array(parsed.length).fill(dRest);prefs.roundVideos=Array(parsed.length).fill('');
+  setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,parsed.length));savePrefs();renderRoundNameInputs();autoSaveActivePreset();
+  oldVideos.forEach(v=>{if(isLocalVideoRef(v))deleteLocalVideoIfUnused(v)});
+  if(state==='idle')reset();closePasteModal();
   showStatus('Inseriti '+parsed.length+' esercizi'+(globalWorkMode==='mixed'?' (scheda mista)':(globalWorkMode==='reps'?' (a reps)':' (a tempo)'))+' nella sequenza.');
 });
 
@@ -931,15 +983,12 @@ function isCurrentRoundReps(){return phase==='work'&&roundMode(currentRound-1)==
 function setGlobalWorkModeUI(mode){
   globalWorkMode=(mode==='reps'||mode==='mixed')?mode:'time';
   workModeSwitch.querySelectorAll('.mode-switch-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===globalWorkMode));
-  workTimeField.style.display=globalWorkMode!=='reps'?'block':'none';
-  workRepsField.style.display=globalWorkMode!=='time'?'block':'none';
+  workTimeField.style.display=globalWorkMode!=='reps'?'block':'none';workRepsField.style.display=globalWorkMode!=='time'?'block':'none';
   workTimeLabel.textContent=globalWorkMode==='mixed'?'Tempo lavoro base':'Tempo lavoro';
-  restField.classList.toggle('full',globalWorkMode==='mixed');
-  mixedModeHint.classList.toggle('visible',globalWorkMode==='mixed');
+  restField.classList.toggle('full',globalWorkMode==='mixed');mixedModeHint.classList.toggle('visible',globalWorkMode==='mixed');
 }
 workModeSwitch.addEventListener('click',e=>{
-  if(state!=='idle')return;const b=e.target.closest('.mode-switch-btn');if(!b)return;
-  const mode=b.dataset.mode;setGlobalWorkModeUI(mode);
+  if(state!=='idle')return;const b=e.target.closest('.mode-switch-btn');if(!b)return;const mode=b.dataset.mode;setGlobalWorkModeUI(mode);
   if(mode==='mixed'){if(!roundNamesDetails.open)roundNamesDetails.open=true;updateTotalMeta();return}
   const c=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),dw=getDuration(workMin,workSec)||40,dp=Math.max(1,parseInt(workRepsInput.value)||10);
   for(let i=0;i<Math.max(c,prefs.roundModes.length);i++){prefs.roundModes[i]=mode;if(mode==='reps'){if(!prefs.roundReps[i])prefs.roundReps[i]=dp;prefs.roundWorkSec[i]=0}else if(!prefs.roundWorkSec[i])prefs.roundWorkSec[i]=dw}
@@ -949,11 +998,7 @@ workModeSwitch.addEventListener('click',e=>{
 
 function updateCycleRestUI(){const c=Math.max(1,parseInt(cyclesInput.value)||1);cycleRestField.classList.toggle('dimmed',c<=1);cycleRestHint.textContent=c<=1?'(attiva con 2+ sessioni)':'(tra una sessione e l\'altra)'}
 function formatDurationHuman(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return h>0?h+' h '+String(m).padStart(2,'0')+' min':(m>0?m+' min'+(s>0?' '+s+' sec':''):s+' sec')}
-function computeTotalDuration(){
-  const c=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),y=Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1));
-  let cw=0,cr=0;for(let i=0;i<c;i++){cw+=roundWorkDuration(i);if(i<c-1)cr+=roundRestDuration(i)}
-  return getDuration(warmupMin,warmupSec)+getDuration(cooldownMin,cooldownSec)+(cw+cr)*y+(y>1?getEffectiveCycleRest(c)*(y-1):0);
-}
+function computeTotalDuration(){const c=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)),y=Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1));let cw=0,cr=0;for(let i=0;i<c;i++){cw+=roundWorkDuration(i);if(i<c-1)cr+=roundRestDuration(i)}return getDuration(warmupMin,warmupSec)+getDuration(cooldownMin,cooldownSec)+(cw+cr)*y+(y>1?getEffectiveCycleRest(c)*(y-1):0)}
 function computeTotalReps(c,y){let t=0;for(let i=0;i<c;i++)if(roundMode(i)==='reps')t+=roundRepsCount(i);return t*(y||1)}
 function computeTotalWorkDuration(c,y){let t=0;for(let i=0;i<c;i++)t+=roundWorkDuration(i);return t*(y||1)}
 function computeRemainingTotal(){
@@ -966,8 +1011,7 @@ function computeRemainingTotal(){
   return rem+cd;
 }
 function updateTotalMeta(){
-  const cyc=state==='idle'?Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1)):totalCycles;
-  const count=state==='idle'?Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)):totalRounds;
+  const cyc=state==='idle'?Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1)):totalCycles,count=state==='idle'?Math.max(1,Math.min(100,parseInt(roundsInput.value)||1)):totalRounds;
   const reps=computeTotalReps(count,cyc),tot=computeTotalDuration();
   if(state==='idle'){
     const px=cyc>1?cyc+' sessioni × '+count+' es. · ':'',est=prefs.kcalEnabled?estimateCaloriesFromSec(computePlannedPhaseSeconds()):null;
@@ -980,8 +1024,7 @@ function updateTotalMeta(){
 }
 
 function buildRoundTimeMini(label,totalSec,onChange){
-  totalSec=totalSec||0;
-  const w=document.createElement('div');w.className='round-time-mini';
+  totalSec=totalSec||0;const w=document.createElement('div');w.className='round-time-mini';
   const l=document.createElement('div');l.className='round-time-mini-label';l.textContent=label;w.appendChild(l);
   const g=document.createElement('div');g.className='round-time-mini-group';
   const mi=document.createElement('input');mi.type='number';mi.min='0';mi.max='99';mi.value=Math.floor(totalSec/60);mi.setAttribute('aria-label',label+' minuti');
@@ -991,10 +1034,8 @@ function buildRoundTimeMini(label,totalSec,onChange){
   g.append(mi,sp,si);w.appendChild(g);return w;
 }
 function buildRoundRepsMini(val,onChange){
-  const w=document.createElement('div');w.className='round-time-mini';
-  const l=document.createElement('div');l.className='round-time-mini-label';l.textContent='Reps';w.appendChild(l);
-  const g=document.createElement('div');g.className='round-time-mini-group';
-  const inp=document.createElement('input');inp.type='number';inp.min='1';inp.max='999';inp.value=val||10;inp.setAttribute('aria-label','Ripetizioni');
+  const w=document.createElement('div');w.className='round-time-mini';const l=document.createElement('div');l.className='round-time-mini-label';l.textContent='Reps';w.appendChild(l);
+  const g=document.createElement('div');g.className='round-time-mini-group';const inp=document.createElement('input');inp.type='number';inp.min='1';inp.max='999';inp.value=val||10;inp.setAttribute('aria-label','Ripetizioni');
   inp.addEventListener('input',()=>onChange(Math.max(1,Math.min(999,parseInt(inp.value)||1))));g.appendChild(inp);w.appendChild(g);return w;
 }
 function swapRounds(a,b){ROUND_KEYS.forEach(k=>{[prefs[k][a],prefs[k][b]]=[prefs[k][b],prefs[k][a]]});savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset()}
@@ -1006,20 +1047,17 @@ function duplicateRound(i){
   roundsInput.value=String(c+1);savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();
 }
 function deleteRound(i){
-  const c=Math.max(1,parseInt(roundsInput.value)||1);if(c<=1)return;
+  const c=Math.max(1,parseInt(roundsInput.value)||1);if(c<=1)return;const old=prefs.roundVideos[i];
   ROUND_KEYS.forEach(k=>prefs[k].splice(i,1));roundsInput.value=String(c-1);setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,c-1));
-  savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();
+  savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(isLocalVideoRef(old))deleteLocalVideoIfUnused(old);if(state==='idle')reset();
 }
 
 function renderRoundNameInputs(){
   const count=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1));
   const dw=getDuration(workMin,workSec),dr=getDuration(restMin,restSec),dp=Math.max(1,parseInt(workRepsInput.value)||10),fm=globalWorkMode==='reps'?'reps':'time';
-  while(prefs.roundNames.length<count)prefs.roundNames.push('');
-  while(prefs.roundWorkSec.length<count)prefs.roundWorkSec.push(dw);
-  while(prefs.roundRestSec.length<count)prefs.roundRestSec.push(dr);
-  while(prefs.roundModes.length<count)prefs.roundModes.push(fm);
-  while(prefs.roundReps.length<count)prefs.roundReps.push(dp);
-  while(prefs.roundVideos.length<count)prefs.roundVideos.push('');
+  while(prefs.roundNames.length<count)prefs.roundNames.push('');while(prefs.roundWorkSec.length<count)prefs.roundWorkSec.push(dw);
+  while(prefs.roundRestSec.length<count)prefs.roundRestSec.push(dr);while(prefs.roundModes.length<count)prefs.roundModes.push(fm);
+  while(prefs.roundReps.length<count)prefs.roundReps.push(dp);while(prefs.roundVideos.length<count)prefs.roundVideos.push('');
   savePrefs();roundNamesCount.textContent='('+count+')';updateCycleRestUI();updateTotalMeta();roundNamesList.innerHTML='';
   for(let i=0;i<count;i++){
     const row=document.createElement('div');row.className='round-name-row';
@@ -1027,33 +1065,39 @@ function renderRoundNameInputs(){
     const idx=document.createElement('div');idx.className='round-name-index';idx.textContent=(i+1)+'.';
     const inp=document.createElement('input');inp.type='text';inp.placeholder='Nome esercizio '+(i+1)+' (opzionale)';inp.value=prefs.roundNames[i]||'';inp.maxLength=60;
     const pick=document.createElement('button');pick.type='button';pick.className='mini-icon-btn';pick.textContent='🔍';pick.title='Scegli esercizio dal catalogo';pick.addEventListener('click',()=>openExercisePicker(i));
-    const linkBtn=document.createElement('button');linkBtn.type='button';linkBtn.className='mini-icon-btn';linkBtn.textContent='🔗';linkBtn.title='Aggiungi o modifica URL video';
+    const linkBtn=document.createElement('button');linkBtn.type='button';linkBtn.className='mini-icon-btn';linkBtn.textContent='🔗';linkBtn.title='Link o file video personalizzato';
     const vlink=document.createElement('a');vlink.className='round-video-link';vlink.textContent='▶ Video';
     const urlRow=document.createElement('div');urlRow.className='round-video-url-row';
-    const urlInp=document.createElement('input');urlInp.type='url';urlInp.placeholder='Link video personalizzato (YouTube, .mp4, Instagram...)';urlInp.value=prefs.roundVideos[i]||'';
-    const urlClr=document.createElement('button');urlClr.type='button';urlClr.className='mini-icon-btn del';urlClr.textContent='✕';urlClr.title='Rimuovi link video';
+    const urlInp=document.createElement('input');urlInp.type='url';
+    const fileInp=document.createElement('input');fileInp.type='file';fileInp.accept='video/*';fileInp.hidden=true;
+    const fileBtn=document.createElement('button');fileBtn.type='button';fileBtn.className='mini-icon-btn';fileBtn.textContent='📁';fileBtn.title='Carica file video dal dispositivo';
+    const urlClr=document.createElement('button');urlClr.type='button';urlClr.className='mini-icon-btn del';urlClr.textContent='✕';urlClr.title='Rimuovi video personalizzato';
     const rv=()=>{
-      const t=inp.value.trim(),custom=normalizeVideoUrl(prefs.roundVideos[i]),u=custom||getExerciseVideoUrl(t);
-      linkBtn.classList.toggle('video-set',!!custom);vlink.href=u||'#';vlink.style.display=u?'inline-flex':'none';
+      const t=inp.value.trim(),rawV=prefs.roundVideos[i]||'',hasL=isLocalVideoRef(rawV),custom=getValidVideoRef(rawV),u=custom||getExerciseVideoUrl(t);
+      linkBtn.classList.toggle('video-set',!!custom);fileBtn.classList.toggle('video-set',hasL);
+      urlInp.placeholder=hasL?'📁 Video salvato sul dispositivo (incolla URL per sostituire)':'Link YouTube, Instagram, .mp4...';
+      vlink.href=hasL?'#':(u||'#');vlink.style.display=u?'inline-flex':'none';
       vlink.onclick=u?e=>{e.preventDefault();openExerciseVideo(t,u)}:null;
     };
+    urlInp.value=isLocalVideoRef(prefs.roundVideos[i])?'':(prefs.roundVideos[i]||'');
     linkBtn.addEventListener('click',()=>{urlRow.classList.toggle('open');if(urlRow.classList.contains('open'))urlInp.focus()});
-    urlInp.addEventListener('input',()=>{prefs.roundVideos[i]=urlInp.value.trim();savePrefs();rv();autoSaveActivePreset();if(state!=='idle')render()});
-    urlClr.addEventListener('click',()=>{urlInp.value='';prefs.roundVideos[i]='';savePrefs();rv();autoSaveActivePreset();if(state!=='idle')render()});
-    urlRow.append(urlInp,urlClr);
+    urlInp.addEventListener('input',()=>{const old=prefs.roundVideos[i];prefs.roundVideos[i]=urlInp.value.trim();savePrefs();rv();autoSaveActivePreset();if(isLocalVideoRef(old))deleteLocalVideoIfUnused(old);if(state!=='idle')render()});
+    fileBtn.addEventListener('click',()=>fileInp.click());
+    fileInp.addEventListener('change',async()=>{
+      const f=fileInp.files&&fileInp.files[0];if(!f)return;const old=prefs.roundVideos[i];
+      prefs.roundVideos[i]=await saveLocalVideoFile(f);urlInp.value='';savePrefs();rv();autoSaveActivePreset();
+      if(isLocalVideoRef(old))deleteLocalVideoIfUnused(old);if(state!=='idle')render();
+      urlInp.placeholder='📁 '+f.name;fileInp.value='';showStatus('Video "'+f.name+'" salvato su questo dispositivo!');
+    });
+    urlClr.addEventListener('click',()=>{const old=prefs.roundVideos[i];urlInp.value='';prefs.roundVideos[i]='';savePrefs();rv();autoSaveActivePreset();if(isLocalVideoRef(old))deleteLocalVideoIfUnused(old);if(state!=='idle')render()});
+    urlRow.append(urlInp,fileBtn,fileInp,urlClr);
     inp.addEventListener('input',()=>{prefs.roundNames[i]=inp.value;savePrefs();rv();autoSaveActivePreset();if(state!=='idle')render()});
     inp.addEventListener('change',()=>addToRoundNameHistory(inp.value));rv();
     top.append(idx,inp,pick,linkBtn,vlink);row.append(top,urlRow);
-    const bot=document.createElement('div');bot.className='round-name-bottom';
-    const isReps=roundMode(i)==='reps';
+    const bot=document.createElement('div');bot.className='round-name-bottom';const isReps=roundMode(i)==='reps';
     const mb=document.createElement('button');mb.type='button';mb.className='mini-icon-btn'+(isReps?' mode-reps':'');mb.textContent=isReps?'🔁':'⏱️';
     mb.title=isReps?'Modalità Reps (tocca per cambiare a Tempo)':'Modalità Tempo (tocca per cambiare a Reps)';
-    mb.addEventListener('click',()=>{
-      prefs.roundModes[i]=isReps?'time':'reps';
-      if(prefs.roundModes[i]==='time'&&!prefs.roundWorkSec[i])prefs.roundWorkSec[i]=getDuration(workMin,workSec)||40;
-      if(prefs.roundModes[i]==='reps'&&!prefs.roundReps[i])prefs.roundReps[i]=Math.max(1,parseInt(workRepsInput.value)||10);
-      setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,count));savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset();
-    });
+    mb.addEventListener('click',()=>{prefs.roundModes[i]=isReps?'time':'reps';if(prefs.roundModes[i]==='time'&&!prefs.roundWorkSec[i])prefs.roundWorkSec[i]=getDuration(workMin,workSec)||40;if(prefs.roundModes[i]==='reps'&&!prefs.roundReps[i])prefs.roundReps[i]=Math.max(1,parseInt(workRepsInput.value)||10);setGlobalWorkModeUI(detectModeFromModes(prefs.roundModes,count));savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset()});
     const times=document.createElement('div');times.className='round-name-times';
     if(isReps)times.appendChild(buildRoundRepsMini(roundRepsCount(i),v=>{prefs.roundReps[i]=v;savePrefs();autoSaveActivePreset();if(state==='idle')reset();else updateTotalMeta()}));
     else times.appendChild(buildRoundTimeMini('Lavoro',prefs.roundWorkSec[i],s=>{prefs.roundWorkSec[i]=s;savePrefs();autoSaveActivePreset();if(state==='idle')reset();else updateTotalMeta()}));
@@ -1071,20 +1115,10 @@ const STARTER_SEED_KEY='rastatimer-starters-v1';let presets=[];
 try{const sp=localStorage.getItem('rastatimer-presets');presets=sp?JSON.parse(sp):[]}catch(e){}
 presets=presets.filter(p=>!String(p.id).startsWith('p_demo_'));
 let startersSeeded=false;try{startersSeeded=localStorage.getItem(STARTER_SEED_KEY)==='1'}catch(e){}
-if(!startersSeeded){
-  STARTER_PRESETS.forEach(sp=>{if(!presets.some(p=>p.id===sp.id))presets.push(Object.assign({},sp,{roundNames:sp.roundNames.slice(),roundWorkSec:sp.roundWorkSec.slice(),roundRestSec:sp.roundRestSec.slice()}))});
-  try{localStorage.setItem(STARTER_SEED_KEY,'1')}catch(e){}
-}
-function savePresets(){try{localStorage.setItem('rastatimer-presets',JSON.stringify(presets))}catch(e){}}
-savePresets();
-function renderPresetsSelect(){
-  const cur=presetSelect.value;presetSelect.innerHTML='<option value="">— Scheda temporanea —</option>';
-  presets.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;presetSelect.appendChild(o)});
-  presetSelect.value=presets.some(p=>p.id===cur)?cur:'';deletePresetBtn.disabled=!presetSelect.value;
-}
-function collectCurrentConfig(){
-  return {warmupMin:warmupMin.value,warmupSec:warmupSec.value,workMin:workMin.value,workSec:workSec.value,restMin:restMin.value,restSec:restSec.value,rounds:roundsInput.value,cycles:cyclesInput.value,cycleRestMin:cycleRestMin.value,cycleRestSec:cycleRestSec.value,cooldownMin:cooldownMin.value,cooldownSec:cooldownSec.value,roundNames:prefs.roundNames.slice(),roundModes:prefs.roundModes.slice(),roundReps:prefs.roundReps.slice(),roundWorkSec:prefs.roundWorkSec.slice(),roundRestSec:prefs.roundRestSec.slice(),roundVideos:prefs.roundVideos.slice()};
-}
+if(!startersSeeded){STARTER_PRESETS.forEach(sp=>{if(!presets.some(p=>p.id===sp.id))presets.push(Object.assign({},sp,{roundNames:sp.roundNames.slice(),roundWorkSec:sp.roundWorkSec.slice(),roundRestSec:sp.roundRestSec.slice()}))});try{localStorage.setItem(STARTER_SEED_KEY,'1')}catch(e){}}
+function savePresets(){try{localStorage.setItem('rastatimer-presets',JSON.stringify(presets))}catch(e){}}savePresets();
+function renderPresetsSelect(){const cur=presetSelect.value;presetSelect.innerHTML='<option value="">— Scheda temporanea —</option>';presets.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;presetSelect.appendChild(o)});presetSelect.value=presets.some(p=>p.id===cur)?cur:'';deletePresetBtn.disabled=!presetSelect.value}
+function collectCurrentConfig(){return {warmupMin:warmupMin.value,warmupSec:warmupSec.value,workMin:workMin.value,workSec:workSec.value,restMin:restMin.value,restSec:restSec.value,rounds:roundsInput.value,cycles:cyclesInput.value,cycleRestMin:cycleRestMin.value,cycleRestSec:cycleRestSec.value,cooldownMin:cooldownMin.value,cooldownSec:cooldownSec.value,roundNames:prefs.roundNames.slice(),roundModes:prefs.roundModes.slice(),roundReps:prefs.roundReps.slice(),roundWorkSec:prefs.roundWorkSec.slice(),roundRestSec:prefs.roundRestSec.slice(),roundVideos:prefs.roundVideos.slice()}}
 function getActiveWorkoutName(){const p=presets.find(x=>x.id===presetSelect.value);return presetNameInput.value.trim()||(p?p.name:'')||'Allenamento personalizzato'}
 function toSafeFilename(n){return(n||'').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').replace(/^\.+|\.+$/g,'').trim()||'Allenamento RastaPowerFlow'}
 function downloadWorkoutFile(name,cfg){const b=new Blob([JSON.stringify(Object.assign({name},cfg),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=toSafeFilename(name)+'.json';a.click();URL.revokeObjectURL(a.href)}
@@ -1099,40 +1133,32 @@ function applyConfig(cfg){
 }
 let toastTimer=null,autoSaveFeedbackTimer=null;
 function showStatus(msg){topStatus.textContent=msg;topStatus.classList.toggle('visible',!!msg);clearTimeout(toastTimer);if(msg)toastTimer=setTimeout(()=>{topStatus.textContent='';topStatus.classList.remove('visible')},4500)}
-function updateActiveCardUI(){
-  const hs=!!presetSelect.value;saveTempPresetBtn.style.display=hs?'none':'inline-block';deletePresetBtn.disabled=!hs;
-  activeCardStatus.classList.toggle('temp',!hs);activeCardStatus.textContent=hs?'✓ Salvataggio automatico attivo':'Scheda temporanea (dai un nome e premi Salva scheda per tenerla in elenco)';
-}
+function updateActiveCardUI(){const hs=!!presetSelect.value;saveTempPresetBtn.style.display=hs?'none':'inline-block';deletePresetBtn.disabled=!hs;activeCardStatus.classList.toggle('temp',!hs);activeCardStatus.textContent=hs?'✓ Salvataggio automatico attivo':'Scheda temporanea (dai un nome e premi Salva scheda per tenerla in elenco)'}
 function autoSaveActivePreset(){
-  const id=presetSelect.value;if(!id){updateActiveCardUI();return}
-  const idx=presets.findIndex(p=>p.id===id);if(idx===-1)return;
+  const id=presetSelect.value;if(!id){updateActiveCardUI();return}const idx=presets.findIndex(p=>p.id===id);if(idx===-1)return;
   const name=presetNameInput.value.trim()||presets[idx].name;presets[idx]=Object.assign({id,name},collectCurrentConfig());savePresets();
   const o=Array.from(presetSelect.options).find(x=>x.value===id);if(o&&o.textContent!==name)o.textContent=name;
   activeCardStatus.classList.remove('temp');activeCardStatus.textContent='✓ Modifiche salvate';
   clearTimeout(autoSaveFeedbackTimer);autoSaveFeedbackTimer=setTimeout(()=>{if(presetSelect.value===id)activeCardStatus.textContent='✓ Salvataggio automatico attivo'},1800);
 }
-function selectPreset(id){
-  presetSelect.value=id;prefs.lastPresetId=id||'';savePrefs();
-  if(!id){presetNameInput.value='';updateActiveCardUI();return}
-  const p=presets.find(x=>x.id===id);if(!p){updateActiveCardUI();return}
-  applyConfig(p);presetNameInput.value=p.name;updateActiveCardUI();
-}
-presetSelect.addEventListener('change',()=>selectPreset(presetSelect.value));
-presetNameInput.addEventListener('input',autoSaveActivePreset);
-saveTempPresetBtn.addEventListener('click',()=>{
-  const n=presetNameInput.value.trim();if(!n){presetNameInput.focus();showStatus('Scrivi un nome per la scheda prima di salvarla.');return}
-  const id='p_'+Date.now();presets.push(Object.assign({id,name:n},collectCurrentConfig()));savePresets();renderPresetsSelect();selectPreset(id);
-  showStatus('Scheda "'+n+'" salvata! D\'ora in poi si aggiorna in automatico.');
-});
+function selectPreset(id){presetSelect.value=id;prefs.lastPresetId=id||'';savePrefs();if(!id){presetNameInput.value='';updateActiveCardUI();return}const p=presets.find(x=>x.id===id);if(!p){updateActiveCardUI();return}applyConfig(p);presetNameInput.value=p.name;updateActiveCardUI()}
+presetSelect.addEventListener('change',()=>selectPreset(presetSelect.value));presetNameInput.addEventListener('input',autoSaveActivePreset);
+saveTempPresetBtn.addEventListener('click',()=>{const n=presetNameInput.value.trim();if(!n){presetNameInput.focus();showStatus('Scrivi un nome per la scheda prima di salvarla.');return}const id='p_'+Date.now();presets.push(Object.assign({id,name:n},collectCurrentConfig()));savePresets();renderPresetsSelect();selectPreset(id);showStatus('Scheda "'+n+'" salvata! D\'ora in poi si aggiorna in automatico.')});
 const EMPTY_CFG={warmupMin:'0',warmupSec:'0',workMin:'0',workSec:'40',restMin:'0',restSec:'20',rounds:'4',cycles:'1',cycleRestMin:'0',cycleRestSec:'0',cooldownMin:'0',cooldownSec:'0',roundNames:['','','',''],roundModes:['time','time','time','time'],roundReps:[10,10,10,10],roundWorkSec:[40,40,40,40],roundRestSec:[20,20,20,20],roundVideos:['','','','']};
 deletePresetBtn.addEventListener('click',()=>{
-  const id=presetSelect.value;if(!id)return;presets=presets.filter(p=>p.id!==id);savePresets();prefs.lastPresetId='';savePrefs();
+  const id=presetSelect.value;if(!id)return;const p=presets.find(x=>x.id===id),oldV=p&&Array.isArray(p.roundVideos)?p.roundVideos.slice():[];
+  presets=presets.filter(x=>x.id!==id);savePresets();prefs.lastPresetId='';savePrefs();
   if(presets.length>0)selectPreset(presets[0].id);else startFreshWorkout(EMPTY_CFG,'');
+  oldV.forEach(v=>{if(isLocalVideoRef(v))deleteLocalVideoIfUnused(v)});
   renderPresetsSelect();if(presetSelect.value)selectPreset(presetSelect.value);else updateActiveCardUI();showStatus('Scheda eliminata.');
 });
 function startFreshWorkout(cfg,n){presetSelect.value='';presetNameInput.value=n||'';prefs.lastPresetId='';applyConfig(cfg);updateActiveCardUI()}
 
-exportPresetsBtn.addEventListener('click',()=>{const n=getActiveWorkoutName();downloadWorkoutFile(n,collectCurrentConfig());showStatus('File "'+toSafeFilename(n)+'.json" scaricato sul dispositivo.')});
+exportPresetsBtn.addEventListener('click',()=>{
+  const n=getActiveWorkoutName(),cfg=collectCurrentConfig(),hasLocal=cfg.roundVideos.some(isLocalVideoRef);
+  downloadWorkoutFile(n,cfg);
+  showStatus('File "'+toSafeFilename(n)+'.json" scaricato.'+(hasLocal?' Nota: i video caricati dal dispositivo restano solo su questo browser.':''));
+});
 importPresetsBtn.addEventListener('click',()=>importFileInput.click());
 importFileInput.addEventListener('change',()=>{
   const f=importFileInput.files&&importFileInput.files[0];if(!f)return;const r=new FileReader();
@@ -1155,17 +1181,13 @@ function renderWorkoutHistory(){
   historyCount.textContent='('+workoutHistory.length+')';historyList.innerHTML='';
   if(!workoutHistory.length){historyList.innerHTML='<div class="history-empty">Nessun allenamento completato su questo dispositivo.</div>';return}
   workoutHistory.forEach(e=>{
-    const item=document.createElement('div');item.className='history-item';
-    const d=new Date(e.date),ds=isNaN(d.getTime())?'':d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+    const item=document.createElement('div');item.className='history-item';const d=new Date(e.date),ds=isNaN(d.getTime())?'':d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
     const rs=(e.cycles&&e.cycles>1)?e.cycles+' sessioni × '+(e.exercises||Math.round(e.rounds/e.cycles))+' es.':e.rounds+' round';
     item.innerHTML='<div><div>'+escapeHtml(e.name)+'</div><div class="history-item-sub">'+ds+' &middot; '+rs+(e.reps?' · '+e.reps+' reps':'')+(e.kcalActive?' · ~'+e.kcalActive+' kcal':'')+'</div></div><div>'+formatDurationHuman(e.durationSec)+'</div>';
     historyList.appendChild(item);
   });
 }
-function recordCompletedWorkout(actualSec,kcalEst){
-  workoutHistory.unshift({date:new Date().toISOString(),name:getActiveWorkoutName(),rounds:totalRounds*totalCycles,exercises:totalRounds,cycles:totalCycles,reps:computeTotalReps(totalRounds,totalCycles)||0,kcalActive:kcalEst?kcalEst.active:0,kcalTotal:kcalEst?kcalEst.total:0,durationSec:actualSec});
-  workoutHistory=workoutHistory.slice(0,20);saveWorkoutHistory();renderWorkoutHistory();
-}
+function recordCompletedWorkout(actualSec,kcalEst){workoutHistory.unshift({date:new Date().toISOString(),name:getActiveWorkoutName(),rounds:totalRounds*totalCycles,exercises:totalRounds,cycles:totalCycles,reps:computeTotalReps(totalRounds,totalCycles)||0,kcalActive:kcalEst?kcalEst.active:0,kcalTotal:kcalEst?kcalEst.total:0,durationSec:actualSec});workoutHistory=workoutHistory.slice(0,20);saveWorkoutHistory();renderWorkoutHistory()}
 
 renderPresetsSelect();renderWorkoutHistory();applyColor(prefs.color);applyLayout(prefs.layout);applySound(prefs.sound);applyVoice(prefs.voice);applyPrepSec(prefs.prepSec);applyKcalProfile();
 if(presets.length>0&&presets.some(p=>p.id===prefs.lastPresetId))selectPreset(prefs.lastPresetId);
@@ -1175,14 +1197,14 @@ else startFreshWorkout(EMPTY_CFG,'');
 let resetArmed=false,resetArmedTimeout=null;const factoryResetBtn=$('factoryResetBtn'),factoryResetDefaultText=factoryResetBtn.textContent;
 factoryResetBtn.addEventListener('click',()=>{
   if(!resetArmed){resetArmed=true;factoryResetBtn.textContent='Sicuro? Tocca ancora';factoryResetBtn.classList.add('armed');clearTimeout(resetArmedTimeout);resetArmedTimeout=setTimeout(()=>{resetArmed=false;factoryResetBtn.textContent=factoryResetDefaultText;factoryResetBtn.classList.remove('armed')},4000);return}
-  clearTimeout(resetArmedTimeout);['rastatimer-presets','rastatimer-prefs','rastatimer-round-name-history','rastatimer-dismissed-defaults','rastatimer-migration-v2',STARTER_SEED_KEY,HISTORY_KEY].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});window.location.reload();
+  clearTimeout(resetArmedTimeout);['rastatimer-presets','rastatimer-prefs','rastatimer-round-name-history','rastatimer-dismissed-defaults','rastatimer-migration-v2',STARTER_SEED_KEY,HISTORY_KEY].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  try{const dq=indexedDB.deleteDatabase(VIDEO_DB_NAME);dq.onsuccess=dq.onerror=dq.onblocked=()=>window.location.reload();setTimeout(()=>window.location.reload(),600)}catch(e){window.location.reload()}
 });
 settingsToggle.addEventListener('click',()=>{settingsToggle.classList.toggle('open',settingsPanel.classList.toggle('open'))});
 colorSwatches.addEventListener('click',e=>{const sw=e.target.closest('.swatch');if(!sw)return;prefs.color=sw.dataset.color;applyColor(prefs.color);savePrefs();updateColors()});
 layoutOptions.addEventListener('click',e=>{const b=e.target.closest('.option-btn');if(!b)return;prefs.layout=b.dataset.layout;applyLayout(prefs.layout);savePrefs();render()});
 function toggleVoice(on){prefs.voice=on;applyVoice(on);savePrefs();if(!on)stopSpeech()}
-voiceQuickBtn.addEventListener('click',()=>toggleVoice(!prefs.voice));
-voiceOptions.addEventListener('click',e=>{const b=e.target.closest('.option-btn[data-voice]');if(b)toggleVoice(b.dataset.voice==='1')});
+voiceQuickBtn.addEventListener('click',()=>toggleVoice(!prefs.voice));voiceOptions.addEventListener('click',e=>{const b=e.target.closest('.option-btn[data-voice]');if(b)toggleVoice(b.dataset.voice==='1')});
 testVoiceBtn.addEventListener('click',()=>{const w=prefs.voice;prefs.voice=true;speak('Prossimo: Rastapower Samurai. Tre, due, uno, via!');prefs.voice=w});
 prepOptions.addEventListener('click',e=>{const b=e.target.closest('.option-btn[data-prep]');if(!b)return;prefs.prepSec=parseInt(b.dataset.prep)||0;applyPrepSec(prefs.prepSec);savePrefs()});
 soundOptions.addEventListener('click',e=>{const t=e.target.closest('.test-sound-btn');if(t){playSound(t.dataset.test);return}const b=e.target.closest('.option-btn[data-sound]');if(!b)return;prefs.sound=b.dataset.sound;applySound(prefs.sound);savePrefs()});
@@ -1210,11 +1232,7 @@ function cleanVoiceName(n){return(n||'').replace(/\s*-\s*/g,' ').trim()}
 function stopSpeech(){if('speechSynthesis' in window)try{window.speechSynthesis.cancel()}catch(e){}}
 function speak(text,rate,onEnd){
   if(!prefs.voice||!('speechSynthesis' in window)||!text){if(onEnd)onEnd(false);return}
-  try{
-    window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.rate=rate||1.05;
-    const iv=window.speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('it'));if(iv)u.voice=iv;
-    let c=false;const done=()=>{if(!c){c=true;if(onEnd)onEnd(true)}};if(onEnd){u.onend=done;u.onerror=done}window.speechSynthesis.speak(u);
-  }catch(e){if(onEnd)onEnd(false)}
+  try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.rate=rate||1.05;const iv=window.speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('it'));if(iv)u.voice=iv;let c=false;const done=()=>{if(!c){c=true;if(onEnd)onEnd(true)}};if(onEnd){u.onend=done;u.onerror=done}window.speechSynthesis.speak(u)}catch(e){if(onEnd)onEnd(false)}
 }
 if('speechSynthesis' in window)window.speechSynthesis.getVoices();
 
@@ -1240,54 +1258,41 @@ function renderNextUp(){
   }else nextUpDisplay.style.display='none';
 }
 function render(){
-  const ir=isCurrentRoundReps();timeDisplay.classList.toggle('reps-mode',ir);
-  timeDisplay.textContent=ir?roundRepsCount(currentRound-1)+' REPS':fmt(Math.max(0,timeLeft));
+  const ir=isCurrentRoundReps();timeDisplay.classList.toggle('reps-mode',ir);timeDisplay.textContent=ir?roundRepsCount(currentRound-1)+' REPS':fmt(Math.max(0,timeLeft));
   const cp=totalCycles>1?'Sessione '+currentCycle+'/'+totalCycles+' &middot; ':'',ul=totalCycles>1?'Es. ':'Round ';
   if(phase==='work'){const n=prefs.roundNames[currentRound-1];roundDisplay.innerHTML=cp+ul+currentRound+' / '+totalRounds+(n?' <span class="round-name">&middot; '+renderExerciseName(n,currentRound-1)+'</span>':'')}
   else if(phase==='rest'){
     const nc=currentRound>=totalRounds&&currentCycle<totalCycles,c2=nc?currentCycle+1:currentCycle,r2=nc?1:currentRound+1,n2=prefs.roundNames[r2-1];
     roundDisplay.innerHTML='Prossimo: '+(totalCycles>1?'Sessione '+c2+'/'+totalCycles+' &middot; ':'')+ul+r2+' / '+totalRounds+' &middot; '+(roundMode(r2-1)==='reps'?roundRepsCount(r2-1)+' reps &middot; ':'')+(n2?'<span class="round-name">'+renderExerciseName(n2,r2-1)+'</span>':'');
-  }else if(phase==='cycleRest'){
-    const n0=prefs.roundNames[0];
-    roundDisplay.innerHTML='Fine Sessione '+currentCycle+'/'+totalCycles+' &middot; Prossimo: '+(roundMode(0)==='reps'?roundRepsCount(0)+' reps &middot; ':'')+(n0?'<span class="round-name">'+renderExerciseName(n0,0)+'</span>':'Sessione '+(currentCycle+1));
-  }else if(phase==='prep'){
-    const n0=prefs.roundNames[0];
-    roundDisplay.innerHTML='Preparati &middot; '+cp+ul+'1 / '+totalRounds+' &middot; '+(roundMode(0)==='reps'?roundRepsCount(0)+' reps &middot; ':'')+(n0?'<span class="round-name">'+renderExerciseName(n0,0)+'</span>':'');
-  }else roundDisplay.textContent=phaseLabel[phase];
+  }else if(phase==='cycleRest'){const n0=prefs.roundNames[0];roundDisplay.innerHTML='Fine Sessione '+currentCycle+'/'+totalCycles+' &middot; Prossimo: '+(roundMode(0)==='reps'?roundRepsCount(0)+' reps &middot; ':'')+(n0?'<span class="round-name">'+renderExerciseName(n0,0)+'</span>':'Sessione '+(currentCycle+1))}
+  else if(phase==='prep'){const n0=prefs.roundNames[0];roundDisplay.innerHTML='Preparati &middot; '+cp+ul+'1 / '+totalRounds+' &middot; '+(roundMode(0)==='reps'?roundRepsCount(0)+' reps &middot; ':'')+(n0?'<span class="round-name">'+renderExerciseName(n0,0)+'</span>':'')}
+  else roundDisplay.textContent=phaseLabel[phase];
   if(state==='idle'){phaseBadge.textContent='';phaseBadge.classList.remove('visible');startBtn.textContent='Avvia'}
   else{phaseBadge.textContent=state==='paused'?'In pausa':(ir?'Ripetizioni':phaseLabel[phase]);phaseBadge.classList.add('visible');startBtn.textContent=state==='running'?(ir?'✓ Fatto':'Pausa'):'Riprendi'}
-  if(ir){progressBar.style.width='100%';ringProgress.style.strokeDashoffset=0}
-  else{const pct=phaseDuration>0?Math.max(0,Math.min(100,(timeLeft/phaseDuration)*100)):0;progressBar.style.width=pct+'%';ringProgress.style.strokeDashoffset=RING_CIRC*(1-pct/100)}
+  if(ir){progressBar.style.width='100%';ringProgress.style.strokeDashoffset=0}else{const pct=phaseDuration>0?Math.max(0,Math.min(100,(timeLeft/phaseDuration)*100)):0;progressBar.style.width=pct+'%';ringProgress.style.strokeDashoffset=RING_CIRC*(1-pct/100)}
   prevBtn.disabled=state==='idle';nextBtn.disabled=state==='idle';renderNextUp();updateTotalMeta();updateColors();
 }
 
 function enterWork(already){
-  phase='work';const i=currentRound-1,ir=roundMode(i)==='reps';elapsedWorkSec=0;phaseStartTime=Date.now();playPhaseSignal('work');
-  const n=cleanVoiceName(prefs.roundNames[i]);
+  phase='work';const i=currentRound-1,ir=roundMode(i)==='reps';elapsedWorkSec=0;phaseStartTime=Date.now();playPhaseSignal('work');const n=cleanVoiceName(prefs.roundNames[i]);
   if(ir){const r=roundRepsCount(i),rp=r+(r===1?' ripetizione':' ripetizioni');phaseDuration=0;timeLeft=0;speak(already?(currentRound===1&&currentCycle>1?'Sessione '+currentCycle+'. ':'')+rp+', via!':(n?n+', ':'')+rp+', via!')}
   else{phaseDuration=Math.max(1,roundWorkDuration(i));timeLeft=phaseDuration;speak(already?(currentRound===1&&currentCycle>1?'Sessione '+currentCycle+', via!':'Via!'):(n?n+', via!':'Esercizio '+currentRound+', via!'))}
 }
 function enterRest(){
   phase='rest';phaseDuration=roundRestDuration(currentRound-1);timeLeft=phaseDuration;playPhaseSignal('rest');
   const nc=currentRound>=totalRounds&&currentCycle<totalCycles,ni=nc?0:currentRound,nn=cleanVoiceName(prefs.roundNames[ni]);
-  const nf=(roundMode(ni)==='reps'?roundRepsCount(ni)+' ':'')+(nn||'Esercizio '+(ni+1));
-  speak(nc?'Fine sessione '+currentCycle+'. Prossimo: '+nf:'Recupero. Prossimo: '+nf);
+  const nf=(roundMode(ni)==='reps'?roundRepsCount(ni)+' ':'')+(nn||'Esercizio '+(ni+1));speak(nc?'Fine sessione '+currentCycle+'. Prossimo: '+nf:'Recupero. Prossimo: '+nf);
 }
-function enterCycleRest(){
-  phase='cycleRest';phaseDuration=getCycleRestDuration();timeLeft=phaseDuration;playPhaseSignal('cycleRest');
-  const fn=cleanVoiceName(prefs.roundNames[0]);speak('Fine sessione '+currentCycle+'. Pausa. Prossimo: '+(roundMode(0)==='reps'?roundRepsCount(0)+' ':'')+(fn||'Esercizio 1'));
-}
+function enterCycleRest(){phase='cycleRest';phaseDuration=getCycleRestDuration();timeLeft=phaseDuration;playPhaseSignal('cycleRest');const fn=cleanVoiceName(prefs.roundNames[0]);speak('Fine sessione '+currentCycle+'. Pausa. Prossimo: '+(roundMode(0)==='reps'?roundRepsCount(0)+' ':'')+(fn||'Esercizio 1'))}
 function enterCooldown(){phase='cooldown';phaseDuration=getDuration(cooldownMin,cooldownSec);timeLeft=phaseDuration;playPhaseSignal('cooldown');speak('Defaticamento')}
 function advancePhase(){
-  if(phase==='prep')enterWork(true);
-  else if(phase==='warmup')enterWork(false);
+  if(phase==='prep')enterWork(true);else if(phase==='warmup')enterWork(false);
   else if(phase==='work'){
     if(currentRound<totalRounds){if(roundRestDuration(currentRound-1)>0)enterRest();else{currentRound+=1;enterWork(false)}}
     else if(currentCycle<totalCycles){if(getCycleRestDuration()>0)enterCycleRest();else if(roundRestDuration(currentRound-1)>0)enterRest();else{currentCycle+=1;currentRound=1;enterWork(false)}}
     else{if(getDuration(cooldownMin,cooldownSec)>0)enterCooldown();else{finish();return false}}
   }else if(phase==='rest'){
-    if(currentRound<totalRounds){currentRound+=1;enterWork(true)}
-    else if(currentCycle<totalCycles){currentCycle+=1;currentRound=1;enterWork(true)}
+    if(currentRound<totalRounds){currentRound+=1;enterWork(true)}else if(currentCycle<totalCycles){currentCycle+=1;currentRound=1;enterWork(true)}
     else{if(getDuration(cooldownMin,cooldownSec)>0)enterCooldown();else{finish();return false}}
   }else if(phase==='cycleRest'){currentCycle+=1;currentRound=1;enterWork(true)}
   else if(phase==='cooldown'){finish();return false}
@@ -1305,65 +1310,50 @@ function finish(){
   flushCurrentPhaseMs();clearInterval(intervalId);intervalId=null;clearFinishVideoTimers();releaseWakeLock();
   const actualElapsedSec=Math.max(1,Math.round((workoutElapsedMs+(Date.now()-runSegmentStartMs))/1000));
   const kcalEst=prefs.kcalEnabled?estimateCaloriesFromSec({warmup:actualPhaseMs.warmup/1000,work:actualPhaseMs.work/1000,rest:actualPhaseMs.rest/1000,cooldown:actualPhaseMs.cooldown/1000}):null;
-  state='idle';phase='work';timeLeft=0;phaseDuration=1;timeDisplay.classList.remove('reps-mode');
-  phaseBadge.textContent='Completato';phaseBadge.classList.add('visible');timeDisplay.textContent='00:00';timeDisplay.style.color='#ffffff';
-  const totalReps=computeTotalReps(totalRounds,totalCycles),ws=fmt(computeTotalWorkDuration(totalRounds,totalCycles)),sp=[];
-  sp.push(totalCycles>1?totalCycles+' sessioni ('+(totalRounds*totalCycles)+' es.)':totalRounds+' round');
-  if(totalReps>0)sp.push(totalReps+' reps');
-  if(computeTotalWorkDuration(totalRounds,totalCycles)>0)sp.push('Lavoro: '+ws);
-  roundDisplay.textContent='Allenamento completato · '+sp.join(' · ');nextUpDisplay.style.display='none';
-  const rec=totalReps>0?actualElapsedSec:computeTotalDuration();
+  state='idle';phase='work';timeLeft=0;phaseDuration=1;timeDisplay.classList.remove('reps-mode');phaseBadge.textContent='Completato';phaseBadge.classList.add('visible');timeDisplay.textContent='00:00';timeDisplay.style.color='#ffffff';
+  const totalReps=computeTotalReps(totalRounds,totalCycles),ws=fmt(computeTotalWorkDuration(totalRounds,totalCycles)),sp=[totalCycles>1?totalCycles+' sessioni ('+(totalRounds*totalCycles)+' es.)':totalRounds+' round'];
+  if(totalReps>0)sp.push(totalReps+' reps');if(computeTotalWorkDuration(totalRounds,totalCycles)>0)sp.push('Lavoro: '+ws);
+  roundDisplay.textContent='Allenamento completato · '+sp.join(' · ');nextUpDisplay.style.display='none';const rec=totalReps>0?actualElapsedSec:computeTotalDuration();
   totalMeta.innerHTML='Durata totale: <strong>'+formatDurationHuman(rec)+'</strong>'+((kcalEst&&kcalEst.active>0)?'<br>Stima: <strong>~'+kcalEst.active+' kcal attive</strong> (~'+kcalEst.total+' tot.)':'');
   progressBar.style.width='0%';ringProgress.style.strokeDashoffset=RING_CIRC;startBtn.textContent='Ripeti';prevBtn.disabled=true;nextBtn.disabled=true;
   playSound('gong');recordCompletedWorkout(rec,kcalEst);allInputs.forEach(el=>el.disabled=false);allGroups.forEach(g=>g.classList.remove('disabled'));
   if(catalogModal.classList.contains('open'))renderCatalogList(catalogSearch.value);
-  if(FINISH_VIDEO_SRC){
-    let sc=false;const sv=d=>{if(sc)return;sc=true;clearTimeout(finishFallbackTimeout);finishVideoTimeout=setTimeout(()=>{if(state==='idle')openFinishVideo()},d)};
-    finishFallbackTimeout=setTimeout(()=>sv(0),3800);speak('Allenamento completato!',null,s=>sv(s?1500:2200));
-  }else speak('Allenamento completato!');
+  if(FINISH_VIDEO_SRC){let sc=false;const sv=d=>{if(sc)return;sc=true;clearTimeout(finishFallbackTimeout);finishVideoTimeout=setTimeout(()=>{if(state==='idle')openFinishVideo()},d)};finishFallbackTimeout=setTimeout(()=>sv(0),3800);speak('Allenamento completato!',null,s=>sv(s?1500:2200))}else speak('Allenamento completato!');
 }
 function start(){
   ctx();clearFinishVideoTimers();
   if(state==='idle'){
     totalRounds=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1));totalCycles=Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1));
     if(computeTotalDuration()<=0&&computeTotalReps(totalRounds,totalCycles)<=0){showStatus('Imposta prima i tempi o le ripetizioni prima di avviare.');workSec.focus();return}
-    workoutElapsedMs=0;actualPhaseMs={warmup:0,work:0,rest:0,cooldown:0};currentRound=1;currentCycle=1;
-    const wu=getDuration(warmupMin,warmupSec);
+    workoutElapsedMs=0;actualPhaseMs={warmup:0,work:0,rest:0,cooldown:0};currentRound=1;currentCycle=1;const wu=getDuration(warmupMin,warmupSec);
     if(wu>0){phase='warmup';phaseDuration=wu;timeLeft=wu;playPhaseSignal('warmup');speak('Riscaldamento')}
     else if(prefs.prepSec>0){phase='prep';phaseDuration=prefs.prepSec;timeLeft=prefs.prepSec;playPhaseSignal('prep');const fn=cleanVoiceName(prefs.roundNames[0]);speak('Preparati. '+(roundMode(0)==='reps'?roundRepsCount(0)+' ':'')+(fn||''))}
     else enterWork(false);
     allInputs.forEach(el=>el.disabled=true);allGroups.forEach(g=>g.classList.add('disabled'));
   }else if(state==='paused'&&isCurrentRoundReps())phaseStartTime=Date.now()-elapsedWorkSec*1000;
   state='running';runSegmentStartMs=Date.now();phaseEndTime=Date.now()+timeLeft*1000;if(!isCurrentRoundReps())phaseStartTime=Date.now();
-  clearInterval(intervalId);intervalId=setInterval(syncTimer,200);requestWakeLock();render();
-  if(catalogModal.classList.contains('open'))renderCatalogList(catalogSearch.value);
+  clearInterval(intervalId);intervalId=setInterval(syncTimer,200);requestWakeLock();render();if(catalogModal.classList.contains('open'))renderCatalogList(catalogSearch.value);
 }
 function pause(){
   if(state!=='running')return;flushCurrentPhaseMs();workoutElapsedMs+=Date.now()-runSegmentStartMs;
-  if(isCurrentRoundReps())elapsedWorkSec=Math.max(0,Math.floor((Date.now()-phaseStartTime)/1000));
-  else timeLeft=Math.max(0,Math.ceil((phaseEndTime-Date.now())/1000));
+  if(isCurrentRoundReps())elapsedWorkSec=Math.max(0,Math.floor((Date.now()-phaseStartTime)/1000));else timeLeft=Math.max(0,Math.ceil((phaseEndTime-Date.now())/1000));
   state='paused';clearInterval(intervalId);intervalId=null;releaseWakeLock();stopSpeech();render();
 }
 function reset(){
   clearInterval(intervalId);intervalId=null;clearFinishVideoTimers();releaseWakeLock();stopSpeech();pausedByVideo=false;
   state='idle';currentRound=1;currentCycle=1;elapsedWorkSec=0;workoutElapsedMs=0;actualPhaseMs={warmup:0,work:0,rest:0,cooldown:0};
   totalRounds=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1));totalCycles=Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1));
-  const wu=getDuration(warmupMin,warmupSec);
-  if(wu>0){phase='warmup';phaseDuration=wu}else{phase='work';phaseDuration=roundWorkDuration(0)}
+  const wu=getDuration(warmupMin,warmupSec);if(wu>0){phase='warmup';phaseDuration=wu}else{phase='work';phaseDuration=roundWorkDuration(0)}
   timeLeft=phaseDuration;allInputs.forEach(el=>el.disabled=false);allGroups.forEach(g=>g.classList.remove('disabled'));render();
   if(catalogModal.classList.contains('open'))renderCatalogList(catalogSearch.value);
 }
 function nextStep(){if(state==='idle')return;ctx();flushCurrentPhaseMs();if(advancePhase()){phaseEndTime=Date.now()+phaseDuration*1000;phaseStartTime=Date.now();render()}}
 function prevStep(){
-  if(state==='idle')return;ctx();flushCurrentPhaseMs();
-  const el=isCurrentRoundReps()?elapsedWorkSec:(phaseDuration-timeLeft);
-  if(el>=3){timeLeft=phaseDuration;elapsedWorkSec=0}
-  else if(phase==='cooldown'){currentCycle=totalCycles;currentRound=totalRounds;enterWork(false)}
-  else if(phase==='cycleRest'){currentRound=totalRounds;enterWork(false)}
-  else if(phase==='rest')enterWork(false);
+  if(state==='idle')return;ctx();flushCurrentPhaseMs();const el=isCurrentRoundReps()?elapsedWorkSec:(phaseDuration-timeLeft);
+  if(el>=3){timeLeft=phaseDuration;elapsedWorkSec=0}else if(phase==='cooldown'){currentCycle=totalCycles;currentRound=totalRounds;enterWork(false)}
+  else if(phase==='cycleRest'){currentRound=totalRounds;enterWork(false)}else if(phase==='rest')enterWork(false);
   else if(phase==='work'){
-    if(currentRound>1){currentRound-=1;enterWork(false)}
-    else if(currentCycle>1){currentCycle-=1;currentRound=totalRounds;enterWork(false)}
+    if(currentRound>1){currentRound-=1;enterWork(false)}else if(currentCycle>1){currentCycle-=1;currentRound=totalRounds;enterWork(false)}
     else if(getDuration(warmupMin,warmupSec)>0){phase='warmup';phaseDuration=getDuration(warmupMin,warmupSec);timeLeft=phaseDuration;playPhaseSignal('warmup');speak('Riscaldamento')}
     else if(prefs.prepSec>0){phase='prep';phaseDuration=prefs.prepSec;timeLeft=prefs.prepSec;playPhaseSignal('prep');speak('Preparati')}
     else{timeLeft=phaseDuration;elapsedWorkSec=0}
@@ -1375,12 +1365,9 @@ startBtn.addEventListener('click',()=>{if(state==='running'){if(isCurrentRoundRe
 resetBtn.addEventListener('click',reset);prevBtn.addEventListener('click',prevStep);nextBtn.addEventListener('click',nextStep);
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
-    if(roundVideoModal.classList.contains('open')){closeExerciseVideo(false);return}
-    if(pasteListModal.classList.contains('open')){closePasteModal();return}
-    if(builderModal.classList.contains('open')){closeBuilderModal();return}
-    if(catalogModal.classList.contains('open')){closeCatalogModal();return}
-    if(exercisePickerModal.classList.contains('open')){closeExercisePicker();return}
-    if(document.body.classList.contains('gym-mode')){toggleGymMode();return}
+    if(roundVideoModal.classList.contains('open')){closeExerciseVideo(false);return}if(pasteListModal.classList.contains('open')){closePasteModal();return}
+    if(builderModal.classList.contains('open')){closeBuilderModal();return}if(catalogModal.classList.contains('open')){closeCatalogModal();return}
+    if(exercisePickerModal.classList.contains('open')){closeExercisePicker();return}if(document.body.classList.contains('gym-mode')){toggleGymMode();return}
   }
   if([roundVideoModal,builderModal,catalogModal,exercisePickerModal,pasteListModal].some(m=>m.classList.contains('open')))return;
   if(e.target.matches('input,select,textarea'))return;
@@ -1393,9 +1380,7 @@ function syncAllRoundWork(){const v=getDuration(workMin,workSec);for(let i=0;i<p
 function syncAllRoundReps(){const r=Math.max(1,Math.min(999,parseInt(workRepsInput.value)||1));for(let i=0;i<prefs.roundReps.length;i++)if(roundMode(i)==='reps')prefs.roundReps[i]=r;savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset()}
 function syncAllRoundRest(){const v=getDuration(restMin,restSec);for(let i=0;i<prefs.roundRestSec.length;i++)prefs.roundRestSec[i]=v;savePrefs();renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset()}
 
-[workMin,workSec].forEach(el=>el.addEventListener('input',syncAllRoundWork));
-workRepsInput.addEventListener('input',syncAllRoundReps);
-[restMin,restSec].forEach(el=>el.addEventListener('input',syncAllRoundRest));
+[workMin,workSec].forEach(el=>el.addEventListener('input',syncAllRoundWork));workRepsInput.addEventListener('input',syncAllRoundReps);[restMin,restSec].forEach(el=>el.addEventListener('input',syncAllRoundRest));
 roundsInput.addEventListener('input',()=>{renderRoundNameInputs();autoSaveActivePreset();if(state==='idle')reset()});
 cyclesInput.addEventListener('input',()=>{updateCycleRestUI();updateTotalMeta();autoSaveActivePreset();if(state==='idle')reset()});
 [warmupMin,warmupSec,cycleRestMin,cycleRestSec,cooldownMin,cooldownSec].forEach(el=>el.addEventListener('input',()=>{autoSaveActivePreset();if(state==='idle')reset();else updateTotalMeta()}));
