@@ -207,9 +207,9 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 .modal-ext-btn{width:34px;height:34px;border-radius:6px;border:1px solid var(--border);background:#1b1b1b;color:var(--text-secondary);text-decoration:none;font-size:15px;font-weight:800;display:none;align-items:center;justify-content:center}
 .modal-ext-btn:hover{color:#fff;border-color:var(--accent)}
 .modal-close{width:34px;height:34px;padding:0;border-radius:6px;background:#1b1b1b;font-size:20px;line-height:1}
-.finish-body{padding:18px 16px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;overflow-y:auto}
-.finish-message{font-size:clamp(18px,4.2vw,23px);font-weight:900;color:var(--text);line-height:1.25;margin:0}
-.finish-card-preview{width:100%;max-width:260px;aspect-ratio:1/1;border-radius:10px;border:1px solid var(--border);display:block;background:#0d0d0d;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.finish-body{padding:16px 16px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:11px;overflow-y:auto}
+.finish-message{font-size:clamp(18px,4.2vw,22px);font-weight:900;color:var(--text);line-height:1.25;margin:0}
+.finish-card-preview{width:auto;max-width:100%;height:clamp(210px,38vh,340px);aspect-ratio:9/16;object-fit:contain;border-radius:12px;border:1px solid var(--border);display:block;background:#0d0d0d;box-shadow:0 10px 28px rgba(0,0,0,.55)}
 .finish-actions{display:flex;gap:8px;width:100%;flex-wrap:wrap}
 .finish-actions .preset-btn{padding:12px 14px;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .finish-btn-tg{background:#229ED9;border-color:#229ED9;color:#fff;font-weight:800}
@@ -273,7 +273,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 .builder-error{font-size:12.5px;font-weight:700;color:#ff6b70;min-height:16px;flex:1}
 @media(max-width:960px){.site-header{position:static}.site-header-inner{justify-content:center;gap:10px}.brand-lockup{width:100%;justify-content:center}.brand-logo{width:min(360px,92vw);height:auto;margin:-6px 0}.header-nav{flex:1 1 100%;justify-content:stretch;flex-wrap:wrap}.header-nav select{flex:1 1 calc(100% - 50px);order:1}#settingsToggle{flex:0 0 42px;order:2;padding:9px 0}#settingsToggle .opt-text{display:none}#newBuilderBtn{order:3}#catalogBtn{order:4}#importPresetsBtn{order:5}#voiceQuickBtn{order:6}.nav-btn{flex:1 1 auto}.hero-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.builder-times-grid{grid-template-columns:repeat(2,1fr)}.builder-split{grid-template-columns:1fr}}
-@media(max-width:540px){.nav-btn{padding:8px 6px;font-size:11px}.buttons{flex-wrap:wrap}button#resetBtn{flex:1 1 100%}.round-names-list{grid-template-columns:1fr}.round-name-bottom{padding-left:0}.catalog-item{flex-wrap:wrap}.builder-footer,.builder-footer-actions{flex-direction:column;align-items:stretch}.finish-card-preview{max-width:210px}}
+@media(max-width:540px){.nav-btn{padding:8px 6px;font-size:11px}.buttons{flex-wrap:wrap}button#resetBtn{flex:1 1 100%}.round-names-list{grid-template-columns:1fr}.round-name-bottom{padding-left:0}.catalog-item{flex-wrap:wrap}.builder-footer,.builder-footer-actions{flex-direction:column;align-items:stretch}.finish-card-preview{height:clamp(190px,35vh,290px);max-width:100%}}
 </style>
 </head>
 <body>
@@ -790,7 +790,7 @@ roundVideoClose.addEventListener('click',()=>closeExerciseVideo(false));
 roundVideoResume.addEventListener('click',()=>closeExerciseVideo(true));
 roundVideoModal.addEventListener('click',e=>{if(e.target===roundVideoModal)closeExerciseVideo(false)});
 
-/* ---------- Finish Modal & Share Card Generator ---------- */
+/* ---------- Finish Modal & Mobile 9:16 Share Card Generator ---------- */
 function hexToRgba(hex,a){
   const h=(hex||'').replace('#','').trim(),f=h.length===3?h.split('').map(c=>c+c).join(''):h;
   if(!/^[0-9a-f]{6}$/i.test(f))return'rgba(226,20,31,'+a+')';
@@ -862,86 +862,103 @@ function buildFinishShareText(name,summaryParts,durationSec,kcalEst){
   return lines.join('\n');
 }
 function renderFinishCardCanvas(info,logoImg){
-  const S=1080,cv=document.createElement('canvas');cv.width=S;cv.height=S;
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const c=cv.getContext('2d'),accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#e2141f';
   const fontStack='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
 
-  // Background gradient
-  const bg=c.createLinearGradient(0,0,0,S);bg.addColorStop(0,'#141414');bg.addColorStop(0.55,'#0b0b0b');bg.addColorStop(1,'#121212');
-  c.fillStyle=bg;c.fillRect(0,0,S,S);
+  // Vertical background gradient
+  const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#161616');bg.addColorStop(0.45,'#0a0a0a');bg.addColorStop(1,'#111111');
+  c.fillStyle=bg;c.fillRect(0,0,W,H);
 
-  // Subtle chakra glow
-  const glow=c.createRadialGradient(S/2,230,30,S/2,230,520);
-  glow.addColorStop(0,hexToRgba(accent,.24));glow.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=glow;c.fillRect(0,0,S,S);
+  // Subtle chakra glows
+  const g1=c.createRadialGradient(W/2,360,40,W/2,360,640);
+  g1.addColorStop(0,hexToRgba(accent,.24));g1.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=g1;c.fillRect(0,0,W,H);
+  const g2=c.createRadialGradient(W/2,1100,40,W/2,1100,560);
+  g2.addColorStop(0,hexToRgba(accent,.10));g2.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=g2;c.fillRect(0,0,W,H);
 
-  // Outer card frame + top/bottom bars
-  drawRoundRect(c,28,28,S-56,S-56,34);c.strokeStyle='#262626';c.lineWidth=3;c.stroke();
-  c.fillStyle=accent;c.fillRect(0,0,S,18);c.fillRect(0,S-18,S,18);
+  // Outer card frame + top/bottom accent bars
+  drawRoundRect(c,36,42,W-72,H-84,42);c.strokeStyle='#262626';c.lineWidth=3;c.stroke();
+  c.fillStyle=accent;c.fillRect(0,0,W,22);c.fillRect(0,H-22,W,22);
 
   // Brand logo (fallback al testo se logo.png non disponibile)
   c.textBaseline='middle';
   if(logoImg&&logoImg.naturalWidth>0&&logoImg.naturalHeight>0){
-    const maxW=620,maxH=140,scale=Math.min(maxW/logoImg.naturalWidth,maxH/logoImg.naturalHeight);
+    const maxW=740,maxH=200,scale=Math.min(maxW/logoImg.naturalWidth,maxH/logoImg.naturalHeight);
     const dw=logoImg.naturalWidth*scale,dh=logoImg.naturalHeight*scale;
-    c.drawImage(logoImg,(S-dw)/2,124-dh/2,dw,dh);
+    c.drawImage(logoImg,(W-dw)/2,260-dh/2,dw,dh);
   }else{
-    c.font='900 54px '+fontStack;
-    const w1=c.measureText('RASTAPOWER').width,w2=c.measureText('FLOW').width,sx=(S-(w1+w2))/2;
-    c.textAlign='left';c.fillStyle='#ffffff';c.fillText('RASTAPOWER',sx,120);
-    c.fillStyle=accent;c.fillText('FLOW',sx+w1,120);
-    c.textAlign='center';c.font='700 22px '+fontStack;c.fillStyle='#9a9a9a';c.fillText('FREEDOM OF POWER',S/2,168);
+    c.font='900 70px '+fontStack;
+    const w1=c.measureText('RASTAPOWER').width,w2=c.measureText('FLOW').width,sx=(W-(w1+w2))/2;
+    c.textAlign='left';c.fillStyle='#ffffff';c.fillText('RASTAPOWER',sx,242);
+    c.fillStyle=accent;c.fillText('FLOW',sx+w1,242);
+    c.textAlign='center';c.font='700 28px '+fontStack;c.fillStyle='#9a9a9a';c.fillText('FREEDOM OF POWER',W/2,306);
   }
 
   // Completion badge
   c.textAlign='center';
   const badgeText='🏆  ALLENAMENTO COMPLETATO';
-  c.font='800 24px '+fontStack;const bw=c.measureText(badgeText).width+68;
-  drawRoundRect(c,(S-bw)/2,222,bw,58,12);
-  c.fillStyle=hexToRgba(accent,.15);c.fill();c.strokeStyle=hexToRgba(accent,.75);c.lineWidth=2.5;c.stroke();
-  c.fillStyle='#ffffff';c.fillText(badgeText,S/2,252);
+  c.font='800 28px '+fontStack;const bw=c.measureText(badgeText).width+76;
+  drawRoundRect(c,(W-bw)/2,406,bw,66,14);
+  c.fillStyle=hexToRgba(accent,.15);c.fill();c.strokeStyle=hexToRgba(accent,.8);c.lineWidth=2.5;c.stroke();
+  c.fillStyle='#ffffff';c.fillText(badgeText,W/2,440);
 
   // Workout name (auto-size + wrap up to 2 lines)
   const wName=(info.name||'Allenamento personalizzato').toUpperCase();
-  let nf=52;c.font='900 '+nf+'px '+fontStack;
-  if(c.measureText(wName).width>880){nf=44;c.font='900 '+nf+'px '+fontStack}
-  const nLines=wrapCanvasText(c,wName,880,2);
+  let nf=68;c.font='900 '+nf+'px '+fontStack;
+  if(c.measureText(wName).width>900){nf=56;c.font='900 '+nf+'px '+fontStack}
+  const nLines=wrapCanvasText(c,wName,900,2);
   c.fillStyle='#ffffff';
-  const nameStartY=nLines.length>1?348:374;
-  nLines.forEach((ln,i)=>c.fillText(ln,S/2,nameStartY+i*(nf+10)));
+  const nameStartY=nLines.length>1?560:594;
+  nLines.forEach((ln,i)=>c.fillText(ln,W/2,nameStartY+i*(nf+12)));
 
-  // Date
+  // Date & accent divider
   const now=new Date(),ds=now.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})+' · '+now.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
-  c.font='700 26px '+fontStack;c.fillStyle='#8f8f8f';c.fillText(ds.toUpperCase(),S/2,nLines.length>1?456:438);
+  c.font='700 30px '+fontStack;c.fillStyle='#929292';c.fillText(ds.toUpperCase(),W/2,nLines.length>1?706:680);
+  c.fillStyle=hexToRgba(accent,.85);drawRoundRect(c,(W-120)/2,756,120,6,3);c.fill();
 
-  // Hero Duration card
-  drawRoundRect(c,80,498,920,186,22);
-  c.fillStyle='#161616';c.fill();c.strokeStyle='#2d2d2d';c.lineWidth=2.5;c.stroke();
-  c.font='800 22px '+fontStack;c.fillStyle='#9a9a9a';c.fillText('DURATA TOTALE',S/2,544);
-  const durStr=formatDurationHuman(info.durationSec);
-  let df=84;c.font='900 '+df+'px '+fontStack;
-  while(c.measureText(durStr).width>840&&df>48){df-=4;c.font='900 '+df+'px '+fontStack}
-  c.fillStyle=accent;c.fillText(durStr,S/2,618);
-
-  // Stat boxes row
+  // Dynamic vertical centering for Hero + Stats block inside [792, 1608]
   const stats=[{label:info.cycles>1?'SESSIONI':'ROUND',value:info.cycles>1?(info.cycles+' × '+info.rounds):String(info.rounds)}];
   if(info.totalReps>0)stats.push({label:'RIPETIZIONI',value:String(info.totalReps)});
   if(info.workSec>0)stats.push({label:'LAVORO',value:fmt(info.workSec)});
   if(info.kcalEst&&info.kcalEst.active>0)stats.push({label:'KCAL ATTIVE',value:'~'+info.kcalEst.active});
-  const gap=22,boxW=(920-gap*(stats.length-1))/stats.length,boxY=716,boxH=150;
+  const rows=stats.length>2?2:1,heroH=290,heroGap=36,statH=196,gapY=28,gapX=28,x0=76,totalW=928;
+  const blockH=heroH+heroGap+rows*statH+(rows-1)*gapY;
+  const heroY=Math.round(792+(816-blockH)/2);
+
+  // Hero Duration card
+  drawRoundRect(c,x0,heroY,totalW,heroH,28);
+  c.fillStyle='#151515';c.fill();c.strokeStyle='#2f2f2f';c.lineWidth=3;c.stroke();
+  c.font='800 26px '+fontStack;c.fillStyle='#9a9a9a';c.fillText('DURATA TOTALE',W/2,heroY+74);
+  const durStr=formatDurationHuman(info.durationSec);
+  let df=112;c.font='900 '+df+'px '+fontStack;
+  while(c.measureText(durStr).width>840&&df>58){df-=4;c.font='900 '+df+'px '+fontStack}
+  c.fillStyle=accent;c.fillText(durStr,W/2,heroY+188);
+
+  // Adaptive Stats Grid (1 full, 2 side-by-side, 3 as 2+1, 4 as 2x2)
+  const row0Y=heroY+heroH+heroGap,halfW=(totalW-gapX)/2;
   stats.forEach((st,idx)=>{
-    const bx=80+idx*(boxW+gap);
-    drawRoundRect(c,bx,boxY,boxW,boxH,20);
-    c.fillStyle='#141414';c.fill();c.strokeStyle='#292929';c.lineWidth=2;c.stroke();
-    c.font='800 19px '+fontStack;c.fillStyle='#9a9a9a';c.fillText(st.label,bx+boxW/2,boxY+48);
-    let vf=stats.length>=4?44:50;c.font='900 '+vf+'px '+fontStack;
-    while(c.measureText(st.value).width>boxW-28&&vf>28){vf-=3;c.font='900 '+vf+'px '+fontStack}
-    c.fillStyle='#ffffff';c.fillText(st.value,bx+boxW/2,boxY+104);
+    let bx=x0,by=row0Y,bw2=totalW;
+    if(stats.length===2){bw2=halfW;bx=x0+idx*(halfW+gapX)}
+    else if(stats.length===3){
+      if(idx<2){bw2=halfW;bx=x0+idx*(halfW+gapX)}
+      else{by=row0Y+statH+gapY;bw2=totalW}
+    }else if(stats.length>=4){
+      bw2=halfW;bx=x0+(idx%2)*(halfW+gapX);by=row0Y+Math.floor(idx/2)*(statH+gapY);
+    }
+    drawRoundRect(c,bx,by,bw2,statH,24);
+    c.fillStyle='#141414';c.fill();c.strokeStyle='#2a2a2a';c.lineWidth=2.5;c.stroke();
+    c.font='800 24px '+fontStack;c.fillStyle='#9a9a9a';c.fillText(st.label,bx+bw2/2,by+62);
+    let vf=72;c.font='900 '+vf+'px '+fontStack;
+    while(c.measureText(st.value).width>bw2-44&&vf>36){vf-=4;c.font='900 '+vf+'px '+fontStack}
+    c.fillStyle='#ffffff';c.fillText(st.value,bx+bw2/2,by+134);
   });
 
-  // Footer note
-  c.font='700 24px '+fontStack;c.fillStyle='#b8b8b8';c.fillText('Condividi il tuo successo nel Gruppo Telegram!',S/2,924);
-  c.font='800 28px '+fontStack;c.fillStyle=accent;c.fillText('RASTAPOWER.IT',S/2,978);
+  // Footer inside Stories safe zone
+  c.font='700 30px '+fontStack;c.fillStyle='#c4c4c4';c.fillText('Condividi il tuo successo nel Gruppo Telegram!',W/2,1666);
+  c.font='900 38px '+fontStack;c.fillStyle=accent;c.fillText('RASTAPOWER.IT',W/2,1736);
+  c.font='700 22px '+fontStack;c.fillStyle='#7c7c7c';c.fillText('FREEDOM OF POWER',W/2,1788);
 
   return cv;
 }
