@@ -209,7 +209,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 .modal-close{width:34px;height:34px;padding:0;border-radius:6px;background:#1b1b1b;font-size:20px;line-height:1}
 .finish-body{padding:16px 16px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:11px;overflow-y:auto}
 .finish-message{font-size:clamp(18px,4.2vw,22px);font-weight:900;color:var(--text);line-height:1.25;margin:0}
-.finish-card-preview{width:auto;max-width:100%;height:clamp(215px,39vh,350px);aspect-ratio:9/16;object-fit:contain;border-radius:10px;border:1px solid var(--border);display:block;background:#0a0a0a;box-shadow:0 12px 32px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.05)}
+.finish-card-preview{width:auto;max-width:100%;height:clamp(260px,46vh,410px);aspect-ratio:4/5;object-fit:contain;border-radius:10px;border:1px solid var(--border);display:block;background:#0a0a0a;box-shadow:0 12px 32px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.05)}
 .finish-actions{display:flex;gap:8px;width:100%;flex-wrap:wrap}
 .finish-actions .preset-btn{padding:12px 14px;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .finish-btn-tg{background:#229ED9;border-color:#229ED9;color:#fff;font-weight:800}
@@ -273,7 +273,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 .builder-error{font-size:12.5px;font-weight:700;color:#ff6b70;min-height:16px;flex:1}
 @media(max-width:960px){.site-header{position:static}.site-header-inner{justify-content:center;gap:10px}.brand-lockup{width:100%;justify-content:center}.brand-logo{width:min(360px,92vw);height:auto;margin:-6px 0}.header-nav{flex:1 1 100%;justify-content:stretch;flex-wrap:wrap}.header-nav select{flex:1 1 calc(100% - 50px);order:1}#settingsToggle{flex:0 0 42px;order:2;padding:9px 0}#settingsToggle .opt-text{display:none}#newBuilderBtn{order:3}#catalogBtn{order:4}#importPresetsBtn{order:5}#voiceQuickBtn{order:6}.nav-btn{flex:1 1 auto}.hero-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.builder-times-grid{grid-template-columns:repeat(2,1fr)}.builder-split{grid-template-columns:1fr}}
-@media(max-width:540px){.nav-btn{padding:8px 6px;font-size:11px}.buttons{flex-wrap:wrap}button#resetBtn{flex:1 1 100%}.round-names-list{grid-template-columns:1fr}.round-name-bottom{padding-left:0}.catalog-item{flex-wrap:wrap}.builder-footer,.builder-footer-actions{flex-direction:column;align-items:stretch}.finish-card-preview{height:clamp(195px,36vh,300px);max-width:100%}}
+@media(max-width:540px){.nav-btn{padding:8px 6px;font-size:11px}.buttons{flex-wrap:wrap}button#resetBtn{flex:1 1 100%}.round-names-list{grid-template-columns:1fr}.round-name-bottom{padding-left:0}.catalog-item{flex-wrap:wrap}.builder-footer,.builder-footer-actions{flex-direction:column;align-items:stretch}.finish-card-preview{height:clamp(240px,42vh,350px);max-width:100%}}
 </style>
 </head>
 <body>
@@ -529,7 +529,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
     </div>
     <div class="finish-body">
       <p class="finish-message" id="finishMessage">Condividi il Tuo Successo nel Gruppo Telegram!</p>
-      <img id="finishCardPreview" class="finish-card-preview" alt="Anteprima risultato allenamento">
+      <img id="finishCardPreview" class="finish-card-preview" alt="Anteprima risultato allenamento 4:5">
       <div class="finish-actions">
         <button id="finishShareCardBtn" class="preset-btn primary-action" type="button">📸 Condividi card</button>
         <a id="finishTelegramBtn" class="preset-btn finish-btn-tg" href="https://t.me/+KOo3iqo9jaZiMTNk?syclid=dcq8pf7h700c73d9itc0" target="_blank" rel="noopener noreferrer">✈️ Apri Gruppo</a>
@@ -790,7 +790,7 @@ roundVideoClose.addEventListener('click',()=>closeExerciseVideo(false));
 roundVideoResume.addEventListener('click',()=>closeExerciseVideo(true));
 roundVideoModal.addEventListener('click',e=>{if(e.target===roundVideoModal)closeExerciseVideo(false)});
 
-/* ---------- Finish Modal & Mobile 9:16 Share Card Generator ---------- */
+/* ---------- Finish Modal & 4:5 Share Card Generator (card.png background) ---------- */
 function hexToRgba(hex,a){
   const h=(hex||'').replace('#','').trim(),f=h.length===3?h.split('').map(c=>c+c).join(''):h;
   if(!/^[0-9a-f]{6}$/i.test(f))return'rgba(226,20,31,'+a+')';
@@ -834,16 +834,26 @@ function getLoadedLogo(){
   if(img&&img.complete&&img.naturalWidth>0&&img.style.display!=='none')return img;
   return null;
 }
-function loadCardLogo(){
-  const ready=getLoadedLogo();if(ready)return Promise.resolve(ready);
+function loadImageAsset(src,timeoutMs){
   return new Promise(res=>{
-    const img=new Image();let done=false;
-    const fin=v=>{if(!done){done=true;res(v)}};
-    const t=setTimeout(()=>fin(null),1200);
-    img.onload=()=>{clearTimeout(t);fin(img.naturalWidth>0?img:null)};
-    img.onerror=()=>{clearTimeout(t);fin(null)};
-    img.src='logo.png';
+    const img=new Image();let done=false,retried=false;
+    const fin=v=>{if(!done){done=true;clearTimeout(t);res(v)}};
+    const t=setTimeout(()=>fin(null),timeoutMs||1800);
+    img.onload=()=>fin(img.naturalWidth>0?img:null);
+    img.onerror=()=>{
+      if(!retried){retried=true;img.removeAttribute('crossOrigin');img.src=src;return}
+      fin(null);
+    };
+    img.crossOrigin='anonymous';
+    img.src=src;
   });
+}
+function loadCardAssets(){
+  const readyLogo=getLoadedLogo();
+  return Promise.all([
+    readyLogo?Promise.resolve(readyLogo):loadImageAsset('logo.png',1400),
+    loadImageAsset('card.png',2200)
+  ]).then(([logoImg,bgImg])=>({logoImg,bgImg}));
 }
 async function copyTextToClipboard(text){
   if(navigator.clipboard&&window.isSecureContext){
@@ -867,216 +877,141 @@ function buildFinishShareText(name,summaryParts,durationSec,kcalEst){
   lines.push('','Freedom of Power · rastapower.it');
   return lines.join('\n');
 }
-function renderFinishCardCanvas(info,logoImg){
-  const W=1080,H=1920,x0=76,totalW=928,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+function renderFinishCardCanvas(info,assets){
+  const W=1080,H=1350,x0=68,totalW=W-x0*2,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const c=cv.getContext('2d'),accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#e2141f';
   const accentLight=adjustHex(accent,58),fontStack='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  const logoImg=assets&&assets.logoImg,bgImg=assets&&assets.bgImg;
 
-  // Rich obsidian background
-  const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#181818');bg.addColorStop(0.42,'#070707');bg.addColorStop(0.78,'#0a0a0a');bg.addColorStop(1,'#141414');
-  c.fillStyle=bg;c.fillRect(0,0,W,H);
+  // Base background + card.png cover fill
+  const fallbackBg=c.createLinearGradient(0,0,0,H);
+  fallbackBg.addColorStop(0,'#171717');fallbackBg.addColorStop(0.5,'#070707');fallbackBg.addColorStop(1,'#141414');
+  c.fillStyle=fallbackBg;c.fillRect(0,0,W,H);
 
-  // Subtle dynamic diagonal energy stripes
-  c.save();
-  for(let i=-H;i<W+H;i+=88){
-    c.beginPath();c.moveTo(i,0);c.lineTo(i+38,0);c.lineTo(i+38-H*0.52,H);c.lineTo(i-H*0.52,H);c.closePath();
-    c.fillStyle=(i%176===0)?'rgba(255,255,255,.018)':hexToRgba(accent,.022);c.fill();
+  if(bgImg&&bgImg.naturalWidth>0&&bgImg.naturalHeight>0){
+    const scale=Math.max(W/bgImg.naturalWidth,H/bgImg.naturalHeight);
+    const dw=bgImg.naturalWidth*scale,dh=bgImg.naturalHeight*scale;
+    c.drawImage(bgImg,(W-dw)/2,(H-dh)/2,dw,dh);
+    // Readability scrim so customized text and stats stay crisp over card.png
+    const scrim=c.createLinearGradient(0,0,0,H);
+    scrim.addColorStop(0,'rgba(5,5,5,0.58)');
+    scrim.addColorStop(0.28,'rgba(5,5,5,0.44)');
+    scrim.addColorStop(0.76,'rgba(5,5,5,0.52)');
+    scrim.addColorStop(1,'rgba(5,5,5,0.74)');
+    c.fillStyle=scrim;c.fillRect(0,0,W,H);
+  }else{
+    const gTop=c.createRadialGradient(W/2,160,20,W/2,160,540);
+    gTop.addColorStop(0,hexToRgba(accent,.32));gTop.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=gTop;c.fillRect(0,0,W,H);
   }
-  c.restore();
 
-  // Subtle micro dot grid
-  c.fillStyle='rgba(255,255,255,.038)';
-  for(let gx=68;gx<W-40;gx+=44){
-    for(let gy=72;gy<H-40;gy+=44)c.fillRect(gx,gy,2.5,2.5);
-  }
-
-  // Multi-layered Chakra glows
-  const gTop=c.createRadialGradient(W/2,210,30,W/2,210,620);
-  gTop.addColorStop(0,hexToRgba(accent,.34));gTop.addColorStop(0.55,hexToRgba(accent,.10));gTop.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=gTop;c.fillRect(0,0,W,H);
-  const gMid=c.createRadialGradient(W/2,1020,20,W/2,1020,620);
-  gMid.addColorStop(0,hexToRgba(accent,.18));gMid.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=gMid;c.fillRect(0,0,W,H);
-  const gBot=c.createRadialGradient(W/2,H-140,20,W/2,H-140,480);
-  gBot.addColorStop(0,hexToRgba(accent,.22));gBot.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=gBot;c.fillRect(0,0,W,H);
-
-  // Outer tactical frame + glowing corner brackets
-  const fx=36,fy=40,fw=W-72,fh=H-80,cl=48;
-  c.strokeStyle='rgba(255,255,255,.10)';c.lineWidth=2.5;c.strokeRect(fx,fy,fw,fh);
-  c.save();c.strokeStyle=accent;c.lineWidth=6;c.lineCap='square';c.shadowColor=hexToRgba(accent,.85);c.shadowBlur=18;
-  [[fx,fy,1,1],[fx+fw,fy,-1,1],[fx,fy+fh,1,-1],[fx+fw,fy+fh,-1,-1]].forEach(([cx,cy,dx,dy])=>{
-    c.beginPath();c.moveTo(cx,cy+dy*cl);c.lineTo(cx,cy);c.lineTo(cx+dx*cl,cy);c.stroke();
-  });
-  c.restore();
-
-  // Top & bottom gradient accent bars with sheen
+  // Subtle top accent bar
   const barG=c.createLinearGradient(0,0,W,0);
-  barG.addColorStop(0,hexToRgba(accent,.55));barG.addColorStop(0.5,accentLight);barG.addColorStop(1,hexToRgba(accent,.55));
-  c.fillStyle=barG;c.fillRect(0,0,W,20);c.fillRect(0,H-20,W,20);
-  c.fillStyle='rgba(255,255,255,.38)';c.fillRect(0,20,W,2);c.fillRect(0,H-22,W,2);
+  barG.addColorStop(0,hexToRgba(accent,.45));barG.addColorStop(0.5,accentLight);barG.addColorStop(1,hexToRgba(accent,.45));
+  c.fillStyle=barG;c.fillRect(0,0,W,14);
 
-  // Brand logo full content-card width (928px) with dynamic glow
-  c.textBaseline='middle';
-  let logoBottom=290;
+  // Official logo at top
+  c.textBaseline='middle';c.textAlign='center';
+  let logoBottom=228;
   if(logoImg&&logoImg.naturalWidth>0&&logoImg.naturalHeight>0){
-    const maxW=totalW,maxH=310,scale=Math.min(maxW/logoImg.naturalWidth,maxH/logoImg.naturalHeight);
+    const maxW=totalW-40,maxH=195,scale=Math.min(maxW/logoImg.naturalWidth,maxH/logoImg.naturalHeight);
     const dw=logoImg.naturalWidth*scale,dh=logoImg.naturalHeight*scale;
-    const logoY=dh<220?102:84;
-    c.save();c.shadowColor=hexToRgba(accent,.42);c.shadowBlur=32;
+    const logoY=56;
+    c.save();c.shadowColor='rgba(0,0,0,.78)';c.shadowBlur=24;
     c.drawImage(logoImg,(W-dw)/2,logoY,dw,dh);
     c.restore();
     logoBottom=logoY+dh;
   }else{
-    c.font='900 100px '+fontStack;
-    let tf=100;const full='RASTAPOWERFLOW';
-    while(c.measureText(full).width>totalW&&tf>56){tf-=4;c.font='900 '+tf+'px '+fontStack}
+    c.font='900 84px '+fontStack;
     const w1=c.measureText('RASTAPOWER').width,w2=c.measureText('FLOW').width,sx=(W-(w1+w2))/2;
-    c.save();c.shadowColor=hexToRgba(accent,.45);c.shadowBlur=24;c.textAlign='left';
-    c.fillStyle='#ffffff';c.fillText('RASTAPOWER',sx,180);
-    c.fillStyle=accent;c.fillText('FLOW',sx+w1,180);
+    c.save();c.shadowColor='rgba(0,0,0,.75)';c.shadowBlur=20;c.textAlign='left';
+    c.fillStyle='#ffffff';c.fillText('RASTAPOWER',sx,132);
+    c.fillStyle=accent;c.fillText('FLOW',sx+w1,132);
     c.restore();
-    c.textAlign='center';c.font='700 28px '+fontStack;c.fillStyle='#a8a8a8';c.fillText('FREEDOM OF POWER',W/2,254);
-    logoBottom=286;
+    c.textAlign='center';c.font='700 24px '+fontStack;c.fillStyle='#d0d0d0';c.fillText('FREEDOM OF POWER',W/2,190);
+    logoBottom=215;
   }
 
-  // Completion badge with flanking energy lines
-  c.textAlign='center';
-  const badgeY=Math.round(logoBottom+34),badgeH=66,badgeCY=badgeY+badgeH/2;
-  const badgeText='◆  ALLENAMENTO COMPLETATO  ◆';
-  c.font='900 27px '+fontStack;const bw=Math.min(totalW,c.measureText(badgeText).width+76);
-  const bLineG=c.createLinearGradient(x0,0,x0+totalW,0);
-  bLineG.addColorStop(0,'rgba(255,255,255,0)');bLineG.addColorStop(0.25,hexToRgba(accent,.7));bLineG.addColorStop(0.75,hexToRgba(accent,.7));bLineG.addColorStop(1,'rgba(255,255,255,0)');
-  c.fillStyle=bLineG;c.fillRect(x0,badgeCY-1.5,totalW,3);
-  drawRoundRect(c,(W-bw)/2,badgeY,bw,badgeH,12);
-  c.fillStyle='#101010';c.fill();
-  c.fillStyle=hexToRgba(accent,.18);c.fill();
-  c.strokeStyle=accent;c.lineWidth=3;c.stroke();
-  c.fillStyle='#ffffff';c.fillText(badgeText,W/2,badgeCY+1);
-
-  // Workout name (auto-size + wrap up to 2 lines)
+  // Workout name + Date & Time header block
   const wName=(info.name||'Allenamento personalizzato').toUpperCase();
-  let nf=68;c.font='900 '+nf+'px '+fontStack;
-  if(c.measureText(wName).width>900){nf=56;c.font='900 '+nf+'px '+fontStack}
-  const nLines=wrapCanvasText(c,wName,900,2);
-  const nameStartY=badgeY+badgeH+(nLines.length>1?64:84);
-  c.save();c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=16;c.fillStyle='#ffffff';
-  nLines.forEach((ln,i)=>c.fillText(ln,W/2,nameStartY+i*(nf+12)));
+  let nf=58;c.font='900 '+nf+'px '+fontStack;
+  while(c.measureText(wName).width>totalW-24&&nf>38){nf-=3;c.font='900 '+nf+'px '+fontStack}
+  const nLines=wrapCanvasText(c,wName,totalW-24,2);
+  const nameStartY=Math.max(292,Math.round(logoBottom+54));
+  c.save();c.shadowColor='rgba(0,0,0,.88)';c.shadowBlur=18;c.fillStyle='#ffffff';
+  nLines.forEach((ln,i)=>c.fillText(ln,W/2,nameStartY+i*(nf+10)));
   c.restore();
-  const nameBottom=nameStartY+(nLines.length-1)*(nf+12)+nf*0.42;
 
-  // Date & subtle divider
-  const now=new Date(),ds=now.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})+'  •  '+now.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
-  const dateY=Math.round(nameBottom+44);
-  c.font='700 28px '+fontStack;c.fillStyle='#9b9b9b';c.fillText(ds.toUpperCase(),W/2,dateY);
-  const divY=dateY+40;
-  const divG=c.createLinearGradient(W/2-180,0,W/2+180,0);
-  divG.addColorStop(0,'rgba(255,255,255,0)');divG.addColorStop(0.5,accent);divG.addColorStop(1,'rgba(255,255,255,0)');
-  c.fillStyle=divG;c.fillRect(W/2-180,divY,360,4);
+  const now=new Date();
+  const ds=now.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})+'  •  '+now.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  const dateY=nameStartY+(nLines.length-1)*(nf+10)+nf*0.55+28;
+  c.save();c.shadowColor='rgba(0,0,0,.85)';c.shadowBlur=12;
+  c.font='800 26px '+fontStack;c.fillStyle='#e4e4e4';c.fillText(ds.toUpperCase(),W/2,dateY);
+  c.restore();
 
-  // Build stats
-  const stats=[{icon:'🔁',label:info.cycles>1?'SESSIONI':'ROUND',value:info.cycles>1?(info.cycles+' × '+info.rounds):String(info.rounds)}];
+  // Build stats: Durata, Round, Sessioni, Ripetizioni (se pertinenti), Tempo di lavoro (se pertinente), Stima calorica
+  const roundsCount=Math.max(1,parseInt(info.rounds)||1);
+  const cyclesCount=Math.max(1,parseInt(info.cycles)||1);
+  const stats=[
+    {icon:'⏱️',label:'DURATA',value:formatDurationHuman(info.durationSec)},
+    {icon:'🎯',label:'ROUND',value:String(roundsCount*cyclesCount)},
+    {icon:'🔁',label:'SESSIONI',value:String(cyclesCount)}
+  ];
   if(info.totalReps>0)stats.push({icon:'⚡',label:'RIPETIZIONI',value:String(info.totalReps)});
-  if(info.workSec>0)stats.push({icon:'⏱',label:'LAVORO',value:fmt(info.workSec)});
-  if(info.kcalEst&&info.kcalEst.active>0)stats.push({icon:'🔥',label:'KCAL ATTIVE',value:'~'+info.kcalEst.active});
+  if(info.workSec>0)stats.push({icon:'🏋️',label:'TEMPO LAVORO',value:fmt(info.workSec)});
+  if(info.kcalEst&&info.kcalEst.active>0)stats.push({icon:'🔥',label:'STIMA CALORICA',value:'~'+info.kcalEst.active+' kcal'});
 
-  // Dynamic vertical centering for Hero + Stats inside [divY+30, footerTop-26]
-  const footerTop=1616,rows=stats.length>2?2:1,heroH=300,heroGap=32,statH=200,gapY=26,gapX=26;
-  const blockH=heroH+heroGap+rows*statH+(rows-1)*gapY;
-  const availTop=divY+30,availBottom=footerTop-26;
-  const heroY=Math.round(availTop+Math.max(0,(availBottom-availTop-blockH)/2));
+  // Stats grid positioned cleanly inside the customizable area of card.png
+  const cols=2,rows=Math.ceil(stats.length/cols),gapX=22,gapY=20;
+  const tileW=(totalW-gapX)/cols,tileH=rows<=3?148:132;
+  const gridTop=Math.max(dateY+44,H-138-rows*tileH-(rows-1)*gapY);
 
-  // Hero Duration Dark Glass Card with decorative timer ring
-  c.save();
-  drawRoundRect(c,x0,heroY,totalW,heroH,28);
-  const hBg=c.createLinearGradient(x0,heroY,x0,heroY+heroH);
-  hBg.addColorStop(0,'rgba(30,30,30,.94)');hBg.addColorStop(1,'rgba(14,14,14,.94)');
-  c.fillStyle=hBg;c.fill();
-  c.strokeStyle=hexToRgba(accent,.62);c.lineWidth=3;c.stroke();
-  c.clip();
-
-  // Decorative concentric timer ring segments inside hero card
-  c.strokeStyle=hexToRgba(accent,.13);c.lineWidth=18;
-  c.beginPath();c.arc(W/2,heroY+heroH/2,210,-Math.PI*0.85,Math.PI*0.18);c.stroke();
-  c.beginPath();c.arc(W/2,heroY+heroH/2,210,Math.PI*0.32,Math.PI*0.95);c.stroke();
-  c.strokeStyle='rgba(255,255,255,.045)';c.lineWidth=4;
-  c.beginPath();c.arc(W/2,heroY+heroH/2,250,0,Math.PI*2);c.stroke();
-
-  // Subtle diagonal glass sheen
-  c.fillStyle='rgba(255,255,255,.032)';
-  c.beginPath();c.moveTo(x0,heroY);c.lineTo(x0+340,heroY);c.lineTo(x0+180,heroY+heroH);c.lineTo(x0,heroY+heroH);c.closePath();c.fill();
-
-  // Top glowing accent edge inside hero card
-  const hTopG=c.createLinearGradient(x0,0,x0+totalW,0);
-  hTopG.addColorStop(0,'rgba(255,255,255,0)');hTopG.addColorStop(0.5,accentLight);hTopG.addColorStop(1,'rgba(255,255,255,0)');
-  c.fillStyle=hTopG;c.fillRect(x0,heroY,totalW,7);
-  c.restore();
-
-  // Hero duration text
-  c.font='800 26px '+fontStack;c.fillStyle='#bcbcbc';c.fillText('DURATA TOTALE',W/2,heroY+76);
-  const durStr=formatDurationHuman(info.durationSec);
-  let df=118;c.font='900 '+df+'px '+fontStack;
-  while(c.measureText(durStr).width>820&&df>58){df-=4;c.font='900 '+df+'px '+fontStack}
-  const tGrad=c.createLinearGradient(0,heroY+132,0,heroY+248);
-  tGrad.addColorStop(0,accentLight);tGrad.addColorStop(0.55,accent);tGrad.addColorStop(1,accent);
-  c.save();c.shadowColor=hexToRgba(accent,.42);c.shadowBlur=24;c.fillStyle=tGrad;c.fillText(durStr,W/2,heroY+192);c.restore();
-
-  // Adaptive Stats Grid (1 full, 2 side-by-side, 3 as 2+1, 4 as 2x2)
-  const row0Y=heroY+heroH+heroGap,halfW=(totalW-gapX)/2;
   stats.forEach((st,idx)=>{
-    let bx=x0,by=row0Y,bw2=totalW;
-    if(stats.length===2){bw2=halfW;bx=x0+idx*(halfW+gapX)}
-    else if(stats.length===3){
-      if(idx<2){bw2=halfW;bx=x0+idx*(halfW+gapX)}
-      else{by=row0Y+statH+gapY;bw2=totalW}
-    }else if(stats.length>=4){
-      bw2=halfW;bx=x0+(idx%2)*(halfW+gapX);by=row0Y+Math.floor(idx/2)*(statH+gapY);
-    }
+    const col=idx%cols,row=Math.floor(idx/cols);
+    const isLastOdd=(idx===stats.length-1)&&(stats.length%cols===1);
+    const bx=isLastOdd?x0:x0+col*(tileW+gapX);
+    const bw=isLastOdd?totalW:tileW;
+    const by=gridTop+row*(tileH+gapY);
+
     c.save();
-    drawRoundRect(c,bx,by,bw2,statH,22);
-    const sBg=c.createLinearGradient(bx,by,bx,by+statH);
-    sBg.addColorStop(0,'rgba(28,28,28,.92)');sBg.addColorStop(1,'rgba(14,14,14,.92)');
-    c.fillStyle=sBg;c.fill();c.strokeStyle='#2f2f2f';c.lineWidth=2.5;c.stroke();
-    c.clip();
-    // Top subtle white highlight & short chakra accent strip
-    c.fillStyle='rgba(255,255,255,.06)';c.fillRect(bx,by,bw2,3);
-    c.fillStyle=accent;c.fillRect(bx+(bw2-84)/2,by,84,6);
+    drawRoundRect(c,bx,by,bw,tileH,18);
+    c.fillStyle='rgba(12,12,12,0.78)';c.fill();
+    c.strokeStyle=hexToRgba(accent,.55);c.lineWidth=2.5;c.stroke();
     c.restore();
 
-    c.font='800 23px '+fontStack;c.fillStyle='#a8a8a8';c.fillText(st.icon+'  '+st.label,bx+bw2/2,by+66);
-    let vf=74;c.font='900 '+vf+'px '+fontStack;
-    while(c.measureText(st.value).width>bw2-44&&vf>36){vf-=4;c.font='900 '+vf+'px '+fontStack}
-    c.fillStyle='#ffffff';c.fillText(st.value,bx+bw2/2,by+136);
+    c.font='800 20px '+fontStack;c.fillStyle='#d2d2d2';
+    c.fillText(st.icon+'  '+st.label,bx+bw/2,by+44);
+
+    let vf=tileH<=132?44:50;c.font='900 '+vf+'px '+fontStack;
+    while(c.measureText(st.value).width>bw-34&&vf>28){vf-=3;c.font='900 '+vf+'px '+fontStack}
+    c.save();c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=10;c.fillStyle='#ffffff';
+    c.fillText(st.value,bx+bw/2,by+tileH*0.69);
+    c.restore();
   });
 
-  // Footer CTA inside Stories safe zone
-  const fLineG=c.createLinearGradient(x0,0,x0+totalW,0);
-  fLineG.addColorStop(0,'rgba(255,255,255,0)');fLineG.addColorStop(0.5,'rgba(255,255,255,.18)');fLineG.addColorStop(1,'rgba(255,255,255,0)');
-  c.fillStyle=fLineG;c.fillRect(x0,footerTop,totalW,2);
-  c.font='800 28px '+fontStack;c.fillStyle='#e0e0e0';c.fillText('CONDIVIDI IL TUO SUCCESSO',W/2,1668);
-  c.font='900 32px '+fontStack;c.fillStyle=accentLight;c.fillText('NEL GRUPPO TELEGRAM!',W/2,1712);
-  c.font='900 38px '+fontStack;c.fillStyle='#ffffff';c.fillText('RASTAPOWER.IT',W/2,1780);
-  c.font='700 20px '+fontStack;c.fillStyle='#808080';c.fillText('FREEDOM OF POWER',W/2,1824);
+  // Bottom brand signature
+  c.font='800 22px '+fontStack;c.fillStyle='#e5e5e5';
+  c.fillText('RASTAPOWER.IT  •  FREEDOM OF POWER',W/2,H-46);
 
   return cv;
 }
-function applyRenderedFinishCard(info,logoImg){
+function applyRenderedFinishCard(info,assets){
   let cv,url;
-  try{cv=renderFinishCardCanvas(info,logoImg);url=cv.toDataURL('image/png')}
-  catch(e){cv=renderFinishCardCanvas(info,null);url=cv.toDataURL('image/png')}
+  try{cv=renderFinishCardCanvas(info,assets);url=cv.toDataURL('image/png')}
+  catch(e){cv=renderFinishCardCanvas(info,{logoImg:assets&&assets.logoImg,bgImg:null});url=cv.toDataURL('image/png')}
   lastShareDataUrl=url;
   finishCardPreview.src=url;
   lastShareFile=null;
   try{
     const blob=dataUrlToBlob(url);
-    lastShareFile=new File([blob],'rastapowerflow-allenamento.png',{type:'image/png'});
+    lastShareFile=new File([blob],'rastapowerflow-card-4x5.png',{type:'image/png'});
   }catch(e){}
 }
 function downloadFinishCard(){
   if(!lastShareDataUrl)return false;
   try{
     const blob=dataUrlToBlob(lastShareDataUrl),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='rastapowerflow-'+toSafeFilename(getActiveWorkoutName()).toLowerCase().replace(/\s+/g,'-')+'.png';
+    a.href=url;a.download='rastapowerflow-'+toSafeFilename(getActiveWorkoutName()).toLowerCase().replace(/\s+/g,'-')+'-4x5.png';
     a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return true;
   }catch(e){return false}
 }
@@ -1084,13 +1019,11 @@ function openFinishModal(info){
   pausedByVideo=false;
   finishMessage.textContent=FINISH_MESSAGE;
   lastShareText=buildFinishShareText(info.name,info.summaryParts,info.durationSec,info.kcalEst);
-  const readyLogo=getLoadedLogo();
-  applyRenderedFinishCard(info,readyLogo);
-  if(!readyLogo){
-    loadCardLogo().then(img=>{
-      if(img&&finishModal.classList.contains('open'))applyRenderedFinishCard(info,img);
-    });
-  }
+  const initialAssets={logoImg:getLoadedLogo(),bgImg:null};
+  applyRenderedFinishCard(info,initialAssets);
+  loadCardAssets().then(assets=>{
+    if(finishModal.classList.contains('open'))applyRenderedFinishCard(info,assets);
+  });
   if(TELEGRAM_GROUP_URL){finishTelegramBtn.href=TELEGRAM_GROUP_URL;finishTelegramBtn.style.display='inline-flex'}
   else{finishTelegramBtn.href='#';finishTelegramBtn.style.display='none'}
   finishTgShareBtn.href='https://t.me/share/url?url='+encodeURIComponent('https://rastapower.it')+'&text='+encodeURIComponent(lastShareText);
@@ -1389,7 +1322,7 @@ function updateTotalMeta(){
   const reps=computeTotalReps(count,cyc),tot=computeTotalDuration();
   if(state==='idle'){
     const px=cyc>1?cyc+' sessioni × '+count+' es. · ':'',est=prefs.kcalEnabled?estimateCaloriesFromSec(computePlannedPhaseSeconds()):null;
-    const kn=(est&&est.active>0)?'<br>Stima: <strong>~'+est.active+' kcal attive</strong> (~'+est.total+' tot.)'+(reps>0?' + reps':''):'';
+    const kn=(est&&est.active>0)?'<br>Stima: <strong>~'+est.active+' kcal attive</strong> (~'+est.total+' tot.)'+(reps>0?' + reps':'') : '';
     if(reps>0&&computeTotalWorkDuration(count,cyc)===0)totalMeta.innerHTML=px+'Totale: <strong>'+reps+' reps</strong>'+(tot>0?' · Pause: <strong>'+formatDurationHuman(tot)+'</strong>':'')+kn;
     else if(reps>0)totalMeta.innerHTML=px+'Durata fissa: <strong>'+formatDurationHuman(tot)+' + '+reps+' reps</strong>'+kn;
     else totalMeta.innerHTML=px+'Durata totale: <strong>'+formatDurationHuman(tot)+'</strong>'+kn;
@@ -1403,7 +1336,7 @@ function buildRoundTimeMini(label,totalSec,onChange){
   const g=document.createElement('div');g.className='round-time-mini-group';
   const mi=document.createElement('input');mi.type='number';mi.min='0';mi.max='99';mi.value=Math.floor(totalSec/60);mi.setAttribute('aria-label',label+' minuti');
   const sp=document.createElement('span');sp.className='sep';sp.textContent=':';
-  const si=document.createElement('input');si.type='number';si.min='0';si.max='59';si.value=totalSec%60;si.setAttribute('aria-label',label+' secondi');
+  const si=document.createElement('input');si.type='number';si.min='0';si.max='59';si.value=totalSec%60;mi.setAttribute('aria-label',label+' secondi');
   const cm=()=>onChange(clampMin(mi.value)*60+clampSec(si.value));mi.addEventListener('input',cm);si.addEventListener('input',cm);
   g.append(mi,sp,si);w.appendChild(g);return w;
 }
