@@ -191,12 +191,13 @@ body.gym-mode .time{font-size:clamp(76px,24vw,196px)}
 body.gym-mode .time.reps-mode{font-size:clamp(54px,16vw,130px)}
 body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 .modal-backdrop{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.84);backdrop-filter:blur(4px)}
-#pasteListModal{z-index:9999}#roundVideoModal{z-index:10000}
+#pasteListModal{z-index:9999}#roundVideoModal,#finishModal{z-index:10000}
 .modal-backdrop.open{display:flex}
 .modal-dialog{width:min(920px,96vw);background:#111;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;max-height:92vh}
 .modal-dialog.vertical-video{width:min(390px,92vw)}
 .modal-dialog.ig-video{width:min(420px,94vw)}
 .modal-dialog.picker-dialog{width:min(480px,96vw)}
+.modal-dialog.finish-dialog{width:min(460px,94vw);border-top:3px solid var(--accent)}
 .modal-dialog.catalog-dialog{width:min(640px,96vw)}
 .modal-dialog.builder-dialog{width:min(940px,96vw)}
 .modal-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border)}
@@ -206,6 +207,16 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 .modal-ext-btn{width:34px;height:34px;border-radius:6px;border:1px solid var(--border);background:#1b1b1b;color:var(--text-secondary);text-decoration:none;font-size:15px;font-weight:800;display:none;align-items:center;justify-content:center}
 .modal-ext-btn:hover{color:#fff;border-color:var(--accent)}
 .modal-close{width:34px;height:34px;padding:0;border-radius:6px;background:#1b1b1b;font-size:20px;line-height:1}
+.finish-body{padding:18px 16px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;overflow-y:auto}
+.finish-message{font-size:clamp(18px,4.2vw,23px);font-weight:900;color:var(--text);line-height:1.25;margin:0}
+.finish-card-preview{width:100%;max-width:260px;aspect-ratio:1/1;border-radius:10px;border:1px solid var(--border);display:block;background:#0d0d0d;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.finish-actions{display:flex;gap:8px;width:100%;flex-wrap:wrap}
+.finish-actions .preset-btn{padding:12px 14px;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.finish-btn-tg{background:#229ED9;border-color:#229ED9;color:#fff;font-weight:800}
+.finish-btn-tg:hover:not(:disabled){filter:brightness(1.1);background:#229ED9;border-color:#229ED9;color:#fff}
+.finish-actions-secondary{display:flex;gap:6px;width:100%;flex-wrap:wrap}
+.finish-actions-secondary .preset-btn{padding:9px 8px;font-size:11.5px;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none}
+.finish-hint{font-size:12px;font-weight:700;color:#1d9e75;min-height:16px;line-height:1.35}
 .round-video-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 .round-video-frame-wrap.vertical{aspect-ratio:9/16;max-height:76vh}
 .round-video-frame-wrap.instagram{aspect-ratio:9/14;max-height:76vh;background:#fff}
@@ -262,7 +273,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 .builder-error{font-size:12.5px;font-weight:700;color:#ff6b70;min-height:16px;flex:1}
 @media(max-width:960px){.site-header{position:static}.site-header-inner{justify-content:center;gap:10px}.brand-lockup{width:100%;justify-content:center}.brand-logo{width:min(360px,92vw);height:auto;margin:-6px 0}.header-nav{flex:1 1 100%;justify-content:stretch;flex-wrap:wrap}.header-nav select{flex:1 1 calc(100% - 50px);order:1}#settingsToggle{flex:0 0 42px;order:2;padding:9px 0}#settingsToggle .opt-text{display:none}#newBuilderBtn{order:3}#catalogBtn{order:4}#importPresetsBtn{order:5}#voiceQuickBtn{order:6}.nav-btn{flex:1 1 auto}.hero-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.builder-times-grid{grid-template-columns:repeat(2,1fr)}.builder-split{grid-template-columns:1fr}}
-@media(max-width:540px){.nav-btn{padding:8px 6px;font-size:11px}.buttons{flex-wrap:wrap}button#resetBtn{flex:1 1 100%}.round-names-list{grid-template-columns:1fr}.round-name-bottom{padding-left:0}.catalog-item{flex-wrap:wrap}.builder-footer,.builder-footer-actions{flex-direction:column;align-items:stretch}}
+@media(max-width:540px){.nav-btn{padding:8px 6px;font-size:11px}.buttons{flex-wrap:wrap}button#resetBtn{flex:1 1 100%}.round-names-list{grid-template-columns:1fr}.round-name-bottom{padding-left:0}.catalog-item{flex-wrap:wrap}.builder-footer,.builder-footer-actions{flex-direction:column;align-items:stretch}.finish-card-preview{max-width:210px}}
 </style>
 </head>
 <body>
@@ -510,6 +521,30 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
   </div>
 </div>
 
+<div id="finishModal" class="modal-backdrop" aria-hidden="true">
+  <div class="modal-dialog finish-dialog" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+    <div class="modal-header">
+      <div id="finishTitle" class="modal-title">🏆 Allenamento completato</div>
+      <button id="finishClose" class="modal-close" type="button" aria-label="Chiudi">×</button>
+    </div>
+    <div class="finish-body">
+      <p class="finish-message" id="finishMessage">Condividi il Tuo Successo nel Gruppo Telegram!</p>
+      <img id="finishCardPreview" class="finish-card-preview" alt="Anteprima risultato allenamento">
+      <div class="finish-actions">
+        <button id="finishShareCardBtn" class="preset-btn primary-action" type="button">📸 Condividi card</button>
+        <a id="finishTelegramBtn" class="preset-btn finish-btn-tg" href="https://t.me/+KOo3iqo9jaZiMTNk?syclid=dcq8pf7h700c73d9itc0" target="_blank" rel="noopener noreferrer">✈️ Apri Gruppo</a>
+      </div>
+      <div class="finish-actions-secondary">
+        <a id="finishTgShareBtn" class="preset-btn" href="#" target="_blank" rel="noopener noreferrer" title="Apre Telegram con il messaggio già pronto">💬 Testo Telegram</a>
+        <button id="finishCopyBtn" class="preset-btn" type="button">📋 Copia</button>
+        <button id="finishDownloadBtn" class="preset-btn" type="button">⬇️ Salva PNG</button>
+      </div>
+      <div class="finish-hint" id="finishHint" role="status" aria-live="polite"></div>
+      <button id="finishOkBtn" class="preset-btn" type="button" style="width:100%">Chiudi</button>
+    </div>
+  </div>
+</div>
+
 <div id="exercisePickerModal" class="modal-backdrop" aria-hidden="true">
   <div class="modal-dialog picker-dialog" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
     <div class="modal-header"><div id="pickerTitle" class="modal-title">Scegli esercizio</div><button id="pickerClose" class="modal-close" type="button" aria-label="Chiudi elenco">×</button></div>
@@ -529,7 +564,8 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
 </div>
 
 <script>
-const FINISH_VIDEO_SRC='https://www.youtube.com/watch?v=RceOpxxPg4o';
+const FINISH_MESSAGE='Condividi il Tuo Successo nel Gruppo Telegram!';
+const TELEGRAM_GROUP_URL='https://t.me/+KOo3iqo9jaZiMTNk?syclid=dcq8pf7h700c73d9itc0';
 const $=id=>document.getElementById(id);
 const warmupMin=$('warmupMin'),warmupSec=$('warmupSec'),workMin=$('workMin'),workSec=$('workSec'),
   workRepsInput=$('workRepsInput'),workTimeField=$('workTimeField'),workTimeLabel=$('workTimeLabel'),
@@ -564,8 +600,8 @@ const ROUND_KEYS=['roundNames','roundWorkSec','roundRestSec','roundModes','round
 let state='idle',phase='work',globalWorkMode='time',currentRound=1,totalRounds=8,currentCycle=1,totalCycles=1,
   timeLeft=40,phaseDuration=40,phaseEndTime=0,phaseStartTime=0,elapsedWorkSec=0,workoutElapsedMs=0,
   runSegmentStartMs=0,actualPhaseMs={warmup:0,work:0,rest:0,cooldown:0},intervalId=null,wakeLock=null,
-  pausedByVideo=false,activePickerRound=-1,pasteTarget='main',finishVideoTimeout=null,finishFallbackTimeout=null,
-  activeVideoObjectUrl='';
+  pausedByVideo=false,activePickerRound=-1,pasteTarget='main',activeVideoObjectUrl='',
+  lastShareText='',lastShareDataUrl='',lastShareFile=null,finishHintTimer=null;
 
 const phaseLabel={prep:'Preparati',warmup:'Riscaldamento',work:'Lavoro',rest:'Recupero',cycleRest:'Pausa sessione',cooldown:'Defaticamento'};
 const CATALOG_EXERCISES=['Rastapower - Six Twelve','Rastapower - Ugly Rope','Rastapower - Powerslave','Rastapower - Berserker','Rastapower - Uppercut','Rastapower - 45','Rastapower Stamford Bridge Cocktail','Rastapower Knight Cocktail','Rastapower Swing and Rastaelasta','Plank and Rastapower','Rastapower Cocktail Fly Away','Rastapower - Nunchaku','Rastapower - Hammer Throw','Rastapower Elastic Trunk','Rasta Wildbag Conditioning','Rastapower - Lion','Rastapower Alan','Rastapower - Cross','Rastapower Wildbag','Rastapower Wildbag (Handle)','Rastapower Shin Conditioning','Rastapower Samurai Surprise','Rastapower Sakara','Rastapower Clock','Rastapower Jungle','Rastapower Silver Back','Rastapower Wildbag with Elasta','Rastapower Samurai Inverted','Rastapower Samurai','Rastapower Cocktail n°1','Rastapower Victory','Rastapower Hells Bells','Rastapower - Double Bells','Rasta Elasta Strengthening','Rastapower Judo Throwing','Rastapower - Triswitch','Rastapower - Conan','Rastapower - Thor','Rastapower - Fisherman','Rastapower - Baby','Rastapower - Baseball Fury','Rastapower - Wildbag Rocket','Rastapower - Swing','Rastapower - Eagle','Rastapower Around - Plus','Rastapower - Around','Rastapower - Tormentor','Rastapower - Dead Man Walking','Rastapower One Two','Rastapower Halo','Rastapower Tornado','Rastapower Bridge','Rastapower Launch','Rastapower Lumberjack','Rasta Attack','Rastapower Combo Centurion','Rasta Power Smash','Rasta Bell','Rastapower Rastapower'];
@@ -704,11 +740,15 @@ const builderModal=$('builderModal'),builderClose=$('builderClose'),builderName=
   catalogClose=$('catalogClose'),roundVideoModal=$('roundVideoModal'),roundVideoDialog=$('roundVideoDialog'),
   roundVideoWrap=$('roundVideoWrap'),roundVideoFrame=$('roundVideoFrame'),roundVideoPlayer=$('roundVideoPlayer'),
   roundVideoPlayOverlay=$('roundVideoPlayOverlay'),roundVideoTitle=$('roundVideoTitle'),roundVideoClose=$('roundVideoClose'),
-  roundVideoResume=$('roundVideoResume'),roundVideoExternal=$('roundVideoExternal'),exercisePickerModal=$('exercisePickerModal'),
+  roundVideoResume=$('roundVideoResume'),roundVideoExternal=$('roundVideoExternal'),
+  finishModal=$('finishModal'),finishClose=$('finishClose'),finishOkBtn=$('finishOkBtn'),finishMessage=$('finishMessage'),
+  finishCardPreview=$('finishCardPreview'),finishShareCardBtn=$('finishShareCardBtn'),finishTelegramBtn=$('finishTelegramBtn'),
+  finishTgShareBtn=$('finishTgShareBtn'),finishCopyBtn=$('finishCopyBtn'),finishDownloadBtn=$('finishDownloadBtn'),
+  finishHint=$('finishHint'),exercisePickerModal=$('exercisePickerModal'),
   pickerSearch=$('pickerSearch'),pickerList=$('pickerList'),pickerClose=$('pickerClose'),pasteListModal=$('pasteListModal'),
   pasteTextarea=$('pasteTextarea'),pasteApplyBtn=$('pasteApplyBtn'),pasteClose=$('pasteClose');
 
-function syncBodyOverflow(){document.body.style.overflow=[roundVideoModal,builderModal,catalogModal,exercisePickerModal,pasteListModal].some(m=>m.classList.contains('open'))?'hidden':''}
+function syncBodyOverflow(){document.body.style.overflow=[roundVideoModal,finishModal,builderModal,catalogModal,exercisePickerModal,pasteListModal].some(m=>m.classList.contains('open'))?'hidden':''}
 async function openExerciseVideo(name,explicitRef){
   const ref=getValidVideoRef(explicitRef)||getExerciseVideoUrl(name);if(!ref)return;
   const isLocal=isLocalVideoRef(ref);
@@ -737,15 +777,6 @@ async function openExerciseVideo(name,explicitRef){
   }
   roundVideoModal.classList.add('open');roundVideoModal.setAttribute('aria-hidden','false');syncBodyOverflow();
 }
-function openFinishVideo(){
-  if(!FINISH_VIDEO_SRC)return;pausedByVideo=false;roundVideoResume.style.display='none';roundVideoExternal.style.display='none';
-  roundVideoTitle.textContent='RastaPower — Freedom of Power';roundVideoDialog.classList.remove('ig-video');roundVideoWrap.classList.remove('instagram');
-  roundVideoDialog.classList.add('vertical-video');roundVideoWrap.classList.add('vertical');roundVideoPlayOverlay.style.display='none';
-  const yt=youtubeEmbedUrl(FINISH_VIDEO_SRC);
-  if(yt){roundVideoPlayer.pause();roundVideoPlayer.removeAttribute('src');roundVideoPlayer.style.display='none';roundVideoFrame.style.display='block';roundVideoFrame.src=yt}
-  else{roundVideoFrame.src='';roundVideoFrame.style.display='none';roundVideoPlayer.style.display='block';roundVideoPlayer.src=FINISH_VIDEO_SRC;roundVideoPlayer.currentTime=0;const p=roundVideoPlayer.play();if(p&&typeof p.catch==='function')p.catch(()=>{roundVideoPlayOverlay.style.display='flex'})}
-  roundVideoModal.classList.add('open');roundVideoModal.setAttribute('aria-hidden','false');syncBodyOverflow();
-}
 roundVideoPlayOverlay.addEventListener('click',()=>{roundVideoPlayOverlay.style.display='none';roundVideoPlayer.muted=false;roundVideoPlayer.play().catch(()=>{})});
 roundVideoPlayer.addEventListener('play',()=>{roundVideoPlayOverlay.style.display='none'});
 function closeExerciseVideo(resume){
@@ -758,6 +789,234 @@ function closeExerciseVideo(resume){
 roundVideoClose.addEventListener('click',()=>closeExerciseVideo(false));
 roundVideoResume.addEventListener('click',()=>closeExerciseVideo(true));
 roundVideoModal.addEventListener('click',e=>{if(e.target===roundVideoModal)closeExerciseVideo(false)});
+
+/* ---------- Finish Modal & Share Card Generator ---------- */
+function hexToRgba(hex,a){
+  const h=(hex||'').replace('#','').trim(),f=h.length===3?h.split('').map(c=>c+c).join(''):h;
+  if(!/^[0-9a-f]{6}$/i.test(f))return'rgba(226,20,31,'+a+')';
+  return'rgba('+parseInt(f.slice(0,2),16)+','+parseInt(f.slice(2,4),16)+','+parseInt(f.slice(4,6),16)+','+a+')';
+}
+function drawRoundRect(c,x,y,w,h,r){
+  const rr=Math.min(r,w/2,h/2);
+  c.beginPath();c.moveTo(x+rr,y);c.lineTo(x+w-rr,y);c.quadraticCurveTo(x+w,y,x+w,y+rr);
+  c.lineTo(x+w,y+h-rr);c.quadraticCurveTo(x+w,y+h,x+w-rr,y+h);c.lineTo(x+rr,y+h);
+  c.quadraticCurveTo(x,y+h,x,y+h-rr);c.lineTo(x,y+rr);c.quadraticCurveTo(x,y,x+rr,y);c.closePath();
+}
+function wrapCanvasText(c,text,maxWidth,maxLines){
+  const words=(text||'').split(/\s+/).filter(Boolean),lines=[];let cur='';
+  for(let i=0;i<words.length;i++){
+    const test=cur?cur+' '+words[i]:words[i];
+    if(c.measureText(test).width>maxWidth&&cur){
+      lines.push(cur);cur=words[i];
+      if(lines.length>=maxLines-1){
+        const rest=words.slice(i).join(' ');let cut=rest;
+        while(c.measureText(cut).width>maxWidth&&cut.length>1)cut=cut.slice(0,-1);
+        lines.push(cut.length<rest.length?cut.trimEnd()+'…':cut);return lines;
+      }
+    }else cur=test;
+  }
+  if(cur)lines.push(cur);return lines;
+}
+function dataUrlToBlob(dataUrl){
+  const parts=dataUrl.split(','),mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/png';
+  const bin=atob(parts[1]),len=bin.length,u8=new Uint8Array(len);
+  for(let i=0;i<len;i++)u8[i]=bin.charCodeAt(i);
+  return new Blob([u8],{type:mime});
+}
+function getLoadedLogo(){
+  const img=document.querySelector('#brandLockup .brand-logo');
+  if(img&&img.complete&&img.naturalWidth>0&&img.style.display!=='none')return img;
+  return null;
+}
+function loadCardLogo(){
+  const ready=getLoadedLogo();if(ready)return Promise.resolve(ready);
+  return new Promise(res=>{
+    const img=new Image();let done=false;
+    const fin=v=>{if(!done){done=true;res(v)}};
+    const t=setTimeout(()=>fin(null),1200);
+    img.onload=()=>{clearTimeout(t);fin(img.naturalWidth>0?img:null)};
+    img.onerror=()=>{clearTimeout(t);fin(null)};
+    img.src='logo.png';
+  });
+}
+async function copyTextToClipboard(text){
+  if(navigator.clipboard&&window.isSecureContext){
+    try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  }
+  try{
+    const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.opacity='0';ta.style.left='-9999px';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+    const ok=document.execCommand('copy');document.body.removeChild(ta);return ok;
+  }catch(e){return false}
+}
+function setFinishHint(msg){
+  finishHint.textContent=msg||'';clearTimeout(finishHintTimer);
+  if(msg)finishHintTimer=setTimeout(()=>{finishHint.textContent=''},5500);
+}
+function buildFinishShareText(name,summaryParts,durationSec,kcalEst){
+  const lines=['🏆 Allenamento completato su RastaPowerFlow!','💪 '+name,'⏱️ Durata: '+formatDurationHuman(durationSec)];
+  if(summaryParts&&summaryParts.length)lines.push('📊 '+summaryParts.join(' · '));
+  if(kcalEst&&kcalEst.active>0)lines.push('🔥 Stima: ~'+kcalEst.active+' kcal attive (~'+kcalEst.total+' tot.)');
+  lines.push('','Freedom of Power · rastapower.it');
+  return lines.join('\n');
+}
+function renderFinishCardCanvas(info,logoImg){
+  const S=1080,cv=document.createElement('canvas');cv.width=S;cv.height=S;
+  const c=cv.getContext('2d'),accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#e2141f';
+  const fontStack='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+
+  // Background gradient
+  const bg=c.createLinearGradient(0,0,0,S);bg.addColorStop(0,'#141414');bg.addColorStop(0.55,'#0b0b0b');bg.addColorStop(1,'#121212');
+  c.fillStyle=bg;c.fillRect(0,0,S,S);
+
+  // Subtle chakra glow
+  const glow=c.createRadialGradient(S/2,230,30,S/2,230,520);
+  glow.addColorStop(0,hexToRgba(accent,.24));glow.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=glow;c.fillRect(0,0,S,S);
+
+  // Outer card frame + top/bottom bars
+  drawRoundRect(c,28,28,S-56,S-56,34);c.strokeStyle='#262626';c.lineWidth=3;c.stroke();
+  c.fillStyle=accent;c.fillRect(0,0,S,18);c.fillRect(0,S-18,S,18);
+
+  // Brand logo (fallback al testo se logo.png non disponibile)
+  c.textBaseline='middle';
+  if(logoImg&&logoImg.naturalWidth>0&&logoImg.naturalHeight>0){
+    const maxW=620,maxH=140,scale=Math.min(maxW/logoImg.naturalWidth,maxH/logoImg.naturalHeight);
+    const dw=logoImg.naturalWidth*scale,dh=logoImg.naturalHeight*scale;
+    c.drawImage(logoImg,(S-dw)/2,124-dh/2,dw,dh);
+  }else{
+    c.font='900 54px '+fontStack;
+    const w1=c.measureText('RASTAPOWER').width,w2=c.measureText('FLOW').width,sx=(S-(w1+w2))/2;
+    c.textAlign='left';c.fillStyle='#ffffff';c.fillText('RASTAPOWER',sx,120);
+    c.fillStyle=accent;c.fillText('FLOW',sx+w1,120);
+    c.textAlign='center';c.font='700 22px '+fontStack;c.fillStyle='#9a9a9a';c.fillText('FREEDOM OF POWER',S/2,168);
+  }
+
+  // Completion badge
+  c.textAlign='center';
+  const badgeText='🏆  ALLENAMENTO COMPLETATO';
+  c.font='800 24px '+fontStack;const bw=c.measureText(badgeText).width+68;
+  drawRoundRect(c,(S-bw)/2,222,bw,58,12);
+  c.fillStyle=hexToRgba(accent,.15);c.fill();c.strokeStyle=hexToRgba(accent,.75);c.lineWidth=2.5;c.stroke();
+  c.fillStyle='#ffffff';c.fillText(badgeText,S/2,252);
+
+  // Workout name (auto-size + wrap up to 2 lines)
+  const wName=(info.name||'Allenamento personalizzato').toUpperCase();
+  let nf=52;c.font='900 '+nf+'px '+fontStack;
+  if(c.measureText(wName).width>880){nf=44;c.font='900 '+nf+'px '+fontStack}
+  const nLines=wrapCanvasText(c,wName,880,2);
+  c.fillStyle='#ffffff';
+  const nameStartY=nLines.length>1?348:374;
+  nLines.forEach((ln,i)=>c.fillText(ln,S/2,nameStartY+i*(nf+10)));
+
+  // Date
+  const now=new Date(),ds=now.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})+' · '+now.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  c.font='700 26px '+fontStack;c.fillStyle='#8f8f8f';c.fillText(ds.toUpperCase(),S/2,nLines.length>1?456:438);
+
+  // Hero Duration card
+  drawRoundRect(c,80,498,920,186,22);
+  c.fillStyle='#161616';c.fill();c.strokeStyle='#2d2d2d';c.lineWidth=2.5;c.stroke();
+  c.font='800 22px '+fontStack;c.fillStyle='#9a9a9a';c.fillText('DURATA TOTALE',S/2,544);
+  const durStr=formatDurationHuman(info.durationSec);
+  let df=84;c.font='900 '+df+'px '+fontStack;
+  while(c.measureText(durStr).width>840&&df>48){df-=4;c.font='900 '+df+'px '+fontStack}
+  c.fillStyle=accent;c.fillText(durStr,S/2,618);
+
+  // Stat boxes row
+  const stats=[{label:info.cycles>1?'SESSIONI':'ROUND',value:info.cycles>1?(info.cycles+' × '+info.rounds):String(info.rounds)}];
+  if(info.totalReps>0)stats.push({label:'RIPETIZIONI',value:String(info.totalReps)});
+  if(info.workSec>0)stats.push({label:'LAVORO',value:fmt(info.workSec)});
+  if(info.kcalEst&&info.kcalEst.active>0)stats.push({label:'KCAL ATTIVE',value:'~'+info.kcalEst.active});
+  const gap=22,boxW=(920-gap*(stats.length-1))/stats.length,boxY=716,boxH=150;
+  stats.forEach((st,idx)=>{
+    const bx=80+idx*(boxW+gap);
+    drawRoundRect(c,bx,boxY,boxW,boxH,20);
+    c.fillStyle='#141414';c.fill();c.strokeStyle='#292929';c.lineWidth=2;c.stroke();
+    c.font='800 19px '+fontStack;c.fillStyle='#9a9a9a';c.fillText(st.label,bx+boxW/2,boxY+48);
+    let vf=stats.length>=4?44:50;c.font='900 '+vf+'px '+fontStack;
+    while(c.measureText(st.value).width>boxW-28&&vf>28){vf-=3;c.font='900 '+vf+'px '+fontStack}
+    c.fillStyle='#ffffff';c.fillText(st.value,bx+boxW/2,boxY+104);
+  });
+
+  // Footer note
+  c.font='700 24px '+fontStack;c.fillStyle='#b8b8b8';c.fillText('Condividi il tuo successo nel Gruppo Telegram!',S/2,924);
+  c.font='800 28px '+fontStack;c.fillStyle=accent;c.fillText('RASTAPOWER.IT',S/2,978);
+
+  return cv;
+}
+function applyRenderedFinishCard(info,logoImg){
+  let cv,url;
+  try{cv=renderFinishCardCanvas(info,logoImg);url=cv.toDataURL('image/png')}
+  catch(e){cv=renderFinishCardCanvas(info,null);url=cv.toDataURL('image/png')}
+  lastShareDataUrl=url;
+  finishCardPreview.src=url;
+  lastShareFile=null;
+  try{
+    const blob=dataUrlToBlob(url);
+    lastShareFile=new File([blob],'rastapowerflow-allenamento.png',{type:'image/png'});
+  }catch(e){}
+}
+function downloadFinishCard(){
+  if(!lastShareDataUrl)return false;
+  try{
+    const blob=dataUrlToBlob(lastShareDataUrl),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='rastapowerflow-'+toSafeFilename(getActiveWorkoutName()).toLowerCase().replace(/\s+/g,'-')+'.png';
+    a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return true;
+  }catch(e){return false}
+}
+function openFinishModal(info){
+  pausedByVideo=false;
+  finishMessage.textContent=FINISH_MESSAGE;
+  lastShareText=buildFinishShareText(info.name,info.summaryParts,info.durationSec,info.kcalEst);
+  const readyLogo=getLoadedLogo();
+  applyRenderedFinishCard(info,readyLogo);
+  if(!readyLogo){
+    loadCardLogo().then(img=>{
+      if(img&&finishModal.classList.contains('open'))applyRenderedFinishCard(info,img);
+    });
+  }
+  if(TELEGRAM_GROUP_URL){finishTelegramBtn.href=TELEGRAM_GROUP_URL;finishTelegramBtn.style.display='inline-flex'}
+  else{finishTelegramBtn.href='#';finishTelegramBtn.style.display='none'}
+  finishTgShareBtn.href='https://t.me/share/url?url='+encodeURIComponent('https://rastapower.it')+'&text='+encodeURIComponent(lastShareText);
+  setFinishHint('');
+  finishModal.classList.add('open');finishModal.setAttribute('aria-hidden','false');syncBodyOverflow();
+}
+function closeFinishModal(){
+  finishModal.classList.remove('open');finishModal.setAttribute('aria-hidden','true');syncBodyOverflow();
+}
+finishClose.addEventListener('click',closeFinishModal);
+finishOkBtn.addEventListener('click',closeFinishModal);
+finishModal.addEventListener('click',e=>{if(e.target===finishModal)closeFinishModal()});
+finishShareCardBtn.addEventListener('click',async()=>{
+  const file=lastShareFile;
+  if(file&&navigator.share){
+    try{
+      const canFiles=typeof navigator.canShare==='function'&&navigator.canShare({files:[file]});
+      if(canFiles){
+        await navigator.share({files:[file],title:'RastaPowerFlow',text:lastShareText});
+        setFinishHint('✓ Card condivisa!');return;
+      }
+    }catch(e){if(e&&e.name==='AbortError')return}
+  }
+  const dl=downloadFinishCard(),cp=await copyTextToClipboard(lastShareText);
+  if(dl&&cp)setFinishHint('Immagine scaricata e testo copiato! Incollali nel gruppo Telegram.');
+  else if(dl)setFinishHint('Immagine scaricata! Inviala nel gruppo Telegram.');
+  else setFinishHint('Tieni premuto sulla card per salvarla o fai uno screenshot.');
+});
+finishTelegramBtn.addEventListener('click',()=>{
+  copyTextToClipboard(lastShareText).then(ok=>{
+    setFinishHint(ok?'✓ Testo copiato! Su Telegram premi Incolla e Invia.':'Apri il gruppo e condividi il tuo risultato!');
+  });
+});
+finishCopyBtn.addEventListener('click',async()=>{
+  const ok=await copyTextToClipboard(lastShareText);
+  setFinishHint(ok?'✓ Testo copiato negli appunti!':'Impossibile copiare automaticamente.');
+});
+finishDownloadBtn.addEventListener('click',()=>{
+  if(downloadFinishCard())setFinishHint('✓ Immagine PNG salvata!');
+  else setFinishHint('Tieni premuto sulla card per salvarla.');
+});
 
 function detectModeFromModes(modes,count){if(!count||count<=0)return 'time';let t=false,r=false;for(let i=0;i<count;i++){if(modes[i]==='reps')r=true;else t=true;if(t&&r)return 'mixed'}return r?'reps':'time'}
 function parseExerciseLine(raw){
@@ -1305,23 +1564,23 @@ function syncTimer(){
   if(rem<=0){flushCurrentPhaseMs();if(!advancePhase())return;phaseEndTime=Date.now()+phaseDuration*1000;phaseStartTime=Date.now();render();return}
   const nl=Math.ceil(rem/1000);if(nl!==timeLeft){timeLeft=nl;if(timeLeft<=3&&timeLeft>=1){playTickWarn();speak(COUNTDOWN_WORDS[timeLeft],1.15)}render()}
 }
-function clearFinishVideoTimers(){clearTimeout(finishVideoTimeout);clearTimeout(finishFallbackTimeout);finishVideoTimeout=null;finishFallbackTimeout=null}
 function finish(){
-  flushCurrentPhaseMs();clearInterval(intervalId);intervalId=null;clearFinishVideoTimers();releaseWakeLock();
+  flushCurrentPhaseMs();clearInterval(intervalId);intervalId=null;releaseWakeLock();
   const actualElapsedSec=Math.max(1,Math.round((workoutElapsedMs+(Date.now()-runSegmentStartMs))/1000));
   const kcalEst=prefs.kcalEnabled?estimateCaloriesFromSec({warmup:actualPhaseMs.warmup/1000,work:actualPhaseMs.work/1000,rest:actualPhaseMs.rest/1000,cooldown:actualPhaseMs.cooldown/1000}):null;
   state='idle';phase='work';timeLeft=0;phaseDuration=1;timeDisplay.classList.remove('reps-mode');phaseBadge.textContent='Completato';phaseBadge.classList.add('visible');timeDisplay.textContent='00:00';timeDisplay.style.color='#ffffff';
-  const totalReps=computeTotalReps(totalRounds,totalCycles),ws=fmt(computeTotalWorkDuration(totalRounds,totalCycles)),sp=[totalCycles>1?totalCycles+' sessioni ('+(totalRounds*totalCycles)+' es.)':totalRounds+' round'];
-  if(totalReps>0)sp.push(totalReps+' reps');if(computeTotalWorkDuration(totalRounds,totalCycles)>0)sp.push('Lavoro: '+ws);
+  const totalReps=computeTotalReps(totalRounds,totalCycles),totalWorkSec=computeTotalWorkDuration(totalRounds,totalCycles),ws=fmt(totalWorkSec),sp=[totalCycles>1?totalCycles+' sessioni ('+(totalRounds*totalCycles)+' es.)':totalRounds+' round'];
+  if(totalReps>0)sp.push(totalReps+' reps');if(totalWorkSec>0)sp.push('Lavoro: '+ws);
   roundDisplay.textContent='Allenamento completato · '+sp.join(' · ');nextUpDisplay.style.display='none';const rec=totalReps>0?actualElapsedSec:computeTotalDuration();
   totalMeta.innerHTML='Durata totale: <strong>'+formatDurationHuman(rec)+'</strong>'+((kcalEst&&kcalEst.active>0)?'<br>Stima: <strong>~'+kcalEst.active+' kcal attive</strong> (~'+kcalEst.total+' tot.)':'');
   progressBar.style.width='0%';ringProgress.style.strokeDashoffset=RING_CIRC;startBtn.textContent='Ripeti';prevBtn.disabled=true;nextBtn.disabled=true;
   playSound('gong');recordCompletedWorkout(rec,kcalEst);allInputs.forEach(el=>el.disabled=false);allGroups.forEach(g=>g.classList.remove('disabled'));
   if(catalogModal.classList.contains('open'))renderCatalogList(catalogSearch.value);
-  if(FINISH_VIDEO_SRC){let sc=false;const sv=d=>{if(sc)return;sc=true;clearTimeout(finishFallbackTimeout);finishVideoTimeout=setTimeout(()=>{if(state==='idle')openFinishVideo()},d)};finishFallbackTimeout=setTimeout(()=>sv(0),3800);speak('Allenamento completato!',null,s=>sv(s?1500:2200))}else speak('Allenamento completato!');
+  openFinishModal({name:getActiveWorkoutName(),summaryParts:sp,durationSec:rec,kcalEst,rounds:totalRounds,cycles:totalCycles,totalReps,workSec:totalWorkSec});
+  speak('Allenamento completato! '+FINISH_MESSAGE);
 }
 function start(){
-  ctx();clearFinishVideoTimers();
+  ctx();closeFinishModal();
   if(state==='idle'){
     totalRounds=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1));totalCycles=Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1));
     if(computeTotalDuration()<=0&&computeTotalReps(totalRounds,totalCycles)<=0){showStatus('Imposta prima i tempi o le ripetizioni prima di avviare.');workSec.focus();return}
@@ -1340,7 +1599,7 @@ function pause(){
   state='paused';clearInterval(intervalId);intervalId=null;releaseWakeLock();stopSpeech();render();
 }
 function reset(){
-  clearInterval(intervalId);intervalId=null;clearFinishVideoTimers();releaseWakeLock();stopSpeech();pausedByVideo=false;
+  clearInterval(intervalId);intervalId=null;closeFinishModal();releaseWakeLock();stopSpeech();pausedByVideo=false;
   state='idle';currentRound=1;currentCycle=1;elapsedWorkSec=0;workoutElapsedMs=0;actualPhaseMs={warmup:0,work:0,rest:0,cooldown:0};
   totalRounds=Math.max(1,Math.min(100,parseInt(roundsInput.value)||1));totalCycles=Math.max(1,Math.min(20,parseInt(cyclesInput.value)||1));
   const wu=getDuration(warmupMin,warmupSec);if(wu>0){phase='warmup';phaseDuration=wu}else{phase='work';phaseDuration=roundWorkDuration(0)}
@@ -1365,11 +1624,11 @@ startBtn.addEventListener('click',()=>{if(state==='running'){if(isCurrentRoundRe
 resetBtn.addEventListener('click',reset);prevBtn.addEventListener('click',prevStep);nextBtn.addEventListener('click',nextStep);
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
-    if(roundVideoModal.classList.contains('open')){closeExerciseVideo(false);return}if(pasteListModal.classList.contains('open')){closePasteModal();return}
+    if(finishModal.classList.contains('open')){closeFinishModal();return}if(roundVideoModal.classList.contains('open')){closeExerciseVideo(false);return}if(pasteListModal.classList.contains('open')){closePasteModal();return}
     if(builderModal.classList.contains('open')){closeBuilderModal();return}if(catalogModal.classList.contains('open')){closeCatalogModal();return}
     if(exercisePickerModal.classList.contains('open')){closeExercisePicker();return}if(document.body.classList.contains('gym-mode')){toggleGymMode();return}
   }
-  if([roundVideoModal,builderModal,catalogModal,exercisePickerModal,pasteListModal].some(m=>m.classList.contains('open')))return;
+  if([roundVideoModal,finishModal,builderModal,catalogModal,exercisePickerModal,pasteListModal].some(m=>m.classList.contains('open')))return;
   if(e.target.matches('input,select,textarea'))return;
   if(e.code==='Space'){e.preventDefault();if(state==='running'){if(isCurrentRoundReps())nextStep();else pause()}else start()}
   else if(e.key==='ArrowRight')nextStep();else if(e.key==='ArrowLeft')prevStep();
