@@ -366,7 +366,7 @@ body.gym-mode .round-info{font-size:clamp(20px,4vw,34px)}
         <div class="total-meta" id="totalMeta">Durata totale: <strong id="totalDurationValue">3 min 40 sec</strong></div>
         <div class="progress-track" id="barLayout"><div class="progress-bar" id="progressBar"></div></div>
         <div class="ring-wrap" id="ringLayout" style="display:none"><svg viewBox="0 0 220 220"><circle class="ring-track" cx="110" cy="110" r="100"></circle><circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="100" stroke-dasharray="628.3" stroke-dashoffset="0"></circle></svg></div>
-      </div>
+</div>
       <div class="buttons">
         <button class="step-btn" id="prevBtn" title="Fase precedente (←)" aria-label="Fase precedente" disabled>⏮</button>
         <button class="primary" id="startBtn">Avvia</button>
@@ -883,7 +883,7 @@ function renderFinishCardCanvas(info,assets){
   const accentLight=adjustHex(accent,58),fontStack='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
   const logoImg=assets&&assets.logoImg,bgImg=assets&&assets.bgImg;
 
-  // Base background + card.png cover fill
+  // Base background + card.png cover fill + subtle scrim for text contrast
   const fallbackBg=c.createLinearGradient(0,0,0,H);
   fallbackBg.addColorStop(0,'#171717');fallbackBg.addColorStop(0.5,'#070707');fallbackBg.addColorStop(1,'#141414');
   c.fillStyle=fallbackBg;c.fillRect(0,0,W,H);
@@ -892,18 +892,16 @@ function renderFinishCardCanvas(info,assets){
     const scale=Math.max(W/bgImg.naturalWidth,H/bgImg.naturalHeight);
     const dw=bgImg.naturalWidth*scale,dh=bgImg.naturalHeight*scale;
     c.drawImage(bgImg,(W-dw)/2,(H-dh)/2,dw,dh);
-    // Scrim leggero su top/bottom per preservare la fascia nera centrale
-    const scrim=c.createLinearGradient(0,0,0,H);
-    scrim.addColorStop(0,'rgba(5,5,5,0.52)');
-    scrim.addColorStop(0.28,'rgba(5,5,5,0.22)');
-    scrim.addColorStop(0.78,'rgba(5,5,5,0.28)');
-    scrim.addColorStop(1,'rgba(5,5,5,0.72)');
-    c.fillStyle=scrim;c.fillRect(0,0,W,H);
   }else{
     const gTop=c.createRadialGradient(W/2,160,20,W/2,160,540);
     gTop.addColorStop(0,hexToRgba(accent,.32));gTop.addColorStop(1,'rgba(0,0,0,0)');
     c.fillStyle=gTop;c.fillRect(0,0,W,H);
   }
+
+  const scrim=c.createLinearGradient(0,0,0,H);
+  scrim.addColorStop(0,'rgba(0,0,0,.36)');scrim.addColorStop(0.32,'rgba(0,0,0,.22)');
+  scrim.addColorStop(0.68,'rgba(0,0,0,.28)');scrim.addColorStop(1,'rgba(0,0,0,.58)');
+  c.fillStyle=scrim;c.fillRect(0,0,W,H);
 
   // Subtle top accent bar
   const barG=c.createLinearGradient(0,0,W,0);
@@ -912,7 +910,6 @@ function renderFinishCardCanvas(info,assets){
 
   // Official logo at top
   c.textBaseline='middle';c.textAlign='center';
-  let logoBottom=188;
   if(logoImg&&logoImg.naturalWidth>0&&logoImg.naturalHeight>0){
     const maxW=totalW-40,maxH=150,scale=Math.min(maxW/logoImg.naturalWidth,maxH/logoImg.naturalHeight);
     const dw=logoImg.naturalWidth*scale,dh=logoImg.naturalHeight*scale;
@@ -920,7 +917,6 @@ function renderFinishCardCanvas(info,assets){
     c.save();c.shadowColor='rgba(0,0,0,.78)';c.shadowBlur=24;
     c.drawImage(logoImg,(W-dw)/2,logoY,dw,dh);
     c.restore();
-    logoBottom=logoY+dh;
   }else{
     c.font='900 76px '+fontStack;
     const w1=c.measureText('RASTAPOWER').width,w2=c.measureText('FLOW').width,sx=(W-(w1+w2))/2;
@@ -929,40 +925,30 @@ function renderFinishCardCanvas(info,assets){
     c.fillStyle=accent;c.fillText('FLOW',sx+w1,112);
     c.restore();
     c.textAlign='center';c.font='700 22px '+fontStack;c.fillStyle='#d0d0d0';c.fillText('FREEDOM OF POWER',W/2,164);
-    logoBottom=184;
   }
 
-  // Fascia nera centrale dedicata ai dati di allenamento (evita testata e footer)
-  const zoneX=52,zoneY=445,zoneW=W-zoneX*2,zoneH=725;
-  const zoneGrad=c.createLinearGradient(0,zoneY-24,0,zoneY+zoneH+24);
-  zoneGrad.addColorStop(0,'rgba(7,7,7,0.0)');
-  zoneGrad.addColorStop(0.08,'rgba(7,7,7,0.94)');
-  zoneGrad.addColorStop(0.92,'rgba(7,7,7,0.94)');
-  zoneGrad.addColorStop(1,'rgba(7,7,7,0.0)');
-  c.save();
-  drawRoundRect(c,zoneX,zoneY,zoneW,zoneH,28);
-  c.fillStyle=zoneGrad;c.fill();
-  c.strokeStyle=hexToRgba(accent,.35);c.lineWidth=2;c.stroke();
-  c.restore();
+  // Nessun box dietro testo e metriche: poggiano direttamente su card.png
+  const topAnchorY=425;
+  const bottomAnchorY=H-110;
 
-  // Titolo allenamento + data/ora dentro la fascia centrale
+  // Workout title + date/time
   const wName=(info.name||'Allenamento personalizzato').toUpperCase();
   let nf=52;c.font='900 '+nf+'px '+fontStack;
   while(c.measureText(wName).width>totalW-48&&nf>34){nf-=3;c.font='900 '+nf+'px '+fontStack}
   const nLines=wrapCanvasText(c,wName,totalW-48,2);
-  const nameStartY=zoneY+64;
-  c.save();c.shadowColor='rgba(0,0,0,.88)';c.shadowBlur=18;c.fillStyle='#ffffff';
+  const nameStartY=topAnchorY+24;
+  c.save();c.shadowColor='rgba(0,0,0,.92)';c.shadowBlur=22;c.fillStyle='#ffffff';
   nLines.forEach((ln,i)=>c.fillText(ln,W/2,nameStartY+i*(nf+8)));
   c.restore();
 
   const now=new Date();
   const ds=now.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})+'  •  '+now.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
   const dateY=nameStartY+(nLines.length-1)*(nf+8)+nf*0.55+22;
-  c.save();c.shadowColor='rgba(0,0,0,.85)';c.shadowBlur=12;
-  c.font='800 25px '+fontStack;c.fillStyle='#d4d4d8';c.fillText(ds.toUpperCase(),W/2,dateY);
+  c.save();c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=14;
+  c.font='800 25px '+fontStack;c.fillStyle='#e4e4e7';c.fillText(ds.toUpperCase(),W/2,dateY);
   c.restore();
 
-  // Metriche: Durata, Round, Sessioni, Ripetizioni, Tempo lavoro, Stima calorica
+  // Stats grid: Durata, Round, Sessioni, Ripetizioni, Tempo lavoro, Stima calorica
   const roundsCount=Math.max(1,parseInt(info.rounds)||1);
   const cyclesCount=Math.max(1,parseInt(info.cycles)||1);
   const stats=[
@@ -976,9 +962,9 @@ function renderFinishCardCanvas(info,assets){
 
   const innerPadX=88,innerW=W-innerPadX*2,cols=2,rows=Math.ceil(stats.length/cols),gapX=22,gapY=20;
   const tileW=(innerW-gapX)/cols;
-  const availH=(zoneY+zoneH-38)-(dateY+40);
+  const gridTop=dateY+42;
+  const availH=bottomAnchorY-gridTop;
   const tileH=Math.max(122,Math.min(162,Math.floor((availH-(rows-1)*gapY)/rows)));
-  const gridTop=dateY+40;
 
   stats.forEach((st,idx)=>{
     const col=idx%cols,row=Math.floor(idx/cols);
@@ -987,25 +973,25 @@ function renderFinishCardCanvas(info,assets){
     const bw=isLastOdd?innerW:tileW;
     const by=gridTop+row*(tileH+gapY);
 
-    c.save();
-    drawRoundRect(c,bx,by,bw,tileH,18);
-    c.fillStyle='rgba(16,16,18,0.94)';c.fill();
-    c.strokeStyle=hexToRgba(accent,.62);c.lineWidth=2.5;c.stroke();
-    c.restore();
+    const tileG=c.createLinearGradient(0,by,0,by+tileH);
+    tileG.addColorStop(0,'rgba(12,12,14,.56)');tileG.addColorStop(1,'rgba(24,24,28,.46)');
+    c.save();drawRoundRect(c,bx,by,bw,tileH,18);c.fillStyle=tileG;c.fill();
+    c.strokeStyle=hexToRgba(accent,.68);c.lineWidth=2.5;c.stroke();c.restore();
 
-    c.font='800 20px '+fontStack;c.fillStyle='#a1a1aa';
+    c.font='800 20px '+fontStack;c.fillStyle='#e4e4e7';
     c.fillText(st.icon+'  '+st.label,bx+bw/2,by+42);
 
     let vf=tileH<=134?42:48;c.font='900 '+vf+'px '+fontStack;
     while(c.measureText(st.value).width>bw-34&&vf>28){vf-=3;c.font='900 '+vf+'px '+fontStack}
-    c.save();c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=10;c.fillStyle='#ffffff';
+    c.fillStyle='#ffffff';
     c.fillText(st.value,bx+bw/2,by+tileH*0.69);
-    c.restore();
   });
 
   // Bottom brand signature
-  c.font='800 22px '+fontStack;c.fillStyle='#e5e5e5';
+  c.save();c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=12;
+  c.font='800 22px '+fontStack;c.fillStyle='#f4f4f5';
   c.fillText('RASTAPOWER.IT  •  FREEDOM OF POWER',W/2,H-46);
+  c.restore();
 
   return cv;
 }
@@ -1350,7 +1336,7 @@ function buildRoundTimeMini(label,totalSec,onChange){
   const g=document.createElement('div');g.className='round-time-mini-group';
   const mi=document.createElement('input');mi.type='number';mi.min='0';mi.max='99';mi.value=Math.floor(totalSec/60);mi.setAttribute('aria-label',label+' minuti');
   const sp=document.createElement('span');sp.className='sep';sp.textContent=':';
-  const si=document.createElement('input');si.type='number';si.min='0';si.max='59';si.value=totalSec%60;mi.setAttribute('aria-label',label+' secondi');
+  const si=document.createElement('input');si.type='number';si.min='0';si.max='59';si.value=totalSec%60;si.setAttribute('aria-label',label+' secondi');
   const cm=()=>onChange(clampMin(mi.value)*60+clampSec(si.value));mi.addEventListener('input',cm);si.addEventListener('input',cm);
   g.append(mi,sp,si);w.appendChild(g);return w;
 }
@@ -1425,7 +1411,7 @@ function renderRoundNameInputs(){
     times.appendChild(buildRoundTimeMini('Recupero',prefs.roundRestSec[i],s=>{prefs.roundRestSec[i]=s;savePrefs();autoSaveActivePreset();if(state==='idle')reset();else updateTotalMeta()}));
     const act=document.createElement('div');act.className='round-row-actions';
     const up=document.createElement('button');up.type='button';up.className='mini-icon-btn';up.textContent='↑';up.title='Sposta su';up.disabled=i===0;up.addEventListener('click',()=>swapRounds(i,i-1));
-    const dn=document.createElement('button');dn.type='button';dn.className='mini-icon-btn';dn.textContent='↓';dn.title='Sposta giù';dn.disabled=i===count-1;up.addEventListener('click',()=>swapRounds(i,i+1));
+    const dn=document.createElement('button');dn.type='button';dn.className='mini-icon-btn';dn.textContent='↓';dn.title='Sposta giù';dn.disabled=i===count-1;dn.addEventListener('click',()=>swapRounds(i,i+1));
     const dpB=document.createElement('button');dpB.type='button';dpB.className='mini-icon-btn';dpB.textContent='⧉';dpB.title='Duplica esercizio';dpB.disabled=count>=100;dpB.addEventListener('click',()=>duplicateRound(i));
     const dl=document.createElement('button');dl.type='button';dl.className='mini-icon-btn del';dl.textContent='✕';dl.title='Elimina esercizio';dl.disabled=count<=1;dl.addEventListener('click',()=>deleteRound(i));
     act.append(up,dn,dpB,dl);bot.append(mb,times,act);row.appendChild(bot);roundNamesList.appendChild(row);
