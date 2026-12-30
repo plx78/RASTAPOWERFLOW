@@ -892,12 +892,12 @@ function renderFinishCardCanvas(info,assets){
     const scale=Math.max(W/bgImg.naturalWidth,H/bgImg.naturalHeight);
     const dw=bgImg.naturalWidth*scale,dh=bgImg.naturalHeight*scale;
     c.drawImage(bgImg,(W-dw)/2,(H-dh)/2,dw,dh);
-    // Readability scrim so customized text and stats stay crisp over card.png
+    // Scrim leggero su top/bottom per preservare la fascia nera centrale
     const scrim=c.createLinearGradient(0,0,0,H);
-    scrim.addColorStop(0,'rgba(5,5,5,0.58)');
-    scrim.addColorStop(0.28,'rgba(5,5,5,0.44)');
-    scrim.addColorStop(0.76,'rgba(5,5,5,0.52)');
-    scrim.addColorStop(1,'rgba(5,5,5,0.74)');
+    scrim.addColorStop(0,'rgba(5,5,5,0.52)');
+    scrim.addColorStop(0.28,'rgba(5,5,5,0.22)');
+    scrim.addColorStop(0.78,'rgba(5,5,5,0.28)');
+    scrim.addColorStop(1,'rgba(5,5,5,0.72)');
     c.fillStyle=scrim;c.fillRect(0,0,W,H);
   }else{
     const gTop=c.createRadialGradient(W/2,160,20,W/2,160,540);
@@ -912,44 +912,57 @@ function renderFinishCardCanvas(info,assets){
 
   // Official logo at top
   c.textBaseline='middle';c.textAlign='center';
-  let logoBottom=228;
+  let logoBottom=188;
   if(logoImg&&logoImg.naturalWidth>0&&logoImg.naturalHeight>0){
-    const maxW=totalW-40,maxH=195,scale=Math.min(maxW/logoImg.naturalWidth,maxH/logoImg.naturalHeight);
+    const maxW=totalW-40,maxH=150,scale=Math.min(maxW/logoImg.naturalWidth,maxH/logoImg.naturalHeight);
     const dw=logoImg.naturalWidth*scale,dh=logoImg.naturalHeight*scale;
-    const logoY=56;
+    const logoY=42;
     c.save();c.shadowColor='rgba(0,0,0,.78)';c.shadowBlur=24;
     c.drawImage(logoImg,(W-dw)/2,logoY,dw,dh);
     c.restore();
     logoBottom=logoY+dh;
   }else{
-    c.font='900 84px '+fontStack;
+    c.font='900 76px '+fontStack;
     const w1=c.measureText('RASTAPOWER').width,w2=c.measureText('FLOW').width,sx=(W-(w1+w2))/2;
     c.save();c.shadowColor='rgba(0,0,0,.75)';c.shadowBlur=20;c.textAlign='left';
-    c.fillStyle='#ffffff';c.fillText('RASTAPOWER',sx,132);
-    c.fillStyle=accent;c.fillText('FLOW',sx+w1,132);
+    c.fillStyle='#ffffff';c.fillText('RASTAPOWER',sx,112);
+    c.fillStyle=accent;c.fillText('FLOW',sx+w1,112);
     c.restore();
-    c.textAlign='center';c.font='700 24px '+fontStack;c.fillStyle='#d0d0d0';c.fillText('FREEDOM OF POWER',W/2,190);
-    logoBottom=215;
+    c.textAlign='center';c.font='700 22px '+fontStack;c.fillStyle='#d0d0d0';c.fillText('FREEDOM OF POWER',W/2,164);
+    logoBottom=184;
   }
 
-  // Workout name + Date & Time header block
+  // Fascia nera centrale dedicata ai dati di allenamento (evita testata e footer)
+  const zoneX=52,zoneY=380,zoneW=W-zoneX*2,zoneH=790;
+  const zoneGrad=c.createLinearGradient(0,zoneY-24,0,zoneY+zoneH+24);
+  zoneGrad.addColorStop(0,'rgba(7,7,7,0.0)');
+  zoneGrad.addColorStop(0.08,'rgba(7,7,7,0.94)');
+  zoneGrad.addColorStop(0.92,'rgba(7,7,7,0.94)');
+  zoneGrad.addColorStop(1,'rgba(7,7,7,0.0)');
+  c.save();
+  drawRoundRect(c,zoneX,zoneY,zoneW,zoneH,28);
+  c.fillStyle=zoneGrad;c.fill();
+  c.strokeStyle=hexToRgba(accent,.35);c.lineWidth=2;c.stroke();
+  c.restore();
+
+  // Titolo allenamento + data/ora dentro la fascia centrale
   const wName=(info.name||'Allenamento personalizzato').toUpperCase();
-  let nf=58;c.font='900 '+nf+'px '+fontStack;
-  while(c.measureText(wName).width>totalW-24&&nf>38){nf-=3;c.font='900 '+nf+'px '+fontStack}
-  const nLines=wrapCanvasText(c,wName,totalW-24,2);
-  const nameStartY=Math.max(292,Math.round(logoBottom+54));
+  let nf=52;c.font='900 '+nf+'px '+fontStack;
+  while(c.measureText(wName).width>totalW-48&&nf>34){nf-=3;c.font='900 '+nf+'px '+fontStack}
+  const nLines=wrapCanvasText(c,wName,totalW-48,2);
+  const nameStartY=zoneY+64;
   c.save();c.shadowColor='rgba(0,0,0,.88)';c.shadowBlur=18;c.fillStyle='#ffffff';
-  nLines.forEach((ln,i)=>c.fillText(ln,W/2,nameStartY+i*(nf+10)));
+  nLines.forEach((ln,i)=>c.fillText(ln,W/2,nameStartY+i*(nf+8)));
   c.restore();
 
   const now=new Date();
   const ds=now.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})+'  •  '+now.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
-  const dateY=nameStartY+(nLines.length-1)*(nf+10)+nf*0.55+28;
+  const dateY=nameStartY+(nLines.length-1)*(nf+8)+nf*0.55+22;
   c.save();c.shadowColor='rgba(0,0,0,.85)';c.shadowBlur=12;
-  c.font='800 26px '+fontStack;c.fillStyle='#e4e4e4';c.fillText(ds.toUpperCase(),W/2,dateY);
+  c.font='800 25px '+fontStack;c.fillStyle='#d4d4d8';c.fillText(ds.toUpperCase(),W/2,dateY);
   c.restore();
 
-  // Build stats: Durata, Round, Sessioni, Ripetizioni (se pertinenti), Tempo di lavoro (se pertinente), Stima calorica
+  // Metriche: Durata, Round, Sessioni, Ripetizioni, Tempo lavoro, Stima calorica
   const roundsCount=Math.max(1,parseInt(info.rounds)||1);
   const cyclesCount=Math.max(1,parseInt(info.cycles)||1);
   const stats=[
@@ -961,28 +974,29 @@ function renderFinishCardCanvas(info,assets){
   if(info.workSec>0)stats.push({icon:'🏋️',label:'TEMPO LAVORO',value:fmt(info.workSec)});
   if(info.kcalEst&&info.kcalEst.active>0)stats.push({icon:'🔥',label:'STIMA CALORICA',value:'~'+info.kcalEst.active+' kcal'});
 
-  // Stats grid positioned cleanly inside the customizable area of card.png
-  const cols=2,rows=Math.ceil(stats.length/cols),gapX=22,gapY=20;
-  const tileW=(totalW-gapX)/cols,tileH=rows<=3?148:132;
-  const gridTop=Math.max(dateY+44,H-138-rows*tileH-(rows-1)*gapY);
+  const innerPadX=88,innerW=W-innerPadX*2,cols=2,rows=Math.ceil(stats.length/cols),gapX=22,gapY=20;
+  const tileW=(innerW-gapX)/cols;
+  const availH=(zoneY+zoneH-38)-(dateY+40);
+  const tileH=Math.max(122,Math.min(162,Math.floor((availH-(rows-1)*gapY)/rows)));
+  const gridTop=dateY+40;
 
   stats.forEach((st,idx)=>{
     const col=idx%cols,row=Math.floor(idx/cols);
     const isLastOdd=(idx===stats.length-1)&&(stats.length%cols===1);
-    const bx=isLastOdd?x0:x0+col*(tileW+gapX);
-    const bw=isLastOdd?totalW:tileW;
+    const bx=isLastOdd?innerPadX:innerPadX+col*(tileW+gapX);
+    const bw=isLastOdd?innerW:tileW;
     const by=gridTop+row*(tileH+gapY);
 
     c.save();
     drawRoundRect(c,bx,by,bw,tileH,18);
-    c.fillStyle='rgba(12,12,12,0.78)';c.fill();
-    c.strokeStyle=hexToRgba(accent,.55);c.lineWidth=2.5;c.stroke();
+    c.fillStyle='rgba(16,16,18,0.94)';c.fill();
+    c.strokeStyle=hexToRgba(accent,.62);c.lineWidth=2.5;c.stroke();
     c.restore();
 
-    c.font='800 20px '+fontStack;c.fillStyle='#d2d2d2';
-    c.fillText(st.icon+'  '+st.label,bx+bw/2,by+44);
+    c.font='800 20px '+fontStack;c.fillStyle='#a1a1aa';
+    c.fillText(st.icon+'  '+st.label,bx+bw/2,by+42);
 
-    let vf=tileH<=132?44:50;c.font='900 '+vf+'px '+fontStack;
+    let vf=tileH<=134?42:48;c.font='900 '+vf+'px '+fontStack;
     while(c.measureText(st.value).width>bw-34&&vf>28){vf-=3;c.font='900 '+vf+'px '+fontStack}
     c.save();c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=10;c.fillStyle='#ffffff';
     c.fillText(st.value,bx+bw/2,by+tileH*0.69);
@@ -1411,7 +1425,7 @@ function renderRoundNameInputs(){
     times.appendChild(buildRoundTimeMini('Recupero',prefs.roundRestSec[i],s=>{prefs.roundRestSec[i]=s;savePrefs();autoSaveActivePreset();if(state==='idle')reset();else updateTotalMeta()}));
     const act=document.createElement('div');act.className='round-row-actions';
     const up=document.createElement('button');up.type='button';up.className='mini-icon-btn';up.textContent='↑';up.title='Sposta su';up.disabled=i===0;up.addEventListener('click',()=>swapRounds(i,i-1));
-    const dn=document.createElement('button');dn.type='button';dn.className='mini-icon-btn';dn.textContent='↓';dn.title='Sposta giù';dn.disabled=i===count-1;dn.addEventListener('click',()=>swapRounds(i,i+1));
+    const dn=document.createElement('button');dn.type='button';dn.className='mini-icon-btn';dn.textContent='↓';dn.title='Sposta giù';dn.disabled=i===count-1;up.addEventListener('click',()=>swapRounds(i,i+1));
     const dpB=document.createElement('button');dpB.type='button';dpB.className='mini-icon-btn';dpB.textContent='⧉';dpB.title='Duplica esercizio';dpB.disabled=count>=100;dpB.addEventListener('click',()=>duplicateRound(i));
     const dl=document.createElement('button');dl.type='button';dl.className='mini-icon-btn del';dl.textContent='✕';dl.title='Elimina esercizio';dl.disabled=count<=1;dl.addEventListener('click',()=>deleteRound(i));
     act.append(up,dn,dpB,dl);bot.append(mb,times,act);row.appendChild(bot);roundNamesList.appendChild(row);
