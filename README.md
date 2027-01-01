@@ -1,2 +1,2 @@
 # RASTAPOWERFLOW
-APP  per Istruttori  e utilizzatori del RASTAPOWER
+APP  per Allenatori  e Allenati RASTAPOWER
